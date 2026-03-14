@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate C++ Mastery Roadmap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:    #0a0a0c;
+  --bg2:   #111116;
+  --bg3:   #181820;
+  --bg4:   #1e1e28;
+  --border:#252530;
+  --border2:#353545;
+  --text:  #e4e4f0;
+  --text2: #9898b4;
+  --text3: #55556a;
+  --accent:#7c6af7;
+  --green: #3ecf8e;
+  --amber: #f5a623;
+  --red:   #f25f5c;
+  --blue:  #4f9ef8;
+  --purple:#a78bfa;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:13px;
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.hdr{
+  background:rgba(10,10,12,0.96);
+  border-bottom:1px solid var(--border);
+  padding:18px 20px 14px;
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(12px);
+}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo-area{display:flex;align-items:center;gap:10px}
+.logo{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,#7c6af7,#4f9ef8);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#fff;
+}
+.hdr-title{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.hdr-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.hdr-stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:flex-end}
+.stat-n{font-size:18px;font-weight:700;line-height:1}
+.stat-l{font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+.hdr-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.srch-wrap{position:relative;flex:1;min-width:180px}
+.srch-wrap input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:7px;padding:7px 10px 7px 30px;
+  color:var(--text);font-size:12px;font-family:inherit;
+  outline:none;transition:border-color .15s;
+}
+.srch-wrap input:focus{border-color:var(--accent)}
+.srch-wrap input::placeholder{color:var(--text3)}
+.srch-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none}
+.match-cnt{font-size:10px;color:var(--text3);white-space:nowrap}
+.btn{
+  background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+  color:var(--text2);font-size:11px;padding:6px 11px;cursor:pointer;
+  transition:all .15s;font-family:inherit;white-space:nowrap;
+}
+.btn:hover{border-color:var(--border2);color:var(--text);background:var(--bg4)}
+.btn-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.fbtn{
+  font-size:10px;padding:3px 10px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--border);color:var(--text3);background:transparent;
+  transition:all .15s;font-family:inherit;
+}
+.fbtn:hover,.fbtn.active{border-color:var(--accent);color:var(--accent);background:#7c6af710}
+.fbtn.f-beg.active{border-color:var(--green);color:var(--green);background:#3ecf8e12}
+.fbtn.f-int.active{border-color:var(--amber);color:var(--amber);background:#f5a62312}
+.fbtn.f-exp.active{border-color:var(--red);color:var(--red);background:#f25f5c12}
+.fbtn.f-res.active{border-color:var(--purple);color:var(--purple);background:#a78bfa12}
+
+.prog-wrap{margin-top:10px;display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#7c6af7,#4f9ef8);border-radius:2px;transition:width .4s}
+.prog-txt{font-size:10px;color:var(--text3);white-space:nowrap}
+
+/* ── MAIN ── */
+.main{padding:16px 20px 60px;max-width:1000px}
+
+/* ── PHASE HEADER ── */
+.phase-hdr{
+  display:flex;align-items:center;gap:10px;
+  padding:22px 0 8px;margin-top:8px;
+  border-top:1px solid var(--border);
+}
+.phase-hdr:first-child{border-top:none;padding-top:4px}
+.ph-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ph-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ph-meta{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ph-count{font-size:10px;opacity:.5}
+
+/* ── MILESTONE PROJECT ── */
+.milestone{
+  margin:6px 0 10px 44px;
+  border:1px solid #7c6af740;
+  border-radius:10px;padding:12px 16px;
+  background:linear-gradient(135deg,#13103a 0%,#0d0d1a 100%);
+}
+.ms-label{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#a090f5;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ms-title{font-size:13px;font-weight:600;color:#c4b8ff;margin-bottom:4px}
+.ms-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ms-chip{font-size:10px;padding:2px 9px;border-radius:5px;background:#1e1a40;border:1px solid #3a3460;color:#9090d0;font-family:'JetBrains Mono',monospace}
+
+/* ── ROW ── */
+.cp-row{display:flex;align-items:stretch;margin-bottom:3px}
+.spine{width:44px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.cp-num{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;flex-shrink:0;z-index:1;
+  font-family:'JetBrains Mono',monospace;
+}
+.cp-line{width:2px;flex:1;margin:0 auto;min-height:4px}
+
+/* ── CARD ── */
+.card{
+  flex:1;background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;cursor:pointer;
+  transition:border-color .15s,background .15s;
+  position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .2s;border-radius:10px 10px 0 0}
+.card:hover{border-color:var(--border2);background:var(--bg3)}
+.card:hover::before{opacity:1}
+.card.done{opacity:.5}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cp-title{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:120px}
+.cp-tag{font-size:9px;padding:2px 7px;border-radius:5px;flex-shrink:0;white-space:nowrap;font-weight:600;letter-spacing:.03em}
+
+/* difficulty badges */
+.diff{font-size:9px;padding:2px 8px;border-radius:5px;flex-shrink:0;white-space:nowrap;font-weight:600;letter-spacing:.03em}
+.diff-B{background:#1a3a2a;color:var(--green);border:1px solid #3ecf8e30}
+.diff-I{background:#3a2a0a;color:var(--amber);border:1px solid #f5a62330}
+.diff-E{background:#3a0a0a;color:var(--red);border:1px solid #f25f5c30}
+.diff-R{background:#2a1a40;color:var(--purple);border:1px solid #a78bfa30}
+
+.time-badge{font-size:9px;padding:2px 7px;border-radius:5px;background:var(--bg4);color:var(--text3);border:1px solid var(--border);white-space:nowrap;flex-shrink:0}
+
+.done-btn{
+  width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);
+  background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .15s;color:transparent;font-size:10px;
+}
+.done-btn:hover{border-color:var(--green)}
+.done-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.chev{font-size:9px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.chev.open{transform:rotate(90deg)}
+
+.cp-topics{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.6;font-family:'JetBrains Mono',monospace}
+
+/* ── EXPANDED CONTENT ── */
+.expand{display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.expand.open{display:block}
+
+.sec-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;margin-top:12px}
+.sec-label:first-child{margin-top:0}
+
+.prereq-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.prereq-chip{font-size:10px;padding:2px 8px;border-radius:4px;background:#1a1020;border:1px solid #3a2050;color:#c090f0}
+
+.study-text{font-size:12px;color:#9090b4;line-height:1.75;margin-bottom:10px}
+
+.concept-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.concept{font-size:10px;padding:2px 8px;border-radius:4px;background:var(--bg);border:1px solid var(--border2);color:var(--text2);font-family:'JetBrains Mono',monospace}
+
+.tasks-wrap{display:flex;flex-direction:column;gap:0}
+.task{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.task:last-child{border-bottom:none}
+.verb{font-size:9px;font-weight:700;padding:3px 8px;border-radius:4px;flex-shrink:0;white-space:nowrap;margin-top:1px;font-family:'JetBrains Mono',monospace;min-width:62px;text-align:center;letter-spacing:.02em}
+.tdesc{font-size:12px;color:var(--text2);line-height:1.65}
+
+/* ── CAPSTONE ── */
+.capstone-box{
+  margin:24px 0 0;border:1px solid #7c6af740;border-radius:12px;
+  padding:18px 20px;background:linear-gradient(135deg,#13103a,#0d0d1a);
+}
+.cap-title{font-size:12px;font-weight:600;color:#a090f5;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cap-item{font-size:11px;color:#7070a0;display:flex;gap:6px;line-height:1.5;align-items:flex-start;padding:7px 10px;border-radius:8px;background:#0a0a14;border:1px solid #2020404}
+
+@media(max-width:600px){
+  .main{padding:10px 12px 40px}
+  .hdr{padding:12px 12px 10px}
+  .cap-grid{grid-template-columns:1fr}
+  .card-top{gap:5px}
+  .diff,.time-badge,.cp-tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo-area">
+      <div class="logo">C++</div>
+      <div>
+        <div class="hdr-title">Ultimate C++ Mastery Roadmap</div>
+        <div class="hdr-sub">20 Phases · 130 Checkpoints · 650+ Tasks · Hardware to Production Systems</div>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <div class="stat"><span class="stat-n" style="color:#7c6af7" id="s-total">130</span><span class="stat-l">Checkpoints</span></div>
+      <div class="stat"><span class="stat-n" style="color:#3ecf8e" id="s-done">0</span><span class="stat-l">Completed</span></div>
+      <div class="stat"><span class="stat-n" style="color:#f5a623" id="s-pct">0%</span><span class="stat-l">Progress</span></div>
+    </div>
+  </div>
+  <div class="hdr-controls">
+    <div class="srch-wrap">
+      <span class="srch-icon">⌕</span>
+      <input type="text" id="srch" placeholder="Search concepts, tasks, topics…" oninput="doSearch(this.value)">
+    </div>
+    <span class="match-cnt" id="match-cnt"></span>
+    <button class="btn" onclick="expandAll()">Expand All</button>
+    <button class="btn" onclick="collapseAll()">Collapse All</button>
+    <button class="btn" onclick="resetAll()">Reset</button>
+  </div>
+  <div class="btn-filters">
+    <span style="font-size:10px;color:var(--text3);margin-right:2px">Filter:</span>
+    <button class="fbtn f-all active" onclick="setFilter('all',this)">All</button>
+    <button class="fbtn f-beg" onclick="setFilter('B',this)">Beginner</button>
+    <button class="fbtn f-int" onclick="setFilter('I',this)">Intermediate</button>
+    <button class="fbtn f-exp" onclick="setFilter('E',this)">Expert</button>
+    <button class="fbtn f-res" onclick="setFilter('R',this)">Research</button>
+    <button class="fbtn" onclick="setFilter('todo',this)">⬜ Todo Only</button>
+    <button class="fbtn" onclick="setFilter('done',this)">✅ Done Only</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="prog-txt" id="prog-txt">0 / 130</span>
+  </div>
+</div>
+
+<div class="main" id="root"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// DATA
+// diff: B=Beginner I=Intermediate E=Expert R=Research
+// time: estimated hours string
+// prereqs: array of checkpoint numbers
+// ─────────────────────────────────────────────────────────────────────────────
+const PHASES = [
+
+// ═══════════════════════════════════════════════════════════
+{id:"p0",label:"Phase 0 — Hardware & Machine Foundation",
+ col:"#7c6af7",bg:"#16133a",txt:"#a090f5",tag:"Hardware",
+ milestone:{title:"Milestone: Binary & CPU Inspector Toolkit",desc:"Build a set of small CLI tools demonstrating hardware understanding.",items:["printBits<T> for any type","Hex dump (xxd clone)","Float IEEE-754 inspector","Latency benchmark (L1/L2/L3/RAM)","False-sharing demo"]},
+ items:[
+{n:1,title:"Binary & Number Systems",diff:"B",time:"3–4 h",prereqs:[],
+ concepts:["Base-2/8/16","Binary arithmetic","Overflow detection","BCD encoding","Bitwise negation","Two's complement preview"],
+ study:"Everything a computer stores is binary. You must be able to convert fluently between decimal, binary, octal and hex by hand — not just with a calculator. Understand why overflow wraps differently for signed vs unsigned. BCD is used in low-level date/time chips. This foundation prevents confusion in every later phase.",
+ tasks:[
+  ["Write","printBits<T>() — generic template printing raw binary of any type: char, int, float, double, pointer"],
+  ["Write","intInspect() — print decimal, hex, octal, binary of same integer side by side in aligned columns"],
+  ["Implement","Manual binary add/subtract/multiply by hand; verify against calculator; show carry/borrow"],
+  ["Build","Hex dump tool — read file, print: offset | hex bytes | ASCII printable chars (like xxd)"],
+  ["Write","BCD encoder/decoder — pack two decimal digits into one byte; simulate 7-segment display output"]
+ ]},
+{n:2,title:"Integer Representation & Arithmetic",diff:"B",time:"3–4 h",prereqs:[1],
+ concepts:["Unsigned integers","Two's complement","Signed overflow (UB)","Integer promotions","Bit width","Wrap-around semantics","safe_add patterns"],
+ study:"Two's complement is the universal encoding for signed integers. Signed integer overflow is Undefined Behavior in C++ — compilers exploit this for optimization. Unsigned overflow is well-defined wrap-around. Understand integer promotions: char+char gives int. This matters every time you mix types.",
+ tasks:[
+  ["Demonstrate","Two's complement: why -1 = 0xFFFFFFFF; negate any value by flipping bits then adding 1"],
+  ["Show","Signed overflow is UB: compile -fsanitize=undefined; trigger INT_MAX+1; read UBSan output"],
+  ["Write","Safe arithmetic: safeAdd<T>, safeSub<T>, safeMul<T> — detect overflow before it happens"],
+  ["Implement","64-bit multiply from two 32-bit halves using schoolbook long multiplication; verify"],
+  ["Write","Integer promotion test suite: char+char → int; show with decltype and sizeof"]
+ ]},
+{n:3,title:"Floating Point & IEEE-754",diff:"I",time:"4–5 h",prereqs:[1,2],
+ concepts:["Sign/exponent/mantissa","NaN and Infinity","Denormals","Rounding modes","ULP","Epsilon","Kahan summation"],
+ study:"IEEE-754 defines exactly how floats work. The key insight: not all decimals are representable — 0.1+0.2≠0.3. Understand NaN propagation, denormals, infinity arithmetic, and rounding modes. ULP (Unit in the Last Place) is the correct measure of floating-point error. This prevents subtle bugs in any numerical code.",
+ tasks:[
+  ["Write","floatInspect() — extract and print sign/exponent/mantissa bitfields for float and double side by side"],
+  ["Demonstrate","Precision loss: 0.1+0.2≠0.3; accumulate 10,000 additions; show growing error; explain why"],
+  ["Implement","Kahan compensated sum; compare accumulated error vs naive sum on 1,000,000 floats"],
+  ["Build","nextULP(), prevULP() — step one ULP up/down; measure spacing between adjacent floats"],
+  ["Implement","Fast inverse sqrt (Quake III 0x5F3759DF magic constant); explain the Newton iteration step"]
+ ]},
+{n:4,title:"Bit Manipulation Mastery",diff:"I",time:"4–5 h",prereqs:[1,2],
+ concepts:["AND/OR/XOR/NOT/shifts","Bitmasks","SWAR technique","popcount","CLZ/CTZ","Bit tricks","Bitset implementation"],
+ study:"Bit manipulation is the language of hardware. Every flag register, network header, and packed data format uses bits directly. SWAR (SIMD Within A Register) processes multiple bytes at once in a single integer. Understanding popcount and CLZ is essential for compiler-generated optimizations.",
+ tasks:[
+  ["Build","Bit utility library: setBit, clearBit, toggleBit, testBit, extractBits(val,start,len), insertBits"],
+  ["Implement","countBits 4 ways: naive loop, lookup table, Brian Kernighan trick, __builtin_popcount — benchmark all"],
+  ["Write","Bit tricks: isPowerOf2, roundUpPow2, log2Floor, reverseBytes32, reverseBits32, swapNibbles"],
+  ["Implement","SWAR: count spaces in a string by processing 8 bytes simultaneously in one uint64_t"],
+  ["Build","Bitset<N> class: set/clear/flip/count/any/all/none/operator[] over uint64_t[] array"]
+ ]},
+{n:5,title:"Endianness & Data Layout",diff:"I",time:"3–4 h",prereqs:[1,4],
+ concepts:["Little/big endian","Network byte order","Struct padding","alignas/alignof","offsetof","#pragma pack","ABI portability","Serialization portability"],
+ study:"x86 is little-endian; most network protocols are big-endian. Struct fields are padded to their alignment. Mis-predicting padding causes wrong sizeof assumptions and security vulnerabilities. This knowledge is required for network programming, file formats, and embedded work.",
+ tasks:[
+  ["Write","Endian detector: detect byte order at runtime AND compile-time; print host byte order clearly"],
+  ["Implement","byteSwap16/32/64 using only bit shifts and masks (no library calls)"],
+  ["Build","Network protocol serializer: serialize C++ struct to big-endian wire bytes; deserialize back; roundtrip test"],
+  ["Demonstrate","Struct padding: predict sizeof(S) before compiling 5 different structs; verify with offsetof"],
+  ["Write","Portable binary file reader: reads the same binary file correctly on both LE and BE machines"]
+ ]},
+{n:6,title:"CPU Execution Model",diff:"I",time:"4–5 h",prereqs:[4,5],
+ concepts:["Fetch-decode-execute cycle","Pipeline stages","Data/control hazards","Branch prediction","Out-of-order execution","Speculative execution","Superscalar","Instruction throughput vs latency"],
+ study:"Modern CPUs run 3–5 GHz but a branch misprediction costs 15–20 cycles. Out-of-order execution runs instructions in a different order than written. Understanding this lets you write code the CPU can actually run fast. Sorted data in a branch loop is up to 5x faster than random data because the branch predictor succeeds.",
+ tasks:[
+  ["Compile","factorial/fibonacci/matmul with -S -O0 and -O2; diff the assembly; annotate every optimization"],
+  ["Measure","Branch misprediction cost: sorted vs unsorted array if-branch; use perf stat -e branch-misses"],
+  ["Write","Branchless abs(), min(), max(), clamp() using arithmetic/cmov; verify no branch in -O2 assembly"],
+  ["Implement","Branch prediction demo: sequential vs random access pattern; measure throughput difference"],
+  ["Build","ILP experiment: serial dependency chain vs independent operations; measure CPU parallelism"]
+ ]},
+{n:7,title:"Memory Hierarchy & Cache",diff:"I",time:"5–6 h",prereqs:[5,6],
+ concepts:["Register/L1/L2/L3/RAM latency","Cache lines (64 bytes)","Cache associativity","TLB","NUMA preview","Hardware prefetcher","Cache thrashing","Capacity/conflict/compulsory misses"],
+ study:"The latency pyramid: registers ~1 cycle, L1 ~4, L2 ~12, L3 ~40, RAM ~200+. A cache line is 64 bytes — accessing one byte fetches the whole line. False sharing happens when two threads write to different variables on the same cache line. This is WHY data structure layout matters more than algorithm complexity at scale.",
+ tasks:[
+  ["Build","Pointer-chase latency benchmark: randomly-linked list traversal; plot L1/L2/LLC/RAM latency curve"],
+  ["Measure","False sharing: two threads writing adjacent struct fields vs padded struct; demonstrate ≥5x slowdown"],
+  ["Implement","Matrix multiply: naive vs cache-blocked (tiled, 64-byte aligned); explain miss difference with perf stat"],
+  ["Build","TLB miss benchmark: stride access pattern; find the stride that maximally thrashes TLB on your CPU"],
+  ["Write","Software prefetch demo: __builtin_prefetch in pointer-chase; measure nanosecond latency reduction"]
+ ]},
+{n:8,title:"MESI Protocol & NUMA",diff:"E",time:"5–6 h",prereqs:[7],
+ concepts:["MESI cache coherence states","Modified/Exclusive/Shared/Invalid","Cache-to-cache transfer","NUMA topology","NUMA-local vs remote allocation","numactl","hwloc","Memory bandwidth asymmetry"],
+ study:"In a multi-core system, every cache line has a MESI state. Writing to a Shared line requires invalidating all other copies — this is the silent overhead of multithreaded programs. NUMA systems have multiple memory controllers; accessing remote memory costs 2–3x more. This knowledge is essential for writing scalable concurrent code.",
+ tasks:[
+  ["Demonstrate","MESI states: write to a shared variable from two cores; use perf stat to count RFO (Read For Ownership) events"],
+  ["Measure","Cache-to-cache transfer: two threads passing a cacheline in a ping-pong benchmark; measure latency"],
+  ["Build","NUMA topology reader: use hwloc or /proc/cpuinfo to print NUMA node layout and memory distances"],
+  ["Implement","NUMA-aware allocation: allocate large array local to each NUMA node with mbind/numa_alloc_local"],
+  ["Benchmark","NUMA-local vs remote memory access: allocate on node 0; access from node 1; show bandwidth difference"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p1",label:"Phase 1 — C++ Core Language",
+ col:"#4f9ef8",bg:"#0a1428",txt:"#7ab0f7",tag:"Basics",
+ milestone:{title:"Milestone: UNIX Toolset Clone",desc:"Implement the classic UNIX tools from scratch using only C++ standard library.",items:["cat — concatenate files","wc — word/line/byte counter","grep — pattern matcher","sort — sort lines","head/tail — first/last N lines"]},
+ items:[
+{n:9,title:"Hello World & Compilation Model",diff:"B",time:"2–3 h",prereqs:[],
+ concepts:["main() signature","argc/argv","#include","cout/cin/cerr","Translation units","Preprocessor/compile/assemble/link","-Wall -Wextra -Werror","One Definition Rule"],
+ study:"The compilation pipeline has four stages: preprocessing (expand macros/includes), compilation (source → assembly), assembly (assembly → object file), linking (object files → executable). Each translation unit is a .cpp file plus all its included headers. Understanding this prevents 90% of linker errors.",
+ tasks:[
+  ["Write","Hello world; extend to read name from stdin; then from argv[1]; handle missing arg gracefully"],
+  ["Compile","With -Wall -Wextra -Werror; introduce 6 different warnings; understand and fix each"],
+  ["Run","Each stage manually: g++ -E (preprocess), -S (to assembly), -c (to object), ld (link); inspect outputs"],
+  ["Write","Mini 'wc': count lines, words, bytes in file; correct exit code on file-not-found"],
+  ["Explain","Translation units: two .cpp files sharing one .h header; compile separately; link manually"]
+ ]},
+{n:10,title:"Fundamental Types & Literals",diff:"B",time:"2–3 h",prereqs:[9],
+ concepts:["int/long/short/char/unsigned","float/double/long double","bool/void/nullptr_t","sizeof/alignof","numeric_limits<T>","Literal suffixes","auto deduction","Fixed-width types (uint32_t)"],
+ study:"Know every fundamental type, its guaranteed minimum size, and actual size on your platform. Fixed-width types from <cstdint> give you exact sizes. Understand literal suffixes: 42u is unsigned, 42LL is long long, 3.14f is float. numeric_limits<T> tells you the bounds, epsilon, and properties of any type.",
+ tasks:[
+  ["Write","Print sizeof/alignof of every fundamental type; cross-compile for 32-bit; compare output tables"],
+  ["Explore","numeric_limits<T> for every numeric type: min, max, epsilon, infinity, is_signed, digits10"],
+  ["Write","Every literal suffix: 42u 42L 42ULL 3.14f 1.0L 0xFF 0b1010 1'000'000 u8'A'; use all in expressions"],
+  ["Demonstrate","Implicit narrowing: double→int silently truncates; catch with -Wconversion; show every narrowing case"],
+  ["Build","Type table: for every type, print name, sizeof, alignof, min, max — formatted as aligned columns"]
+ ]},
+{n:11,title:"Variables, Scope & Storage Duration",diff:"B",time:"3–4 h",prereqs:[9,10],
+ concepts:["Automatic storage","Static storage","Global variables","thread_local","const vs constexpr","volatile","extern","Block scope","RAII preview","Initialization order fiasco"],
+ study:"Storage duration determines WHERE a variable lives and HOW LONG. Automatic = stack (fast, scoped). Static = program lifetime (one copy). Thread-local = per-thread. Heap = explicit lifetime. constexpr forces compile-time evaluation. volatile prevents the optimizer from caching memory reads — critical for memory-mapped hardware.",
+ tasks:[
+  ["Write","Address printer: local, global, static-local, thread-local, heap — print each address; explain region"],
+  ["Demonstrate","Static local: call-count function; prove it survives calls; explain thread-safe initialization (C++11)"],
+  ["Write","constexpr factorial/fibonacci/pow — verify with static_assert; inspect zero runtime overhead in assembly"],
+  ["Demonstrate","extern: declaration vs definition; split across two files; link; show ODR violation with two definitions"],
+  ["Write","volatile: memory-mapped register simulation; show compiler can't optimize reads away under -O2"]
+ ]},
+{n:12,title:"Operators & Expressions",diff:"B",time:"3–4 h",prereqs:[10,11],
+ concepts:["All operator categories","Operator precedence table","Sequence points","Integer promotions in expressions","Ternary","Comma operator","sizeof/alignof/typeid","UB in expressions"],
+ study:"C++ has 18 operator precedence levels. Misremembering them causes bugs: a & b == c is parsed as a & (b == c). Sequence point rules define when side effects happen — i++ + i++ is undefined behavior. Integer promotion means char+char gives int, which surprises beginners.",
+ tasks:[
+  ["Write","Truth table generator: all 16 binary boolean functions using &&, ||, ^, ! in a table"],
+  ["Write","Precedence trap quiz: predict output of 10 tricky expressions before compiling; explain each"],
+  ["Implement","Bitmask flag system: 8 flags in uint8_t; set/clear/test/list active flags; use named enum constants"],
+  ["Demonstrate","Sequence point UB: i++ + i++; i = i++; compile with UBSan; show and explain the violation"],
+  ["Build","Expression evaluator: parse arithmetic with correct precedence using recursive descent; support +,-,*,/,^"]
+ ]},
+{n:13,title:"Control Flow",diff:"B",time:"2–3 h",prereqs:[12],
+ concepts:["if/else if/else","switch/case/default/fallthrough","for/while/do-while","break/continue","goto (avoid)","Range-for desugaring","Structured bindings (C++17)","Infinite loops"],
+ study:"Range-for desugars to begin/end iterator pair — understanding this lets you make custom types work with range-for. Switch with fallthrough is intentional and must be marked [[fallthrough]]. Avoid goto in C++ — there is always a better structured alternative.",
+ tasks:[
+  ["Implement","Sieve of Eratosthenes: all primes to 1,000,000; optimize inner loop to start at p²; bit array"],
+  ["Implement","FizzBuzz 3 ways: naive if-chain, pure arithmetic (no branches), lookup table — diff the assembly"],
+  ["Build","Menu-driven bank account: deposit/withdraw/balance/history using do-while + switch; persist state"],
+  ["Write","Collatz conjecture: count steps to 1 for every 1–1000; find maximum; measure which is hardest"],
+  ["Implement","Caesar cipher: encrypt/decrypt with any shift; handle wrap-around; support upper/lower case"]
+ ]},
+{n:14,title:"Functions Deep Dive",diff:"B",time:"3–4 h",prereqs:[11,12,13],
+ concepts:["Declarations vs definitions","Overload resolution","Default arguments","Inline functions","[[nodiscard]] [[noreturn]] [[likely]]","Tail recursion","Stack frames","Calling conventions preview"],
+ study:"Overload resolution picks the best candidate function through a complex set of rules — understand the basics (exact match > promotion > conversion). inline is a hint to the compiler and a directive to the linker (multiple definitions OK). [[nodiscard]] forces callers to use return values — essential for error codes.",
+ tasks:[
+  ["Implement","Recursive: factorial, fibonacci, GCD, LCM, power, digit sum, number reverse — all with base cases"],
+  ["Write","Overloads: area(r) circle, area(w,h) rectangle, area(a,b,c) Heron triangle — verify correct dispatch"],
+  ["Demonstrate","Default args: connect(host, port=80, timeout=30); call with 1, 2, 3 args; show rule: right-to-left only"],
+  ["Write","[[nodiscard]] on error-returning function; show compiler warning when ignored; fix all call sites"],
+  ["Build","Math library: sin/cos/exp/log via Taylor series to 10 terms; compare accuracy vs std:: at each order"]
+ ]},
+{n:15,title:"Arrays, C-Strings & Raw Memory",diff:"B",time:"4–5 h",prereqs:[10,11],
+ concepts:["1D/2D/3D arrays","Array decay to pointer","Pointer-array duality","C-string functions","String literals","VLA danger","memcpy/memmove/memset","sizeof array trick"],
+ study:"Arrays decay to pointers when passed to functions — you lose size information. This is why C++ provides std::array. C-strings are null-terminated char arrays. memcpy vs memmove: memmove handles overlapping regions correctly. Every unsafe C string function (strcpy, gets) has a safe bounded alternative.",
+ tasks:[
+  ["Implement","Bubble, selection, insertion, shell sort on int array; count comparisons; verify sorted"],
+  ["Implement","Binary search: iterative and recursive; handle empty, single element, all-same, not-found"],
+  ["Write","C-string library: mystrlen, mystrcpy, mystrcat, mystrcmp, mystrstr, myitoa, myatoi — all from scratch"],
+  ["Build","2D matrix library: add, subtract, multiply, transpose, 3x3 determinant, formatted print"],
+  ["Write","String ops using char*: reverse in-place, palindrome, vowel count, most frequent char"]
+ ]},
+{n:16,title:"Pointers — Complete Mastery",diff:"I",time:"4–5 h",prereqs:[11,15],
+ concepts:["Declaration/dereference","Pointer arithmetic","nullptr vs NULL vs 0","void* generic","const T* vs T* const vs const T* const","Pointer to pointer","Function pointers","Pointer aliasing rules"],
+ study:"Pointers are addresses. Pointer arithmetic respects the pointed-to type's size. void* is a typeless pointer — useful for C-compatible APIs. const placement matters: const T* is pointer to const data, T* const is const pointer to mutable data. Function pointers enable dispatch tables and callbacks.",
+ tasks:[
+  ["Write","Pointer tutorial: every operation — size, value, address, arithmetic, comparison, null check, dereference"],
+  ["Implement","memcpy/memmove/memset/memchr/memcmp from scratch; handle alignment; memmove handles overlap correctly"],
+  ["Build","Generic swap: void*+size_t approach (like qsort comparator pattern); then typed template version"],
+  ["Write","Function pointer dispatch table: calculator with +,-,*,/,% via table lookup; invoke via pointer"],
+  ["Build","2D array 3 ways: T[R][C], T*[R] heap rows, T* flat manual — compare layout, perf, and pointer math"]
+ ]},
+{n:17,title:"References",diff:"B",time:"2–3 h",prereqs:[16],
+ concepts:["Lvalue references","const references","Reference semantics vs pointer semantics","No null reference","No rebinding","Lifetime extension from const ref","Dangling reference danger"],
+ study:"References are aliases — same address, mandatory initialization, no rebinding, never null. They exist purely to make syntax cleaner and prevent null pointer bugs. A const reference to a temporary extends its lifetime to match the reference's scope. Dangling references are just as dangerous as dangling pointers.",
+ tasks:[
+  ["Write","Every reference rule with code: must initialize, can't rebind, can't be null, same address as referent"],
+  ["Implement","Sort via reference params; linked-list node swap via references; verify no copies via address print"],
+  ["Write","const ref lifetime extension: bind rvalue to const T&; show it lives to scope end; explain the rule"],
+  ["Build","Matrix row access: T& operator[](int i) returning reference; allow m[0][1] = 5.0 syntax"],
+  ["Demonstrate","Choosing ref vs pointer: 5 concrete rules with code examples for each scenario"]
+ ]},
+{n:18,title:"Dynamic Memory — Raw",diff:"I",time:"4–5 h",prereqs:[16,17],
+ concepts:["new/delete","new[]/delete[]","Heap layout","Memory leaks","Dangling pointers","Double free","Use-after-free","Valgrind/ASan/LeakSanitizer"],
+ study:"The heap gives you control over object lifetime. Every new must match a delete; every new[] must match delete[]. The four classic errors: leak (forget delete), dangling (delete then use), double-free (delete twice), use-after-free (use after delete). AddressSanitizer catches all four at runtime.",
+ tasks:[
+  ["Build","Dynamic array: allocate, fill, grow (2x reallocation), shrink, free — verify with Valgrind/ASan"],
+  ["Implement","Singly linked list: push_front, push_back, pop_front, find, remove, print_all, free_all — all with raw new/delete"],
+  ["Demonstrate","Four memory errors one by one: leak, dangling, double-free, use-after-free — catch each with ASan"],
+  ["Build","Binary tree: insert, search, inorder/preorder/postorder, height, free_tree — all with raw pointers"],
+  ["Write","Custom new/delete via malloc/free; log every allocation with size, address, and source location"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p2",label:"Phase 2 — User-Defined Types & OOP",
+ col:"#3ecf8e",bg:"#071a12",txt:"#5ae8a8",tag:"OOP",
+ milestone:{title:"Milestone: Game Physics Engine",desc:"Build a 2D physics engine using OOP principles.",items:["Vec2/Vec3 with operators","Shape hierarchy (Circle, Box, Polygon)","Collision detection (AABB + SAT)","RigidBody with velocity/force","PhysicsWorld update loop"]},
+ items:[
+{n:19,title:"Structs & Classes — Fundamentals",diff:"B",time:"3–4 h",prereqs:[16,17],
+ concepts:["struct vs class (access default only)","Member variables","Member functions","this pointer","Public/protected/private","Encapsulation","Class invariants","Method chaining"],
+ study:"A class is a value type with invariants — conditions that must always be true for a valid object. Encapsulation enforces invariants by making state private. The this pointer is an implicit first argument to every non-static member function. Understand it explicitly to master method chaining and self-comparison.",
+ tasks:[
+  ["Build","Point2D, Rectangle, Circle, Triangle: private fields; getters/setters; area(), perimeter(), toString()"],
+  ["Write","this pointer: method chaining builder pattern; self-comparison in operator==; disambiguation"],
+  ["Demonstrate","struct vs class: identical code with each keyword; show the only difference is default access"],
+  ["Build","Student class: name, ID, grades vector; GPA computation; letter grade; formatted report card"],
+  ["Build","Date class: year/month/day; validate in constructor; addDays(); daysBetween(); print formatted"]
+ ]},
+{n:20,title:"Constructors & Destructors",diff:"I",time:"4–5 h",prereqs:[18,19],
+ concepts:["Default/parameterized/delegating/copy constructor","explicit keyword","Member initializer list","Initialization order","RAII pattern","Destructor","Object lifetime trace"],
+ study:"RAII (Resource Acquisition Is Initialization) is the most important C++ idiom: a resource is acquired in the constructor and released in the destructor. Since destructors always run (even when exceptions are thrown), RAII guarantees no leaks. The member initializer list initializes in declaration order — not the order you write the list.",
+ tasks:[
+  ["Instrument","Print in every ctor/dtor; trace all scenarios: local, heap, array, temporary, return value — explain each"],
+  ["Write","All constructor types in one class: default, parameterized, delegating, copy — trace which fires when"],
+  ["Implement","String class: ctor from const char*; dtor frees heap; copy ctor deep-copies; copy assign deep-assigns"],
+  ["Show","Init list order bug: list order ≠ declaration order; show wrong result; fix; understand the rule"],
+  ["Write","explicit ctor: prevent MyClass x = 5 implicit conversion; show compile error; explain when explicit is correct"]
+ ]},
+{n:21,title:"Operator Overloading",diff:"I",time:"4–5 h",prereqs:[19,20],
+ concepts:["Member vs free function operators","Symmetric operators as friends","Stream operators <</>","Subscript/call operator","Increment/decrement","Conversion operators","Hidden friend idiom","Spaceship operator <=>"],
+ study:"Symmetric operators (==, +, etc.) should be free functions so that both sides can participate in implicit conversion. Stream operators must be free functions (lhs is ostream, not your class). The spaceship operator <=> (C++20) generates all comparison operators from one definition.",
+ tasks:[
+  ["Build","Vector2D: +,-,*scalar,/scalar, dot(), cross(), ==,!=,+=,-=, unary-, <<, >> — all correct semantics"],
+  ["Build","Matrix<T,R,C>: +,*,-,==,!=, ()(row,col), [], scalar*, <<; static_assert dimension mismatch at compile time"],
+  ["Build","BigInteger: arbitrary precision +,-,*,==,<,>,<<,>>; test: Fibonacci(100), (2^64)^2 — verify correctness"],
+  ["Implement","Iterator class: ++,--, *, ->, ==, != — works with range-for and std::sort"],
+  ["Write","Conversion operators: to double, to string, to bool; show when implicit conversion causes silent bugs"]
+ ]},
+{n:22,title:"Rule of 3 / 5 / 0",diff:"I",time:"4–5 h",prereqs:[20,21],
+ concepts:["Copy constructor","Copy assignment","Destructor","Move constructor","Move assignment","=delete","=default","Self-assignment check","noexcept on move ops"],
+ study:"Rule of 3: if you write a destructor, copy constructor, or copy assignment, write all three — they all manage the same resource. Rule of 5: add move operations for efficiency. Rule of 0: use smart pointers and std::vector so the compiler generates correct Rule of 5 for free — prefer this. noexcept on move ops enables std::vector to use them during reallocation.",
+ tasks:[
+  ["Implement","Buffer (owns heap array): Rule of 3; instrument each; copy counter; verify correct firing"],
+  ["Add","Move ctor + move assign to Buffer; count moves separately; prove moves are O(1) vs O(n) copies"],
+  ["Write","Rule of 0: replace raw pointer with unique_ptr; verify compiler-generated Rule of 5 is correct"],
+  ["Demonstrate","=delete non-copyable class; =default explicit compiler-generated; show in error messages"],
+  ["Benchmark","Copy vs move for 10MB Buffer: 10,000 ops each; demonstrate 1000x+ speedup from move"]
+ ]},
+{n:23,title:"Inheritance & Polymorphism",diff:"I",time:"5–6 h",prereqs:[20,21,22],
+ concepts:["public/protected/private inheritance","virtual functions","override/final","Pure virtual/abstract class","vtable mechanism","Object slicing","Liskov Substitution Principle","Virtual destructor"],
+ study:"A vtable is a per-class table of function pointers. Every object with virtual functions has a hidden vptr pointing to its vtable. Virtual dispatch reads the vptr, looks up the function, and calls it — about 1 extra indirection. Object slicing happens when you copy a derived object into a base by value — the derived parts vanish silently.",
+ tasks:[
+  ["Build","Shape→Circle/Rectangle/Triangle/Polygon: virtual area(), perimeter(), toString(); polymorphic container"],
+  ["Demonstrate","Object slicing: copy derived into base by value; show lost data; fix with pointer/reference"],
+  ["Write","Abstract class: pure virtual interface; show you cannot instantiate it; two concrete derived types"],
+  ["Build","override/final: show override catches wrong signature; final prevents further override — both errors at compile time"],
+  ["Write","Virtual destructor: demonstrate memory leak without it; fix; verify with Valgrind"]
+ ]},
+{n:24,title:"RTTI, Multiple Inheritance & Mixins",diff:"I",time:"4–5 h",prereqs:[23],
+ concepts:["dynamic_cast","typeid","type_info","RTTI overhead","Multiple inheritance","Diamond problem","Virtual inheritance","Mixin pattern","Constructor order in MI"],
+ study:"RTTI (Run-Time Type Information) enables dynamic_cast (safe downcast) and typeid (runtime type). Multiple inheritance is useful for mixins — adding capabilities to classes without changing their hierarchy. The diamond problem occurs when two base classes share a common ancestor; virtual inheritance creates a single shared subobject.",
+ tasks:[
+  ["Implement","Polymorphic container: vector<unique_ptr<Shape>>; dynamic_cast to check type; handle nullptr"],
+  ["Demonstrate","typeid: compare types at runtime; show it works correctly through virtual dispatch"],
+  ["Build","Mixin pattern: Printable, Serializable, Comparable mixins; class inherits multiple; all work together"],
+  ["Demonstrate","Diamond problem: Animal→Mammal+Bird→Bat; ambiguity without virtual; fix with virtual inheritance"],
+  ["Benchmark","Virtual dispatch vs function pointer vs direct call: 100M calls; measure cycle cost per call"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p3",label:"Phase 3 — STL Mastery",
+ col:"#20a0a0",bg:"#061414",txt:"#40c8c8",tag:"STL",
+ milestone:{title:"Milestone: Implement STL Subset",desc:"Build your own mini-STL with correct semantics.",items:["MyVector<T> — growable array","MyMap<K,V> — red-black tree map","MyHashMap<K,V> — open-addressing hash table","MyAllocator<T> — pluggable allocator","Algorithms: sort, find, transform, accumulate"]},
+ items:[
+{n:25,title:"Iterators — Complete Mastery",diff:"I",time:"4–5 h",prereqs:[16,17,23],
+ concepts:["Input/output/forward/bidirectional/random-access/contiguous categories","iterator_traits","std::advance/distance/next/prev","Sentinel types (C++20)","Iterator invalidation rules","Reverse iterators","Insert iterators"],
+ study:"Iterators are the glue between algorithms and containers. The iterator category determines which algorithms can be used: std::sort requires random-access, std::find works with any input iterator. iterator_traits lets algorithms query the category. Knowing invalidation rules prevents dangling iterator bugs.",
+ tasks:[
+  ["Build","Input iterator for CSV file: reads one record per *; single-pass; works with std::copy and std::for_each"],
+  ["Implement","Bidirectional iterator for doubly-linked list: ++,--, *, ->, ==, != ; reverse iteration correct"],
+  ["Build","Random-access iterator for flat 2D array: +, -, [], <, >, <=, >=; pointer arithmetic; std::sort works"],
+  ["Write","iterator_traits<T>: extract value_type, difference_type, pointer, reference, iterator_category for any iterator"],
+  ["Build","Sentinel-based range for null-terminated C-string: begin() gives pointer; end() gives NullSentinel"]
+ ]},
+{n:26,title:"std::vector — Complete Mastery",diff:"I",time:"4–5 h",prereqs:[22,25],
+ concepts:["Dynamic array internals","Capacity vs size","Amortized O(1) push_back","Iterator/pointer/reference invalidation","emplace_back vs push_back","reserve/shrink_to_fit","SBO (Small Buffer Optimization) preview"],
+ study:"std::vector is the most important container. Internally it's three pointers: begin, end (size), capacity. When push_back exceeds capacity, it allocates 2x and moves all elements. This invalidates ALL iterators, pointers, and references. reserve() prevents reallocation for known sizes. emplace_back constructs in-place — one less copy/move.",
+ tasks:[
+  ["Implement","MyVector<T>: heap buffer; push_back with 2x growth; insert_at; erase_at; resize; reserve; copy/move"],
+  ["Demonstrate","Iterator invalidation: save iterator; push_back past capacity; show dangling iterator → crash with ASan"],
+  ["Write","emplace_back vs push_back: count ctor calls; verify emplace constructs exactly once in-place"],
+  ["Benchmark","push_back vs reserve+push_back vs resize+assign: 10M elements; show allocation count difference"],
+  ["Build","SBO vector: store N≤8 elements inline on stack; no heap; benchmark vs std::vector"]
+ ]},
+{n:27,title:"Associative Containers",diff:"I",time:"4–5 h",prereqs:[25,26],
+ concepts:["std::set/multiset (red-black tree)","std::map/multimap","ordered iteration","lower_bound/upper_bound/equal_range","Node handles (C++17)","Transparent comparators (C++14)","Stable iteration guarantee"],
+ study:"std::map/set are red-black trees: guaranteed O(log n) worst case, ordered iteration, stable iterators (only erase invalidates the erased element's iterator). lower_bound gives you ≥ a key in O(log n) — useful for range queries. Node handles (C++17) allow zero-copy node transfer between containers.",
+ tasks:[
+  ["Build","Phone book: map<string, vector<string>>; add/remove/lookup; iterate alphabetically; serialize to file"],
+  ["Implement","Top-K words: count with map<string,int>; extract to multimap sorted by frequency; print top 20"],
+  ["Write","Range queries with lower_bound/upper_bound: find all keys in [lo, hi]; erase a range efficiently"],
+  ["Demonstrate","Iterator stability: insert/erase don't invalidate other iterators; show vs vector invalidation"],
+  ["Write","Heterogeneous lookup: map<string,int,less<>> with string_view key; no temporary string construction"]
+ ]},
+{n:28,title:"Unordered Containers & Hash Tables",diff:"I",time:"4–5 h",prereqs:[25,26],
+ concepts:["Hash function","Separate chaining","Load factor","Rehashing","Custom hash<T>","reserve() for hash tables","max_load_factor","Hash flooding defense","unordered_set/map/multiset/multimap"],
+ study:"Hash tables give O(1) average case for lookup/insert/erase. The load factor = elements/buckets — at ~0.75 they rehash. Writing good custom hash functions is critical: bad hashes cause O(n) degradation. Hash flooding is a real attack — use SipHash for security-sensitive applications.",
+ tasks:[
+  ["Implement","MyHashMap<K,V>: open addressing with linear probing; resize at 0.75; tombstone deletion"],
+  ["Write","Custom hash for: Point2D, pair<string,int>, tuple<int,int,int> — use FNV-1a combining"],
+  ["Demonstrate","Hash collision worst case: craft keys with same hash; show O(n) degradation; fix with better hash"],
+  ["Benchmark","unordered_map vs map: 10M insert, 10M lookup, 10M erase; plot time; explain crossover point"],
+  ["Build","Concurrent sharded hash map: 64 shards each with own mutex; benchmark throughput vs single-mutex"]
+ ]},
+{n:29,title:"std::string, string_view & Formatting",diff:"I",time:"3–4 h",prereqs:[15,26],
+ concepts:["SSO (Small String Optimization)","string_view non-owning ref","String operations","starts_with/ends_with (C++20)","std::format (C++20)","Custom formatter<T>","String interning"],
+ study:"SSO stores strings ≤15 chars inline — no heap allocation. string_view is a (pointer, length) pair — zero-copy substring passing. std::format (C++20) is type-safe, faster than stringstream, and produces better error messages than printf. Custom formatter<T> specialization makes your types format-able.",
+ tasks:[
+  ["Demonstrate","SSO: small strings don't allocate; large strings do; benchmark 10M constructions each way"],
+  ["Write","string_view: passing substrings without allocation; safe lifetime rules; dangling sv from temporary"],
+  ["Implement","String utilities: split, trim, join, replace_all, to_upper, to_lower, count_occurrences"],
+  ["Write","std::format: all specifiers — width, align, fill, precision, hex, binary, float, custom type"],
+  ["Build","CSV tokenizer: parse line into vector<string_view> with zero heap allocations; handle quoted fields"]
+ ]},
+{n:30,title:"Algorithms & Ranges (C++20)",diff:"I",time:"5–6 h",prereqs:[25,26,27,28],
+ concepts:["Non-modifying/modifying/sorting/numeric algorithms","Execution policies (par, par_unseq)","std::ranges (C++20)","Views (filter/transform/take/drop/join)","Lazy evaluation","Projections","range adaptors |"],
+ study:"Know every algorithm in <algorithm> and <numeric> — there are ~100. Ranges (C++20) make algorithms composable with | operator: data | filter(...) | transform(...) | take(10). Views are lazy — they don't compute until iterated. This prevents intermediate allocations and improves performance.",
+ tasks:[
+  ["Write","All 20+ non-modifying algorithms with examples: find, count, all_of, any_of, none_of, search, mismatch"],
+  ["Implement","Pipeline using ranges: integers | filter(is_prime) | transform(square) | take(100) | sum — verify lazy"],
+  ["Build","Text analysis pipeline: read file | split words | sort | group | count | top 20 — all with ranges"],
+  ["Write","Parallel algorithms: std::transform + std::reduce with par_unseq on 100M ints; benchmark vs serial"],
+  ["Implement","Custom range view: sliding_window<N> view yielding N-element subranges; lazy; works with all algorithms"]
+ ]},
+{n:31,title:"Smart Pointers — Complete Mastery",diff:"I",time:"4–5 h",prereqs:[20,22,23],
+ concepts:["unique_ptr (exclusive ownership)","shared_ptr (reference counted)","weak_ptr (non-owning)","Control block","Custom deleters","make_unique/make_shared","enable_shared_from_this","Circular reference danger"],
+ study:"unique_ptr is zero-overhead — in release mode it compiles to the same code as a raw pointer. shared_ptr has a control block with atomic reference counts — accessing it is two indirections. weak_ptr breaks ownership cycles. enable_shared_from_this lets an object get a shared_ptr to itself safely.",
+ tasks:[
+  ["Implement","MyUniquePtr<T>: RAII; no copy; move-only; custom deleter support; operator*, operator->"],
+  ["Implement","MySharedPtr<T>: reference-counted control block; copy increments; destructor decrements; thread-safe"],
+  ["Demonstrate","Circular reference: parent/child with shared_ptr forms cycle; show leak; fix with weak_ptr"],
+  ["Build","Tree using unique_ptr children: insert/search/print; no leaks; move subtrees between trees"],
+  ["Write","Custom deleters: file handle, mmap region, C API resource — wrap each in unique_ptr with lambda deleter"]
+ ]},
+{n:32,title:"Function Objects, Lambdas & std::function",diff:"I",time:"3–4 h",prereqs:[14,31],
+ concepts:["Functors (function objects)","Lambda syntax","All capture modes","Generic lambdas (C++14)","Immediately-invoked lambdas","std::function type erasure overhead","std::invoke","Stateful lambdas","Closures"],
+ study:"Lambdas are syntactic sugar for anonymous function objects — the compiler generates a class with operator(). Capture by reference [&] can dangle after scope exit. std::function has type-erasure overhead (~10–50 ns) vs a direct call (~0 ns). Generic lambdas (auto params) generate a template operator().",
+ tasks:[
+  ["Write","Every lambda form: no capture, [x], [&x], [=], [&], [this], generic (auto), noexcept, constexpr"],
+  ["Implement","Comparator library: ascending, descending, by_field<T,F>, case_insensitive, compose — lambda and functor"],
+  ["Build","Event system with std::function: subscribe/unsubscribe/fire; type-safe generic events"],
+  ["Write","Closure state: counter, memoize, accumulate — demonstrate capture by value vs reference for each"],
+  ["Benchmark","Lambda vs std::function vs virtual call vs function pointer: 100M calls; show overhead"]
+ ]},
+{n:33,title:"Allocators & PMR",diff:"E",time:"5–6 h",prereqs:[18,31],
+ concepts:["std::allocator concept","allocator_traits","Polymorphic Memory Resources (pmr)","monotonic_buffer_resource","pool_resource","scoped_allocator_adaptor","Rebind"],
+ study:"The Allocator concept lets you plug any memory source into STL containers. PMR (C++17) is cleaner: pass a memory_resource* to containers at construction. monotonic_buffer_resource is an arena — allocate from a stack buffer with zero heap. This is how you write high-performance code that never allocates on the heap in hot paths.",
+ tasks:[
+  ["Implement","Tracking allocator: log every allocation/deallocation with size, address, call depth"],
+  ["Build","Arena allocator conforming to Allocator concept; plug into std::vector, std::list, std::map"],
+  ["Demonstrate","pmr::monotonic_buffer_resource with stack buffer: pmr::vector with no heap; verify with tracker"],
+  ["Write","pmr::pool_resource: fixed-size pools; benchmark vs system allocator on 10M small allocations"],
+  ["Build","Nested pmr containers: vector<pmr::vector<int>> — all inner vectors use same arena as outer container"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p4",label:"Phase 4 — Templates & Generic Programming",
+ col:"#e08030",bg:"#1a0e04",txt:"#f5a050",tag:"Templates",
+ milestone:{title:"Milestone: Generic Data Structure Library",desc:"Build a complete generic library tested against std:: equivalents.",items:["Array<T,N> (like std::array)","Vector<T,A> with custom allocator","Optional<T> from scratch","Variant<Types...> from scratch","StaticFunction<R(Args...)> (no heap)"]},
+ items:[
+{n:34,title:"Function Templates",diff:"I",time:"3–4 h",prereqs:[14,25],
+ concepts:["Template syntax","Type deduction rules","Explicit instantiation","Template specialization","Non-type template parameters","Template argument deduction (CTAD)","Instantiation cost"],
+ study:"Function templates generate a new function for each distinct type combination at compile time. Type deduction infers template arguments from function arguments. Non-type template parameters (e.g., size_t N) allow compile-time constants as parameters. Explicit specialization provides a different implementation for a specific type.",
+ tasks:[
+  ["Write","min<T>, max<T>, swap<T>, abs<T>, clamp<T> — generic versions working for all comparable types"],
+  ["Write","sort adapter: sort any container with begin()/end() using any comparator; works with custom types"],
+  ["Implement","print_all<Args...>: print any number of args separated by commas using C++17 fold expression"],
+  ["Demonstrate","Type deduction: all deduction rules; explicit override when deduction fails or picks wrong type"],
+  ["Write","Non-type template: Array<T,N> compile-time size; compare codegen to std::array; zero-overhead"]
+ ]},
+{n:35,title:"Class Templates",diff:"I",time:"4–5 h",prereqs:[20,34],
+ concepts:["Class template syntax","Member function templates","Full/partial specialization","Template template parameters","Dependent names","typename/template disambiguators","CTAD guides"],
+ study:"Partial specialization lets you provide different implementations for subsets of types: T* specialization handles all pointer types. Dependent names require typename because the compiler doesn't know if they're types until instantiation. CTAD (Class Template Argument Deduction) eliminates redundant type annotations.",
+ tasks:[
+  ["Build","Stack<T>: push/pop/top/empty/size with dynamic array; test int, string, user-defined type"],
+  ["Build","Optional<T> from scratch: stores value or empty; value_or(); operator*/->; operator bool; no dynamic alloc"],
+  ["Implement","Pair<T,U> and Tuple<Types...> with get<N>(); compare semantics to std::pair and std::tuple"],
+  ["Write","Partial specialization: Traits<T> general; Traits<T*> for pointers; Traits<void> for void case"],
+  ["Build","Matrix<T,R,C>: operator*; static_assert(C1==R2) on multiply; CTAD guide from initializer list"]
+ ]},
+{n:36,title:"Template Metaprogramming",diff:"E",time:"5–6 h",prereqs:[35],
+ concepts:["Type traits","std::integral_constant","Compile-time recursion","Specialization as base case","enable_if","SFINAE","void_t detection","if constexpr (C++17)","consteval (C++20)"],
+ study:"Template metaprogramming computes at compile time. Type traits are compile-time predicates (is_integral<T>::value). SFINAE: Substitution Failure Is Not An Error — an invalid substitution removes an overload from consideration instead of causing a compile error. if constexpr (C++17) is cleaner: it discards the not-taken branch at compile time.",
+ tasks:[
+  ["Implement","Type traits from scratch: is_integral<T>, is_pointer<T>, is_same<T,U>, remove_const<T>, add_pointer<T>"],
+  ["Write","Compile-time Fibonacci: constexpr recursive; template specialization recursive; compare codegen"],
+  ["Implement","TypeList<Types...>: Length<>, TypeAt<N,List>, Append<T,List>, Contains<T,List> — all compile-time"],
+  ["Write","enable_if overloads: different function bodies for integral vs floating-point; verify correct selection"],
+  ["Build","if constexpr serializer: serialize<T>(val) writes int as 4 bytes, float as IEEE-754, string as len+data"]
+ ]},
+{n:37,title:"Variadic Templates & Parameter Packs",diff:"E",time:"4–5 h",prereqs:[36],
+ concepts:["Parameter packs","Pack expansion","Fold expressions (C++17)","sizeof...","Index sequences","std::apply","Perfect forwarding with variadics","Recursive variadic patterns"],
+ study:"Variadic templates accept any number of type arguments. Fold expressions (C++17) apply a binary operator over a pack: (args + ...) for sum. Index sequences enable tuple-style compile-time indexing. Combine with perfect forwarding for generic factories.",
+ tasks:[
+  ["Implement","Typesafe printf: format_string<Args...> with compile-time format validation; fold expression print"],
+  ["Build","make_tuple, get<N>, tuple_cat, std::apply — all from first principles; verify semantics match std::"],
+  ["Write","Recursive variadic: sum, product, all_of, any_of using both recursion and fold expressions — compare"],
+  ["Implement","FunctionTraits<F>: extract return type, arity, argument types from function/lambda/member function"],
+  ["Build","visit<Visitor, Variants...>: compile-time dispatch; call visitor with each possible variant type"]
+ ]},
+{n:38,title:"Concepts (C++20)",diff:"I",time:"4–5 h",prereqs:[36,37],
+ concepts:["requires expressions (simple/compound/nested)","concept keyword","Abbreviated function templates","Concept subsumption","Standard library concepts (Integral, Range, Invocable)","Ad-hoc requires","Concept-based overloading"],
+ study:"Concepts constrain template parameters, giving compiler errors at the point of use rather than deep in instantiation. Subsumption: if concept C2 requires C1, then C2 is more constrained — C2-constrained overloads are preferred over C1-constrained ones. Use standard library concepts before writing your own.",
+ tasks:[
+  ["Write","Addable<T>, Comparable<T>, Printable<T>, Container<T>, Numeric<T> with full requires expressions"],
+  ["Refactor","All previous templates to use concepts instead of SFINAE; compare error message quality"],
+  ["Write","Concept overloading: advance<It> with 3 overloads for random-access / bidirectional / forward iterators"],
+  ["Build","Concept-checked matrix library: Matrix requires FloatingPoint element; Operations require compatible dims"],
+  ["Write","Ad-hoc requires: template<typename T> requires (sizeof(T) <= 8 && std::is_trivially_copyable_v<T>)"]
+ ]},
+{n:39,title:"Policy-Based Design & Advanced Patterns",diff:"E",time:"5–6 h",prereqs:[35,36,37,38],
+ concepts:["Policy classes","Host class","CRTP (Curiously Recurring Template Pattern)","Expression templates","Type erasure without virtual","EBO (Empty Base Optimization)","Niebloid","Customization points"],
+ study:"Policy-based design separates algorithm from policy: SmartArray<T, SortPolicy, AllocPolicy> can swap behaviors without changing the container. CRTP adds functionality (e.g., all comparison operators from one) at zero virtual cost. Expression templates make v1+v2+v3 create a lazy expression tree — materialized only on assignment.",
+ tasks:[
+  ["Build","Policy-based sorted array: SmartArray<T, SortPolicy, AllocPolicy> — swap all policies independently"],
+  ["Implement","CRTP Comparable<T>: derive !=, <=, >=, > from just operator== and operator<; verify all work"],
+  ["Build","Expression template Vector: v1+v2+v3 creates lazy expression; materializes only on assignment — no temps"],
+  ["Implement","Type-erased Callable<R(Args...)>: SBO (small-buffer optimization) for small callables; no heap"],
+  ["Write","EBO: verify empty base takes zero space with sizeof; Niebloid preventing ADL hijacking in algorithms"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p5",label:"Phase 5 — Move Semantics & Value Categories",
+ col:"#d45090",bg:"#1a0610",txt:"#f070b0",tag:"Modern C++",
+ milestone:{title:"Milestone: Move-Optimized Container Suite",desc:"Demonstrate mastery of move semantics with measurable performance gains.",items:["MoveOnlyFileHandle RAII wrapper","StringBuffer with SSO + move","MoveAwareVector with move semantics","PerfectForwardingFactory<T>","Benchmark: copies vs moves (1000x speedup proof)"]},
+ items:[
+{n:40,title:"Value Categories",diff:"I",time:"3–4 h",prereqs:[17,22],
+ concepts:["lvalue (identity, addressable)","prvalue (no identity, temporary)","xvalue (expiring)","glvalue / rvalue","decltype value category rules","std::move is just a cast","Reference collapsing rules"],
+ study:"Every C++ expression has a value category. lvalues have identity (you can take their address). prvalues are temporaries. xvalues are lvalues being moved from (expiring). std::move is NOT a move — it's a cast to rvalue reference (T&&). The actual move happens in the move constructor or assignment operator that gets called.",
+ tasks:[
+  ["Write","Value category classifier: for 20 expressions, state the category; verify with decltype and binding tests"],
+  ["Demonstrate","std::move is just a cast: show same asm as static_cast<T&&>; it performs no data movement"],
+  ["Write","All binding rules: T&, const T&, T&&, const T&&, auto&&; show which binds to which with examples"],
+  ["Build","is_lvalue/is_rvalue/is_xvalue type trait using decltype; verify on 20 different expression types"],
+  ["Write","decltype(auto) return: preserves value category from return statement; compare to plain auto"]
+ ]},
+{n:41,title:"Move Semantics — Deep Mastery",diff:"I",time:"4–5 h",prereqs:[22,40],
+ concepts:["Move constructor","Move assignment","Resource theft pattern","noexcept guarantee (vector optimization)","Moved-from state (valid but unspecified)","std::exchange","RVO/NRVO","Guaranteed copy elision (C++17)"],
+ study:"After moving, the source must be in a valid-but-unspecified state (destroyable, assignable, but no guarantees beyond that). noexcept on move operations is critical: std::vector uses move during reallocation ONLY if the move is noexcept — otherwise it falls back to copy for exception safety. NRVO eliminates the move entirely for named local returns.",
+ tasks:[
+  ["Implement","FileHandle: move-only RAII; move steals fd; dtor closes if valid; no double-close — verify with strace"],
+  ["Build","MoveTracker: counts copies and moves separately; plug into containers; see exactly when each fires"],
+  ["Demonstrate","NRVO: named return value optimization; show single construction with -O2; no move in assembly"],
+  ["Write","std::exchange pattern: move member then zero it atomically; show canonical 'steal' implementation"],
+  ["Benchmark","String concat: 1000 copies vs 1000 moves vs in-place; plot performance; explain why moves win"]
+ ]},
+{n:42,title:"Perfect Forwarding & Universal References",diff:"I",time:"4–5 h",prereqs:[37,41],
+ concepts:["Forwarding references (T&&)","Reference collapsing (4 rules)","std::forward","Perfect forwarding factories","Forwarding through variadic templates","Emplace patterns","Move-only types in containers"],
+ study:"T&& in a template context is NOT an rvalue reference — it's a forwarding reference that deduces to T& for lvalues and T&& for rvalues. Reference collapsing collapses & and && combinations. std::forward preserves the original value category. This is how emplace_back constructs in-place with no extra copies.",
+ tasks:[
+  ["Write","Wrapper<T> forwarding ctor args to T; compare with make_shared — both use perfect forwarding"],
+  ["Implement","make_unique<T> equivalent using perfect forwarding; test with types having many ctor signatures"],
+  ["Write","All 4 reference collapsing rules: T& & → T&, T& && → T&, T&& & → T&, T&& && → T&&; verify each"],
+  ["Build","Emplace-style factory: construct in-place via forwarding; no extra copies through any layer"],
+  ["Write","Variadic forwarding logger: forwards message to multiple sinks without copying the message"]
+ ]},
+{n:43,title:"std::optional, std::variant & std::any",diff:"I",time:"4–5 h",prereqs:[35,41],
+ concepts:["std::optional (nullable value, no heap)","std::variant (type-safe union)","std::any (type-erased)","std::visit (exhaustive dispatch)","Monadic optional (C++23: and_then, transform)","Discriminated unions","Pattern matching preview"],
+ study:"optional<T> stores T directly (no heap allocation) or nothing — far better than nullable pointers for value semantics. variant<T1,T2,T3> is a type-safe discriminated union — visit ensures exhaustive handling. any can store any type with type erasure but requires RTTI. Use variant when types are known, any when they're not.",
+ tasks:[
+  ["Implement","optional<T> from scratch: aligned storage; has_value; value/value_or; operator*/->; emplace"],
+  ["Build","Expression parser returning variant<Number,BinOp,Identifier>: visit for eval, print, typecheck"],
+  ["Write","optional chain: optional<User> → and_then(get_address) → and_then(get_city) → value_or('unknown')"],
+  ["Implement","variant<int,double,string,vector<int>>: all visit cases; ensure exhaustive; benchmark vs virtual dispatch"],
+  ["Build","Config system using any: store heterogeneous config values; type-safe get<T>(); detect type mismatch"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p6",label:"Phase 6 — Concurrency & Parallelism",
+ col:"#7c6af7",bg:"#0e0c20",txt:"#a090f5",tag:"Concurrency",
+ milestone:{title:"Milestone: Lock-Free Job System",desc:"Build a production-quality work-stealing job scheduler.",items:["Work-stealing deque (lock-free)","Thread pool with N worker threads","Parallel for<N> with auto-balancing","Future<T> + Promise<T> from scratch","Benchmark: serial vs parallel for 10M tasks"]},
+ items:[
+{n:44,title:"Thread Model & jthread",diff:"I",time:"4–5 h",prereqs:[18,31],
+ concepts:["std::thread","hardware_concurrency","std::jthread (C++20)","stop_token/stop_source","thread_local","Thread lifecycle","Data races (UB)","RAII thread management"],
+ study:"A data race is undefined behavior in C++ — not just 'possibly wrong result'. UBSan and ThreadSanitizer detect them at runtime. jthread (C++20) automatically joins on destruction and supports cooperative cancellation via stop_token. thread_local gives each thread its own copy of a variable.",
+ tasks:[
+  ["Build","Parallel reduction: N threads each sum a chunk; combine results; verify identical to serial result"],
+  ["Demonstrate","Data race with TSan: two threads incrementing counter without sync; show torn read; fix with atomic"],
+  ["Write","jthread with stop_source: cancel from outside the thread; show clean shutdown; verify with TSan"],
+  ["Build","Thread pool v1: N fixed threads; std::function task queue; workers pull and execute; RAII shutdown"],
+  ["Implement","Thread-local cache: per-thread object pool; no global mutex in hot path; benchmark vs shared pool"]
+ ]},
+{n:45,title:"Mutexes & Synchronization",diff:"I",time:"4–5 h",prereqs:[44],
+ concepts:["mutex/recursive_mutex/timed_mutex","shared_mutex (readers-writer)","lock_guard/unique_lock/scoped_lock","Deadlock patterns","Lock ordering","std::lock (deadlock-free)","condition_variable","Spurious wakeup"],
+ study:"RAII lock guards (lock_guard, unique_lock) are mandatory — never acquire a mutex without RAII. Deadlock happens when two threads each hold one lock the other needs. std::scoped_lock acquires multiple mutexes atomically using a deadlock-avoidance algorithm. Always use the predicate form of condition_variable::wait to handle spurious wakeups.",
+ tasks:[
+  ["Implement","Thread-safe blocking queue<T>: push/pop with mutex + condition_variable; pop blocks when empty"],
+  ["Implement","Read-write cache: shared_mutex; many simultaneous readers; exclusive writer; measure RW ratio benefit"],
+  ["Demonstrate","Deadlock: two threads acquiring locks in opposite order; fix correctly with std::scoped_lock"],
+  ["Build","Semaphore from mutex + condvar + counter: acquire/release/try_acquire; correct spurious-wakeup handling"],
+  ["Write","Pipeline with back-pressure: 3-stage pipeline; bounded queues; producer blocks when buffer full"]
+ ]},
+{n:46,title:"Atomics & C++ Memory Model",diff:"E",time:"6–7 h",prereqs:[8,45],
+ concepts:["atomic<T>","memory_order_relaxed/acquire/release/acq_rel/seq_cst","Happens-before relation","Synchronizes-with","memory_fence","CAS (compare_exchange_weak/strong)","ABA problem","Spinlock"],
+ study:"The C++ memory model defines when stores by one thread are visible to another. seq_cst is safest but adds full memory barriers. acquire/release pairs synchronize: a store(release) synchronizes-with a load(acquire) of the same atomic. relaxed has no ordering — valid only for statistics counters. ABA: a CAS from A→B→A appears unchanged — add a version counter.",
+ tasks:[
+  ["Write","Memory model litmus tests: show why relaxed is wrong for producer-consumer; fix with acquire/release"],
+  ["Implement","Spinlock: atomic_flag test_and_set(acquire) to lock; store(false,release) to unlock; backoff strategy"],
+  ["Build","Lock-free stack with CAS: push/pop; handle ABA by packing version counter in high bits"],
+  ["Write","Seqlock: writer bumps odd version; readers retry if version is odd or changes; benchmark vs mutex"],
+  ["Implement","Epoch-based memory reclamation: grace period tracking; safe deferred free; no ABA; TSan-clean"]
+ ]},
+{n:47,title:"Futures, Promises & Coroutines",diff:"E",time:"6–7 h",prereqs:[45,46],
+ concepts:["future/promise","packaged_task","std::async (launch::async vs deferred)","shared_future","Coroutine frame","co_await/co_yield/co_return","promise_type protocol","Generator<T>","Task<T>","Symmetric transfer"],
+ study:"std::async with launch::async always creates a thread. Without the launch policy it may be lazy — always specify. Coroutines (C++20) suspend and resume — the coroutine frame lives on the heap between suspensions. Generator<T> uses co_yield for lazy sequences. Task<T> uses co_await for async pipelines without callback hell.",
+ tasks:[
+  ["Build","Parallel merge sort: async per-split until depth limit; join futures; benchmark vs serial sort"],
+  ["Write","Promise exception transport: set_exception(eptr); future.get() rethrows; chain with shared_future"],
+  ["Build","Thread pool v2: packaged_task based; submit<F>(f, args...) returns typed future<result>"],
+  ["Implement","Generator<T>: co_yield lazy sequence; range-for compatible; zero-overhead vs hand-coded iterator"],
+  ["Build","Coroutine event loop: Task<T> awaitable; symmetric transfer; no stack growth; I/O event integration"]
+ ]},
+{n:48,title:"Lock-Free Data Structures",diff:"R",time:"8–10 h",prereqs:[46,47],
+ concepts:["MPSC/MPMC queues","Michael-Scott queue","Hazard pointers","Epoch GC","Lock-free ring buffer","ABA prevention","CDSChecker verification","DWCAS (Double-Wide CAS)"],
+ study:"Lock-free code is notoriously hard to get right. The Michael-Scott queue is the canonical lock-free FIFO. Hazard pointers announce which nodes a thread is currently reading — preventing early free. Epoch-based reclamation waits for all threads to pass a grace period before freeing. Verify everything with ThreadSanitizer.",
+ tasks:[
+  ["Implement","Lock-free MPSC queue: single consumer reads head; multiple producers CAS tail; benchmark vs mutex"],
+  ["Build","Lock-free ring buffer: power-of-2 size; separate atomic head/tail; no ABA; benchmark throughput"],
+  ["Implement","Hazard pointer scheme: per-thread hazard list; retire safely; verify with TSan; measure overhead"],
+  ["Write","Michael-Scott MPMC queue: complete implementation; document every memory_order with justification"],
+  ["Build","Lock-free sharded hash map: per-bucket CAS; resize with migration; linearizable operations; TSan-clean"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p7",label:"Phase 7 — Toolchain, ABI & Linker Internals",
+ col:"#4f9ef8",bg:"#060e1a",txt:"#7ab0f7",tag:"Toolchain",
+ milestone:{title:"Milestone: Build System + Plugin Architecture",desc:"Create a complete build system with a runtime plugin loader.",items:["CMake with presets (debug/release/asan/tsan)","Custom CMake find_package module","Versioned shared library (.so)","Runtime plugin loader (dlopen/dlsym)","CI matrix: Ubuntu + macOS + Windows"]},
+ items:[
+{n:49,title:"Preprocessor & Macro Mastery",diff:"I",time:"3–4 h",prereqs:[9],
+ concepts:["Macro expansion order","Token pasting (##)","Stringification (#)","Variadic macros (__VA_ARGS__)","X-macros","Include guards vs #pragma once","Predefined macros (__FILE__ __LINE__ __func__)","Macro pitfalls"],
+ study:"The preprocessor runs before the compiler. Token pasting (##) concatenates tokens; stringification (#) wraps in quotes. X-macros generate parallel data structures from one source. Know macro pitfalls: double evaluation (SQUARE(x++)), missing parentheses, no scoping, no namespacing. Prefer constexpr and inline over function-like macros.",
+ tasks:[
+  ["Write","X-macro: enum + string array + from_string() all generated from one COLORS(X) macro — zero duplication"],
+  ["Demonstrate","Macro pitfalls: SQUARE(x++) double-evaluates; missing parens break precedence — show assembly"],
+  ["Build","Feature flags: #ifdef FEATURE_X with cmake -DFEATURE_X=1; conditional compilation; feature detection"],
+  ["Write","Variadic LOG(level, fmt, ...): expand to fprintf with __FILE__, __LINE__, __func__; levels: DEBUG/INFO/WARN/ERROR"],
+  ["Inspect","g++ -E output of a real .cpp file; count pre/post LOC ratio; trace where each macro comes from"]
+ ]},
+{n:50,title:"ELF, Object Files & Debug Info",diff:"I",time:"4–5 h",prereqs:[49],
+ concepts:["ELF header","Program/section headers",".text/.data/.bss/.rodata sections","Symbol table","Relocation entries","DWARF debug info","nm/objdump/readelf","Weak symbols","Section attributes"],
+ study:"ELF (Executable and Linkable Format) is the standard binary format on Linux. Every symbol in an object file is either defined or an undefined reference to be resolved by the linker. DWARF debug info maps machine instructions back to source lines — GDB reads it. Understanding ELF is essential for debugging production crashes from core dumps.",
+ tasks:[
+  ["Inspect","readelf -a, nm --demangle, objdump -d on a real C++ binary; explain every section's purpose"],
+  ["Write","Assembly function in .s file; link with g++; call from C++ main; inspect symbol type in nm output"],
+  ["Demonstrate","Weak symbols: two TUs define same name with __attribute__((weak)); linker picks one — use for defaults"],
+  ["Build","Custom ELF section: force variable into named section with __attribute__((section('my_data'))); read from another TU"],
+  ["Write","DWARF exploration: compile with -g; read with dwarfdump or llvm-dwarfdump; find source mapping"]
+ ]},
+{n:51,title:"Linker Internals & Symbol Resolution",diff:"E",time:"5–6 h",prereqs:[50],
+ concepts:["Symbol resolution algorithm","Two-pass linking","Static vs dynamic linking","PLT/GOT mechanism","RPATH/RUNPATH","dlopen/dlsym","Symbol versioning","ODR violation","LTO (Link-Time Optimization)","Incremental linking"],
+ study:"The linker resolves symbols in two passes: first collect all defined symbols, then resolve all references. Static linking copies code into the binary. Dynamic linking uses PLT/GOT indirection — every external function call goes through an extra pointer dereference. Symbol versioning allows ABI-compatible updates to shared libraries.",
+ tasks:[
+  ["Build","Versioned shared library (.so): v1 and v2 APIs; symbol versioning; consumer uses both simultaneously"],
+  ["Write","Custom linker script: control section placement; set load address for embedded target; custom symbols"],
+  ["Demonstrate","PLT/GOT overhead: count extra dereference per dynamic call; measure cycle cost vs static linking"],
+  ["Build","Plugin loader: stable C interface; dlopen/dlsym at runtime; version negotiation; graceful fallback"],
+  ["Demonstrate","ODR violation: same inline function defined differently in two TUs; UB; detect with LTO -Wodr"]
+ ]},
+{n:52,title:"ABI, Calling Conventions & Name Mangling",diff:"E",time:"4–5 h",prereqs:[50,51],
+ concepts:["System V AMD64 ABI","Register arguments (rdi,rsi,rdx,rcx,r8,r9)","Return value in rax","Callee/caller-saved registers","Stack frame layout","Red zone (128 bytes below RSP)","Name mangling","extern C","ABI stability for libraries"],
+ study:"The ABI defines how functions communicate at the machine level. The System V AMD64 ABI passes the first 6 integer args in registers — making function calls faster than on 32-bit. Name mangling encodes types into symbol names — required for C++ overloading. extern \"C\" disables mangling for C-compatible APIs.",
+ tasks:[
+  ["Write","Trace a function call: every arg register; return in rax; callee-saved push/pop; frame pointer setup"],
+  ["Implement","extern C wrapper: expose C++ class to C via opaque pointer + C function API; test from C code"],
+  ["Write","Name mangling: c++filt to demangle 20 symbols; understand template, namespace, overload encoding"],
+  ["Build","ABI-stable library: all public APIs use C types and opaque pointers; add v2 field without breaking v1 clients"],
+  ["Demonstrate","Red zone: leaf function using 128B below RSP; show compiler does it; why interrupt handlers must avoid it"]
+ ]},
+{n:53,title:"CMake — Complete",diff:"I",time:"4–5 h",prereqs:[9,51],
+ concepts:["Target-based design","INTERFACE/PUBLIC/PRIVATE link","find_package config mode","CPM/FetchContent","Install rules","Toolchain files","CMake presets","CTest/CPack"],
+ study:"Modern CMake is target-based: you describe relationships between targets (libraries, executables), not compiler flags. target_link_libraries propagates include paths, compile options, and link libraries transitively. Presets (CMakePresets.json) standardize configure/build/test options across CI and development.",
+ tasks:[
+  ["Build","CMake project: static lib + shared lib + exe; target_link_libraries; proper install rules; find_package-able"],
+  ["Write","CMake config file + find module; other projects can find_package(MyLib REQUIRED VERSION 2.0)"],
+  ["Add","CPM.cmake: Catch2, spdlog, nlohmann_json with version pinning and SHA256 hash verification"],
+  ["Build","Cross-compile toolchain file: target ARM64 from x86-64; test with qemu-user; verify binary runs"],
+  ["Write","CMakePresets.json: configure/build/test presets for debug/release/asan/tsan; CI-ready"]
+ ]},
+{n:54,title:"Testing, Debugging & Static Analysis",diff:"I",time:"5–6 h",prereqs:[53],
+ concepts:["Catch2/GTest","Property-based testing (rapidcheck)","libFuzzer","rr (record-replay)","GDB/LLDB scripting","Clang-Tidy checks","clang-format","CI pipeline","Mutation testing"],
+ study:"Testing is not optional — it's how you know your code works. Property-based tests find edge cases you didn't think of. libFuzzer finds real bugs in under 10 minutes in most parsers. rr lets you replay a non-deterministic race condition deterministically. Mutation testing measures test quality.",
+ tasks:[
+  ["Write","Unit tests for all Phase 1–5 data structures: >95% branch coverage; edge cases; parametrized tests"],
+  ["Write","libFuzzer harness for your CSV parser: structure-aware; run 10 minutes; find and fix a real bug"],
+  ["Use","rr: record a multi-threaded race condition; replay deterministically; fix; verify with TSan"],
+  ["Write","GDB Python pretty-printer for linked list, tree, optional, variant — show human-readable format"],
+  ["Build","CI pipeline: build + format-check + clang-tidy + unit tests + ASan + UBSan + TSan + fuzz 60s"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p8",label:"Phase 8 — Memory Allocator Engineering",
+ col:"#3ecf8e",bg:"#041008",txt:"#5ae8a8",tag:"Memory",
+ milestone:{title:"Milestone: Production-Grade Allocator",desc:"Build a full malloc replacement and plug it into a real application.",items:["Arena (bump pointer) allocator","Pool/slab allocator for fixed-size objects","Buddy system for variable sizes","malloc/free replacement via -Wl,-wrap","Benchmark vs ptmalloc2/jemalloc/tcmalloc"]},
+ items:[
+{n:55,title:"Arena & Bump Allocator",diff:"I",time:"4–5 h",prereqs:[18,33],
+ concepts:["Bump pointer","Alignment (any power-of-2)","Block chaining","O(1) bulk free (reset)","Scoped arena","Per-frame allocation","Grow-only semantics"],
+ study:"Arena allocation is the fastest possible allocator: a bump pointer increments by the requested size. Free is O(1) — reset the pointer. Used everywhere: per-frame game allocators, per-request web server allocators, compiler temporary allocations. The tradeoff: you can't free individual objects.",
+ tasks:[
+  ["Implement","Arena: bump-pointer; align to any power-of-2; reset entire arena; never copies existing allocations"],
+  ["Build","Block-chaining arena: link blocks when current is full; unlimited capacity; preserve all existing data"],
+  ["Write","Scoped arena RAII: nested scopes; inner arena resets when scope exits; outer arena unchanged"],
+  ["Build","Per-frame game allocator: reset every frame; measure throughput vs malloc on 10M frame allocations"],
+  ["Measure","Arena vs malloc: 10M allocations of random sizes 8-512 bytes; plot throughput and peak fragmentation"]
+ ]},
+{n:56,title:"Pool & Slab Allocator",diff:"I",time:"4–5 h",prereqs:[55],
+ concepts:["Free-list recycling","Fixed-size pools","Thread-local cache (magazine layer)","Slab coloring","Multi-size slab","Object reuse semantics"],
+ study:"Pool allocators pre-allocate a fixed number of same-size objects. Free returns to the free list — O(1) alloc and free. The magazine layer adds a thread-local cache: each thread has a private 'magazine' of free objects, refilling from the shared slab only when empty. This eliminates per-allocation locking.",
+ tasks:[
+  ["Implement","PoolAllocator<T,N>: N objects pre-allocated; free-list recycling; O(1) alloc and free guaranteed"],
+  ["Build","Multi-size slab: pools for 16/32/64/128/256 byte objects; fall back to malloc for larger"],
+  ["Add","Thread-local magazine cache: per-thread free list; lock only to refill from shared slab; benchmark"],
+  ["Measure","Pool vs malloc for linked-list node churn: 10M alloc/free cycles; cache-miss comparison"],
+  ["Implement","Slab coloring: offset objects within each slab to avoid cache aliasing across NUMA CPUs"]
+ ]},
+{n:57,title:"Buddy System & General-Purpose Allocator",diff:"E",time:"5–6 h",prereqs:[55,56],
+ concepts:["Buddy system","Power-of-2 block splitting","Coalescing on free","Segregated free lists","First/best/next fit","External/internal fragmentation","malloc replacement","jemalloc/tcmalloc comparison"],
+ study:"The buddy system splits blocks recursively: request 40 bytes → allocate 64-byte buddy block. On free, if the buddy is also free, coalesce into a 128-byte block. This gives O(log n) alloc/free with bounded fragmentation. Real allocators (jemalloc, tcmalloc) combine buddies with size classes and thread-local caches.",
+ tasks:[
+  ["Implement","Buddy allocator: split to fit; coalesce buddies on free; O(log N) operations; test with random sizes"],
+  ["Build","Segregated free lists: size classes 8–4096; buddy for large; direct mmap for huge (>4MB)"],
+  ["Write","malloc/free replacement: mmap backing; link with -Wl,-wrap,malloc,-wrap,free; all tests pass"],
+  ["Benchmark","Your allocator vs ptmalloc2 vs jemalloc vs tcmalloc: throughput, peak RSS, fragmentation ratio"],
+  ["Implement","ASan-friendly allocator: poison redzones around allocations; detect overflow in own test suite"]
+ ]},
+{n:58,title:"Virtual Memory & mmap",diff:"E",time:"5–6 h",prereqs:[57],
+ concepts:["Virtual address space layout","mmap/munmap/mprotect/madvise","MAP_ANONYMOUS","Huge pages (MAP_HUGETLB)","Demand paging","Copy-on-write","Page faults","Overcommit","Guard pages"],
+ study:"mmap is the system call behind malloc: it requests pages from the kernel. Demand paging: the kernel allocates physical pages only when first touched. Copy-on-write: after fork(), parent and child share pages read-only; a write triggers a page fault and the kernel copies just that page. Huge pages (2MB instead of 4KB) reduce TLB pressure 512x.",
+ tasks:[
+  ["Implement","mmap file I/O: map 1GB file; random access; compare latency vs fseek/fread approach"],
+  ["Build","Circular ring buffer with double-mmap trick: map same file twice adjacent; zero-copy wraparound"],
+  ["Write","Guard pages: mprotect(PROT_NONE); install SIGSEGV handler; detect buffer overflow via fault address"],
+  ["Measure","Huge pages: mmap(MAP_HUGETLB) 1GB; compare TLB misses vs 4KB pages using perf stat"],
+  ["Implement","CoW demo: fork() shares pages; write from child; count hard page faults with perf stat"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p9",label:"Phase 9 — OS & Systems Programming",
+ col:"#d04030",bg:"#160606",txt:"#f07060",tag:"Systems",
+ milestone:{title:"Milestone: Mini Shell with Job Control",desc:"Build a fully functional POSIX shell.",items:["Command execution (fork/exec)","Pipes | and I/O redirection < > >>","Job control (Ctrl-Z, bg, fg, jobs)","Signal handling (SIGCHLD, SIGTSTP, SIGINT)","Glob expansion and environment variables"]},
+ items:[
+{n:59,title:"Linux Process Model",diff:"I",time:"4–5 h",prereqs:[18,54],
+ concepts:["fork()/exec family","waitpid/wait","exit/exit_group","Zombie/orphan processes","Process groups/sessions","POSIX signals overview","Double-fork daemon pattern","setuid/setgid/capabilities"],
+ study:"fork() creates a copy of the process; exec() replaces it with a new program. waitpid() reaps children and prevents zombies. Process groups and sessions support job control — the shell creates a process group per pipeline. The double-fork daemon trick detaches from the terminal completely.",
+ tasks:[
+  ["Build","Minimal shell: fork/execvp for commands; pipes with dup2; I/O redirection; job control (SIGTSTP/SIGCONT)"],
+  ["Write","Process tree: spawn N workers; parent collects all with waitpid; handle SIGCHLD; guarantee no zombies"],
+  ["Implement","POSIX daemon: double-fork; setsid; close all fds; redirect stdin/stdout/stderr; write PID file"],
+  ["Build","Resource limits: setrlimit for CPU/memory/fds; test each limit fires correctly; handle SIGXCPU"],
+  ["Write","Privilege drop: bind privileged port as root; drop to nobody; verify with getuid(); test permission"]
+ ]},
+{n:60,title:"Signals & Async Events",diff:"I",time:"4–5 h",prereqs:[59],
+ concepts:["Signal delivery model","sigaction vs signal()","Signal masks (sigprocmask)","SA_RESTART","Async-signal-safe functions","Self-pipe trick","signalfd","SIGINFO/SIGUSR1"],
+ study:"Signal handlers run asynchronously in the middle of any code — only async-signal-safe functions (write(), _exit()) are safe to call in them. The self-pipe trick converts signals into file descriptor events that can be handled in an event loop. signalfd() is the modern Linux alternative: signals become readable file descriptor events.",
+ tasks:[
+  ["Write","SIGSEGV handler: print register dump + backtrace_symbols(); re-raise for core dump; show in crash log"],
+  ["Implement","Graceful SIGTERM: signal handler sets atomic<bool>; main loop checks; release all resources"],
+  ["Build","Self-pipe trick: handler writes byte to pipe; epoll loop reads pipe fd; unifies I/O and signal handling"],
+  ["Write","signalfd: receive SIGTERM/SIGINT as epoll events; integrate cleanly with async I/O event loop"],
+  ["Implement","SIGALRM periodic timer: callback without threads; measure jitter vs timer_create(SIGEV_THREAD)"]
+ ]},
+{n:61,title:"File I/O, epoll & io_uring",diff:"E",time:"6–7 h",prereqs:[60],
+ concepts:["Blocking vs non-blocking I/O","epoll_create/ctl/wait","Level vs edge triggered","io_uring (SQ/CQ rings)","sendfile/splice (zero-copy)","O_DIRECT (bypass page cache)","inotify","vectored I/O (readv/writev)"],
+ study:"epoll scales to millions of connections — poll/select don't. Edge-triggered (EPOLLET) requires reading until EAGAIN; level-triggered retriggers while data is available. io_uring bypasses syscall overhead by using shared ring buffers: submit operations via SQ ring, harvest completions from CQ ring — zero syscalls for batched I/O.",
+ tasks:[
+  ["Build","epoll event loop: EPOLLET edge-triggered; 10,000 concurrent TCP connections; measure connections/sec"],
+  ["Implement","io_uring reader: batch-submit 32 reads; harvest completions; measure syscall reduction vs pread()"],
+  ["Build","Zero-copy file server: sendfile + splice between sockets; measure throughput vs read+write"],
+  ["Write","O_DIRECT I/O: aligned page-sized buffers; bypass page cache; latency comparison with perf"],
+  ["Implement","inotify directory watcher: monitor all events in epoll loop; detect create/modify/delete/rename"]
+ ]},
+{n:62,title:"Networking & Sockets",diff:"I",time:"5–6 h",prereqs:[61],
+ concepts:["TCP/UDP/Unix sockets","bind/listen/accept/connect","SO_REUSEPORT","Non-blocking connect","TLS with OpenSSL","TCP_NODELAY","SO_KEEPALIVE","Connection pooling"],
+ study:"SO_REUSEPORT allows multiple processes to accept connections on the same port — the kernel load-balances. Non-blocking connect requires epoll to detect completion. TLS adds a handshake phase before data exchange. TCP_NODELAY disables Nagle's algorithm — critical for latency-sensitive applications.",
+ tasks:[
+  ["Build","HTTP/1.1 server: parse request line + headers; keep-alive; chunked transfer encoding; 10k req/sec"],
+  ["Implement","Non-blocking epoll server: 50,000 concurrent clients; correct edge-triggered state machine"],
+  ["Build","UDP reliable protocol: sequence numbers; cumulative ACK; retransmit timer; sliding window — RUDP"],
+  ["Write","UNIX domain socket server: echo server; compare latency vs TCP loopback; show 3–5x improvement"],
+  ["Build","TLS server with OpenSSL: accept; full handshake; read/write; graceful shutdown; cert verification"]
+ ]},
+{n:63,title:"IPC & Shared Memory",diff:"E",time:"5–6 h",prereqs:[61,62],
+ concepts:["Anonymous/named pipes","FIFO","POSIX shared memory (shm_open)","futex (fast userspace mutex)","POSIX message queues (mq_open)","Unix sockets + SCM_RIGHTS","Shared memory ring buffer"],
+ study:"futex is the primitive underlying pthread_mutex: in the uncontended case it never enters the kernel. A shared memory ring buffer between processes achieves near-memory-bandwidth IPC with no kernel involvement per message. SCM_RIGHTS lets you send open file descriptors between processes over a Unix socket.",
+ tasks:[
+  ["Build","Shared memory ring buffer: two processes; futex for wait/wake; zero-copy; benchmark vs pipe IPC"],
+  ["Implement","POSIX message queue: mq_open/send/receive/notify async; priority ordering; measure latency"],
+  ["Write","SCM_RIGHTS: server sends open fd to client over Unix socket; client reads from received fd"],
+  ["Build","Lock-free SHM queue between two C++ processes: benchmark vs pipe, socket, mq_open"],
+  ["Implement","Distributed counter: N processes; shared atomic; final count = N × iterations — no race condition"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p10",label:"Phase 10 — Performance Engineering",
+ col:"#3B8811",bg:"#080f04",txt:"#70c030",tag:"Perf",
+ milestone:{title:"Milestone: High-Performance CSV Parser",desc:"Build the fastest possible CSV parser in pure C++.",items:["SIMD-accelerated field scanning","SWAR fallback for non-AVX targets","Cache-blocked row processing","Zero-allocation string_view output","Benchmark: achieve >2 GB/s on modern hardware"]},
+ items:[
+{n:64,title:"Profiling & Benchmarking",diff:"I",time:"4–5 h",prereqs:[7,8,54],
+ concepts:["perf record/stat/top","Flamegraphs (Brendan Gregg)","Callgrind (exact instruction count)","Heaptrack (allocation profiling)","Google Benchmark","RDTSC","Benchmarking pitfalls (CPU scaling, warmup, variance)","Amdahl's law"],
+ study:"You cannot optimize what you cannot measure. perf record samples at 1000 Hz — enough to find hotspots. Flamegraphs show call chains width-proportional to time. Callgrind counts every instruction — slow but exact. Google Benchmark handles warmup, CPU frequency scaling, and statistical analysis. RDTSC measures nanosecond-level operations.",
+ tasks:[
+  ["Profile","Real application: perf record -g; flamegraph.pl; identify hotspot; fix it; re-profile to confirm speedup"],
+  ["Use","Callgrind + cg_annotate: find cache misses in matrix multiply; identify exact source lines"],
+  ["Use","Heaptrack: find top allocation site in your application; redesign to eliminate it; verify reduction"],
+  ["Build","Google Benchmark suite: measure median, stddev, p99, throughput; separate setup from measured work"],
+  ["Write","RDTSC micro-benchmark: measure single instruction latency; account for OoO execution effects"]
+ ]},
+{n:65,title:"Compiler Optimizations & PGO",diff:"I",time:"4–5 h",prereqs:[50,64],
+ concepts:["Inlining heuristics","Loop unrolling","Auto-vectorization reports","PGO (instrument→profile→optimize)","LTO (cross-TU optimization)","Devirtualization","Alias analysis","Anti-patterns blocking optimization"],
+ study:"PGO (Profile-Guided Optimization) uses runtime profiles to guide optimization decisions: which branches to predict, which functions to inline, how to arrange code in memory. LTO (Link-Time Optimization) enables inlining across translation unit boundaries — often 5–15% improvement. Aliasing prevents vectorization: use __restrict__ when safe.",
+ tasks:[
+  ["Enable","Auto-vectorization: -O3 -march=native -fopt-info-vec; read report; fix aliasing blocking vectorization"],
+  ["Apply","PGO: instrument build → profile with real workload → optimized build; measure gain on your benchmark"],
+  ["Apply","LTO: -flto on all TUs; verify cross-TU inlining in Godbolt; measure binary size and performance"],
+  ["Use","Godbolt Compiler Explorer: compare GCC vs Clang vs MSVC output; understand each optimization"],
+  ["Write","Anti-patterns blocking optimization: virtual calls, opaque pointers, aliasing — fix each; show asm proof"]
+ ]},
+{n:66,title:"SIMD Programming",diff:"E",time:"6–7 h",prereqs:[4,65],
+ concepts:["SSE2/AVX2/AVX-512 instruction sets","Intel intrinsics naming (_mm256_...)","Vector lane operations","Horizontal reductions","Gather/scatter","Alignment requirements (32-byte)","SIMD string processing","llvm-mca for throughput analysis"],
+ study:"SIMD operates on multiple data simultaneously: AVX2 processes 8 floats or 32 bytes per instruction. The intrinsics naming: _mm256 (256-bit), _epi8 (8-bit integer), _ps (packed float), _epi32 (32-bit integer). Non-power-of-2 sizes need masking. Use llvm-mca to analyze throughput and port pressure without running the code.",
+ tasks:[
+  ["Implement","AVX2 horizontal sum: 8 floats in one instruction; hadd + permute reduction; benchmark vs scalar"],
+  ["Build","SIMD byte search: _mm256_cmpeq_epi8 to find byte in 32 positions; benchmark vs strchr and memchr"],
+  ["Implement","SIMD 4×4 matrix multiply: 16 floats all in registers; measure FLOP/s vs theoretical peak"],
+  ["Write","SIMD prefix scan: horizontal scan with shuffle+add in O(log N) depth; verify correctness"],
+  ["Build","SIMD JSON field scanner: find ':', ',', '{', '}' at 32 bytes per cycle; measure vs simdjson"]
+ ]},
+{n:67,title:"Cache-Friendly Data Structures & NUMA-Aware Design",diff:"E",time:"6–7 h",prereqs:[8,65,66],
+ concepts:["AoS vs SoA","Data-oriented design","Cache-oblivious algorithms","Hot/cold field splitting","Intrusive containers","Packed swap-remove","NUMA-aware allocation","First-touch policy","numactl --cpubind"],
+ study:"SoA (Structure of Arrays) vs AoS (Array of Structures): processing one field of 1M particles — SoA gives sequential memory access (SIMD-friendly); AoS scatters fields. Cache-oblivious algorithms have no explicit tile size but are automatically cache-efficient at every level via recursive divide-and-conquer. NUMA awareness: allocate memory on the NUMA node that will process it.",
+ tasks:[
+  ["Build","AoS vs SoA: 1M particle position update; show SoA is 3–5x faster; analyze cache miss difference"],
+  ["Implement","Cache-oblivious matrix multiply: recursive Hilbert-curve tile; measure L3 miss reduction vs naive"],
+  ["Write","Hot/cold field split: move cold fields to separate struct; benchmark access pattern improvement"],
+  ["Build","Intrusive linked list: node embedded in object; compare cache behavior vs std::list; measure"],
+  ["Implement","NUMA-aware parallel sort: pin threads to NUMA nodes; allocate local memory; benchmark vs default"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p11",label:"Phase 11 — Compiler Internals",
+ col:"#c07820",bg:"#160e00",txt:"#e0a040",tag:"Compiler",
+ milestone:{title:"Milestone: Tiny C Compiler Front-End",desc:"Build a complete compiler front-end for a subset of C.",items:["Lexer: tokenize all C operators, keywords, literals","Recursive-descent parser → AST","AST printer (pretty-print C back from AST)","Semantic analysis: type checking, scope resolution","Code generator: x86-64 assembly for expressions + functions"]},
+ items:[
+{n:68,title:"Lexer & Tokenization",diff:"E",time:"6–7 h",prereqs:[14,37],
+ concepts:["Token types","Maximal munch rule","Finite automaton (DFA)","Regex-based vs hand-written lexers","Lookahead","String interning","Source location tracking","Error recovery"],
+ study:"A lexer converts a stream of characters into a stream of tokens. The maximal munch rule: always take the longest valid token (++, not +, +). Implement as a DFA or switch-based manual scanner — manual is faster and easier to debug. Track source location (file, line, column) for good error messages.",
+ tasks:[
+  ["Implement","C lexer: tokenize all keywords (int, if, while, return), operators, integer/float/string literals, identifiers"],
+  ["Write","Token printer: dump every token with type, value, and source location to stdout — good for debugging"],
+  ["Add","Error recovery: skip to next semicolon/newline on bad character; collect all errors before aborting"],
+  ["Implement","String interning: intern all identifiers into a hash table; compare tokens by pointer equality"],
+  ["Test","Lex all .c files in a small open-source project; verify zero tokenization errors; check performance"]
+ ]},
+{n:69,title:"Parser & AST",diff:"E",time:"8–10 h",prereqs:[68],
+ concepts:["Context-free grammar","Recursive descent parsing","Operator precedence (Pratt parsing)","AST node types","Visitor pattern on AST","FIRST/FOLLOW sets","Left recursion elimination","Error recovery in parser"],
+ study:"Recursive descent is the most readable parsing approach: one function per grammar rule. Pratt parsing handles operator precedence elegantly — each token has a binding power. The AST (Abstract Syntax Tree) represents program structure with redundant syntax removed. Visitors enable multiple passes over the AST without modifying nodes.",
+ tasks:[
+  ["Implement","Recursive descent parser: if, while, for, function def/call, variable decl — produces AST nodes"],
+  ["Add","Pratt expression parser: correct precedence for all arithmetic, comparison, logical, assignment operators"],
+  ["Build","AST node hierarchy: Expr (BinOp, UnaryOp, Call, Literal, Var), Stmt (If, While, Return, Block, Decl)"],
+  ["Implement","AST pretty-printer: reproduce valid C code from AST; roundtrip test: lex→parse→print→lex→parse == original"],
+  ["Add","Parser error recovery: detect 20 common syntax errors; report all before aborting; show line/column"]
+ ]},
+{n:70,title:"Semantic Analysis & IR",diff:"E",time:"8–10 h",prereqs:[69],
+ concepts:["Symbol table (scoped)","Type system (int, float, pointer, array)","Type checking","Implicit conversions","SSA form (Static Single Assignment)","Three-address code","Control flow graph (CFG)","Dominators"],
+ study:"Semantic analysis catches errors the parser can't: undeclared variables, type mismatches, wrong argument counts. The symbol table maps names to types and storage. SSA form makes every variable assigned exactly once — enabling powerful optimizations. The CFG (Control Flow Graph) represents all possible execution paths.",
+ tasks:[
+  ["Implement","Scoped symbol table: stack of scopes; push/pop on {/}; resolve names through scope chain"],
+  ["Build","Type checker: detect mismatches, undeclared vars, wrong arg count, missing return; good error messages"],
+  ["Implement","Three-address code (TAC) IR: lower AST to TAC; print as readable pseudo-assembly"],
+  ["Build","CFG construction: identify basic blocks (leaders/terminators); connect predecessors/successors"],
+  ["Implement","Simple constant folding optimization on TAC: 2+3 → 5 at compile time; verify with IR dump"]
+ ]},
+{n:71,title:"Code Generation",diff:"E",time:"8–10 h",prereqs:[70],
+ concepts:["Register allocation","Stack frame layout","Instruction selection","Calling convention in codegen","Function prologue/epilogue","Jump patching","x86-64 assembly output","Peephole optimization"],
+ study:"Code generation translates IR to machine instructions. The simplest approach: allocate all temporaries on the stack, spill everything. Register allocation (graph coloring) maps temporaries to registers for better performance. Function prologue: push rbp, mov rbp,rsp, sub rsp,N. Epilogue: leave, ret.",
+ tasks:[
+  ["Implement","Stack-based code gen: every temporary on the stack; generate valid x86-64 assembly; run with NASM"],
+  ["Build","Function codegen: prologue (push rbp; mov rbp,rsp); epilogue (leave; ret); correct ABI calling convention"],
+  ["Implement","Expression codegen: arithmetic, comparison, logical; generate correct assembly for each operator"],
+  ["Add","Simple register allocator: linear scan; allocate top 6 registers; spill to stack when none free"],
+  ["Test","Compile 10 test C programs; compare output vs gcc -O0; identical results = correct compiler"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p12",label:"Phase 12 — Security & Exploitation",
+ col:"#d04030",bg:"#120404",txt:"#e87060",tag:"Security",
+ milestone:{title:"Milestone: Security Audit Toolkit",desc:"Analyze and harden a real codebase.",items:["Stack canary implementation","Buffer overflow CVE analysis (OpenSSL/zlib)","ROP chain construction (educational)","Fuzzer finding a real CVE class","Hardened build: PIE+RELRO+canary+NX verified"]},
+ items:[
+{n:72,title:"Memory Exploitation & Stack Attacks",diff:"E",time:"6–7 h",prereqs:[16,18,51],
+ concepts:["Stack layout (saved RIP, RBP, locals)","Buffer overflow mechanics","Stack smashing","Shellcode (conceptual)","Stack canaries","NX bit (Non-Executable stack)","ASLR","Return-to-libc"],
+ study:"Stack buffer overflows overwrite the saved return address, hijacking control flow. Modern mitigations: stack canaries detect overwrites, NX prevents executing injected code, ASLR randomizes addresses. Understanding these attacks makes you write safer code and audit dependencies. This is educational — understand to defend.",
+ tasks:[
+  ["Demonstrate","Stack layout: write a function; inspect with gdb; print saved RBP, saved RIP, local variables"],
+  ["Show","Buffer overflow: deliberately overflow local char[16]; show saved RIP overwrite; crash program controlled"],
+  ["Implement","Stack canary: place random value before saved RBP; check on return; abort on mismatch (like -fstack-protector)"],
+  ["Demonstrate","ASLR effect: run same binary 10 times; show different stack/heap/library addresses each time"],
+  ["Analyze","Open a known CVE (e.g., in a parser); read the disclosure; reproduce in a test; show the fix"]
+ ]},
+{n:73,title:"ROP, Heap Attacks & Modern Mitigations",diff:"R",time:"8–10 h",prereqs:[72],
+ concepts:["Return-Oriented Programming (ROP)","Gadgets","ROP chain construction","Heap metadata corruption","Use-after-free exploitation","CFI (Control Flow Integrity)","RELRO","PIE (Position-Independent Executable)","Spectre/Meltdown overview"],
+ study:"ROP bypasses NX by chaining existing code snippets (gadgets) that end in 'ret'. CFI (Control-Flow Integrity) restricts which targets are valid for indirect calls — deployed in Chrome, Android. Understanding these attacks motivates secure coding practices. RELRO (Relocation Read-Only) protects the GOT from overwrite after initialization.",
+ tasks:[
+  ["Demonstrate","ROP gadget search: use ROPgadget on a binary; find pop rdi; ret, pop rsi; ret gadgets"],
+  ["Build","Simple ROP chain: chain 3 gadgets to call puts(); show how NX is bypassed without injecting code"],
+  ["Implement","Use-after-free demo: allocate, free, reallocate, use old pointer; show type confusion; catch with ASan"],
+  ["Write","CFI enforcement: -fsanitize=cfi with LTO; instrument indirect calls; show invalid target caught"],
+  ["Build","Hardened binary: PIE + full RELRO + stack canary + NX + FORTIFY_SOURCE=2; verify with checksec tool"]
+ ]},
+{n:74,title:"Secure Coding & Fuzzing",diff:"I",time:"5–6 h",prereqs:[72,73],
+ concepts:["Input validation","Integer overflow defense","Format string vulnerabilities","Injection attacks","Constant-time comparison","libFuzzer + ASan","Structured fuzzing","CVE hunting"],
+ study:"Secure coding is writing code that stays correct under malicious input. Integer overflow in size calculations → heap overflow. Format string bugs (%s with user input) leak memory or execute code. Constant-time comparison prevents timing side-channel attacks. libFuzzer+ASan finds memory safety bugs automatically.",
+ tasks:[
+  ["Write","Input validation library: bounds check all user inputs; integer overflow guards; null termination checks"],
+  ["Demonstrate","Format string vulnerability: printf(user_input) leaks stack contents; fix with printf('%s', user_input)"],
+  ["Implement","Constant-time memcmp: compare buffers without early exit; prevent timing oracle for secrets"],
+  ["Build","libFuzzer + ASan campaign targeting your Phase 3 string/parser code: run 1 hour; fix all findings"],
+  ["Write","Security checklist: 20 common C++ security pitfalls with before/after fix examples for each"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p13",label:"Phase 13 — OS Kernel Development",
+ col:"#4f9ef8",bg:"#040a14",txt:"#7ab0f7",tag:"OS",
+ milestone:{title:"Milestone: Bootable x86-64 Kernel",desc:"A kernel that boots, handles interrupts, and runs a userspace program.",items:["Bootloader: real mode → protected → long mode","Physical + virtual memory manager","APIC timer-driven preemptive scheduler","Syscall handler + VFS","ELF loader + userspace 'Hello World'"]},
+ items:[
+{n:75,title:"Bare Metal & Bootloader",diff:"E",time:"8–10 h",prereqs:[5,6,51],
+ concepts:["BIOS boot sequence","Real mode (16-bit)","A20 gate","GDT (Global Descriptor Table)","Protected mode (32-bit)","Long mode (64-bit)","NASM","UEFI boot (gnu-efi)","IDT setup"],
+ study:"x86 boots at 0x7C00 in 16-bit real mode. Transitioning to 64-bit requires: 1) enable A20 gate (address line 20), 2) set up GDT with 64-bit code/data descriptors, 3) enter protected mode, 4) set up 4-level page tables, 5) jump to long mode. UEFI is the modern alternative — it boots directly into 64-bit mode.",
+ tasks:[
+  ["Write","Stage 1 MBR bootloader (512 bytes): load stage 2 from disk via BIOS INT 13h; LBA mode"],
+  ["Write","Stage 2: enable A20; GDT with null/code/data descriptors; enter 32-bit protected mode; print to VGA"],
+  ["Write","Long mode transition: PML4 page tables; EFER MSR; 64-bit GDT segment; jump to C++ kernel_main()"],
+  ["Build","IDT: handlers for all 32 CPU exceptions; print register dump + stack trace on exception; halt"],
+  ["Write","UEFI bootloader: GetMemoryMap; parse kernel ELF; SetVirtualAddressMap; jump to kernel entry point"]
+ ]},
+{n:76,title:"Physical & Virtual Memory Manager",diff:"E",time:"8–10 h",prereqs:[58,75],
+ concepts:["Page frame allocator","E820 memory map","Bitmap/buddy allocator","4-level page tables (PML4→PDPT→PD→PT)","Higher-half kernel (0xFFFFFFFF80000000)","Demand paging","Copy-on-write","mmap syscall","ASLR"],
+ study:"Physical memory management: scan the BIOS E820 memory map, build a page frame allocator. Virtual memory: build a 4-level page table walker. Map the kernel to the higher half (top 2GB of 64-bit space). Implement a page fault handler for demand paging. Copy-on-write enables efficient fork().",
+ tasks:[
+  ["Implement","Physical page allocator: scan E820 map; bitmap tracking; alloc_page()/free_page(); handles reserved regions"],
+  ["Build","4-level page table: PML4→PDPT→PD→PT; map kernel to 0xFFFFFFFF80000000; identity map first 2GB"],
+  ["Implement","Demand paging: page fault handler; allocate page, update page table, resume — transparent to code"],
+  ["Write","mmap syscall: anonymous (zero-filled) and file-backed; MAP_PRIVATE (CoW) and MAP_SHARED"],
+  ["Implement","ASLR: randomize userspace base using RDRAND; different addresses every exec; maintain /proc/maps"]
+ ]},
+{n:77,title:"Interrupts, APIC & Timers",diff:"E",time:"6–8 h",prereqs:[75,76],
+ concepts:["8259 PIC (legacy)","Local APIC","I/O APIC","ACPI MADT parsing","APIC timer calibration","TSC-deadline mode","HPET","Interrupt routing","MSI/MSI-X"],
+ study:"The Local APIC manages interrupts for one CPU core. I/O APIC routes external interrupts (keyboard, NIC) to CPU cores. ACPI MADT (Multiple APIC Description Table) describes the system topology. The APIC timer can be calibrated against TSC or HPET for sub-microsecond resolution scheduling.",
+ tasks:[
+  ["Write","8259 PIC: remap to vectors 32–47; mask all; enable timer (IRQ0) and keyboard (IRQ1) only"],
+  ["Enable","Local APIC: read IA32_APIC_BASE MSR; MMIO map; enable via SPURIOUS_VECTOR register; calibrate timer"],
+  ["Implement","APIC timer: one-shot for preemption; TSC-deadline mode for precision; calibrate against PIT"],
+  ["Write","I/O APIC routing: parse MADT; MMIO program redirect table; route PS/2 keyboard to BSP"],
+  ["Build","HPET driver: parse ACPI HPET table; initialize main counter; nanosecond-resolution sleep"]
+ ]},
+{n:78,title:"Scheduler, Syscalls & Userspace",diff:"E",time:"10–12 h",prereqs:[46,77],
+ concepts:["Context switch (assembly)","Task control block","Round-robin","CFS virtual runtime","SMP (Symmetric Multiprocessing)","SYSCALL/SYSRET","VFS layer","ramfs","ELF64 loader","Minimal libc"],
+ study:"Context switching saves caller-saved registers, switches RSP, restores. CFS tracks virtual runtime (actual time × weight) — the lowest virtual runtime runs next. SMP: each CPU has its own runqueue; work-stealing balances load. SYSCALL/SYSRET is the fast syscall mechanism in x86-64 — no stack switch, uses MSR registers.",
+ tasks:[
+  ["Implement","Context switch in NASM: save RBX/RBP/R12-R15/RSP; restore; jump via stored RIP — test with N tasks"],
+  ["Build","Round-robin scheduler: APIC timer preempts; fixed time slices; N tasks; no starvation"],
+  ["Implement","CFS: virtual runtime tracking; red-black tree runqueue; O(log n) insert/extract-min; SMP work steal"],
+  ["Implement","SYSCALL entry: save state; dispatch by rax; implement read/write/open/close/mmap/exit syscalls"],
+  ["Build","ELF64 loader + minimal libc: parse PT_LOAD; map segments; set up stack with auxv; run 'Hello World'"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p14",label:"Phase 14 — Distributed Systems",
+ col:"#e08030",bg:"#130a00",txt:"#f5a050",tag:"Distributed",
+ milestone:{title:"Milestone: Distributed Key-Value Store",desc:"Build a fault-tolerant distributed KV store.",items:["Raft consensus: leader election + log replication","gRPC service definition (proto3)","Linearizable Get/Put/Delete","Membership changes (add/remove nodes)","Chaos test: kill nodes, verify no data loss"]},
+ items:[
+{n:79,title:"Distributed Systems Fundamentals",diff:"E",time:"5–6 h",prereqs:[46,62],
+ concepts:["CAP theorem","Consistency models (strong/eventual/causal)","Two Generals problem","FLP impossibility","Lamport clocks","Vector clocks","Happens-before in distributed systems","Failure modes (crash, Byzantine)"],
+ study:"CAP theorem: a distributed system cannot simultaneously guarantee Consistency, Availability, and Partition tolerance — choose two. FLP impossibility: no deterministic async algorithm can reach consensus in the presence of even one crash failure. Lamport clocks provide a partial order of events. These theorems shape every distributed system design.",
+ tasks:[
+  ["Write","Lamport clock simulation: N processes exchanging messages; demonstrate total ordering of events"],
+  ["Build","Vector clock simulation: show causality tracking; show concurrent events have incomparable timestamps"],
+  ["Implement","Two-phase commit (2PC): coordinator + participants; demonstrate the blocking failure scenario"],
+  ["Write","Eventual consistency demo: two replicas accepting writes; sync; show convergence; measure staleness"],
+  ["Read","Paxos Made Simple (Lamport 2001); implement single-decree Paxos with 3 nodes; test with node failures"]
+ ]},
+{n:80,title:"Raft Consensus Algorithm",diff:"R",time:"10–12 h",prereqs:[46,62,79],
+ concepts:["Leader election","Log replication","Commit index","Match/nextIndex per follower","Log compaction (snapshots)","Membership changes","Safety proof","Liveness conditions"],
+ study:"Raft is designed to be understandable. The three subproblems: leader election (random timeouts + votes), log replication (leader sends AppendEntries), safety (committed entries never lost). A log entry is committed when a majority of nodes have it. Snapshots compact old log entries to bound disk usage.",
+ tasks:[
+  ["Implement","Raft leader election: randomized election timeout; RequestVote RPC; vote granting rules; re-election"],
+  ["Build","Raft log replication: AppendEntries RPC; commitIndex advancement; apply to state machine"],
+  ["Implement","Log compaction: snapshotting when log exceeds threshold; InstallSnapshot RPC for slow followers"],
+  ["Build","Full Raft cluster: 5 nodes; start; elect leader; replicate 10,000 entries; kill 2 nodes; verify continuity"],
+  ["Test","Chaos testing: random kill/restart; network partition; verify no committed entry is ever lost"]
+ ]},
+{n:81,title:"gRPC & Protocol Buffers",diff:"I",time:"5–6 h",prereqs:[62,79],
+ concepts:["Protocol Buffers (proto3)","Serialization performance","Service definition","Unary/streaming RPCs","gRPC interceptors","Deadlines + cancellation","Load balancing","Health checks","Reflection"],
+ study:"Protocol Buffers are 3–10x more compact than JSON and much faster to parse. gRPC generates type-safe client/server stubs from .proto definitions. Deadlines propagate across service boundaries — a caller can cancel a chain of RPCs. Streaming RPCs (server/client/bidirectional) handle large data efficiently.",
+ tasks:[
+  ["Define","proto3 service: KeyValueStore with Get, Put, Delete, Watch (server-streaming); compile to C++"],
+  ["Implement","gRPC server: async handler per method; thread pool executor; error mapping to gRPC status codes"],
+  ["Build","gRPC client: connection pool; deadline propagation; retry with exponential backoff"],
+  ["Add","Interceptors: logging (request/response/duration), auth token injection, metrics (Prometheus counters)"],
+  ["Test","Load test: 10,000 concurrent RPCs; measure p50/p99/p999 latency; find bottleneck with perf"]
+ ]},
+{n:82,title:"Distributed Logging & Observability",diff:"I",time:"4–5 h",prereqs:[80,81],
+ concepts:["Structured logging (JSON)","Trace ID propagation","OpenTelemetry","Distributed tracing (spans)","Metrics (counters, gauges, histograms)","Prometheus + Grafana","Log aggregation (Kafka/Fluentd preview)","SLO/SLI/SLA"],
+ study:"In a distributed system, a single user request touches multiple services. Trace IDs propagate across service boundaries — every log line includes the trace ID. OpenTelemetry is the standard for traces, metrics, and logs. Prometheus scrapes metrics; Grafana visualizes. SLOs (Service Level Objectives) define 'what good looks like'.",
+ tasks:[
+  ["Build","Structured logger: JSON output with timestamp, level, trace_id, span_id, service, message"],
+  ["Implement","Trace context propagation: generate trace_id at entry; pass via gRPC metadata; log in all services"],
+  ["Add","Prometheus metrics to gRPC service: request_count, request_duration_seconds, error_rate — all labeled"],
+  ["Build","Distributed tracing: OpenTelemetry SDK; record spans for each gRPC call; export to Jaeger"],
+  ["Write","SLO dashboard: 99.9% availability; p99 < 10ms; visualize burn rate; alert when SLO at risk"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p15",label:"Phase 15 — Performance Engineering (Advanced)",
+ col:"#3B8811",bg:"#050b02",txt:"#70c030",tag:"Perf",
+ milestone:{title:"Milestone: HTTP Server at 1M req/sec",desc:"Achieve 1 million HTTP requests per second on a single machine.",items:["io_uring async I/O event loop","Zero-copy sendfile response","NUMA-aware thread pinning","Lock-free connection pool","Profile-guided optimization applied"]},
+ items:[
+{n:83,title:"Advanced Profiling & Optimization",diff:"E",time:"6–7 h",prereqs:[64,65,66,67],
+ concepts:["Intel VTune / AMD μProf","Hardware performance counters","PEBS (Precise Event-Based Sampling)","LBR (Last Branch Record)","Memory bandwidth saturation","Roofline model","Compiler output analysis"],
+ study:"The roofline model classifies a kernel as compute-bound or memory-bandwidth-bound: if FLOP/s < bandwidth × arithmetic_intensity, it's bandwidth-bound. PEBS gives precise sample attribution to exact instructions. LBR records the last 32 branch targets — enough to reconstruct the hot call path without full instrumentation.",
+ tasks:[
+  ["Build","Roofline model measurement: compute peak FLOP/s and peak bandwidth for your CPU; classify 5 kernels"],
+  ["Use","VTune/perf with PEBS: find exact instruction causing most cache misses; fix data structure"],
+  ["Implement","LBR-based profiler: capture call chains with zero overhead; compare vs sampling profiler"],
+  ["Build","Memory bandwidth benchmark: stream test; measure read/write/copy bandwidth; compare to hardware peak"],
+  ["Write","Optimization report: take a real application from baseline to 3x faster; document every step"]
+ ]},
+{n:84,title:"ASIO Networking & Async I/O",diff:"E",time:"6–7 h",prereqs:[61,47,65],
+ concepts:["Boost.ASIO / standalone ASIO","io_context executor","Proactor pattern","async_read/write","ASIO coroutines","Strand (serialize handlers)","Timer-based rate limiting","Connection pool"],
+ study:"ASIO implements the Proactor pattern: you initiate async operations and get notified on completion. Strands serialize handler execution for a given object without mutexes. ASIO coroutines make async code look sequential. io_context can run on N threads — use N=hardware_concurrency for saturating the NIC.",
+ tasks:[
+  ["Build","Async TCP server: io_context; accept loop; async_read/write; 10,000 concurrent connections; measure"],
+  ["Implement","ASIO coroutines: co_await async_read; co_await async_write; chain RPCs without callbacks"],
+  ["Build","HTTP/1.1 client pool: async GET; follow redirects; chunked encoding; connection reuse; pipelining"],
+  ["Write","ASIO strand: serialize handlers from multiple threads; verify race-free with TSan"],
+  ["Build","Rate limiter: token bucket via ASIO timer; async steady_timer; no blocking; verify with load test"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p16",label:"Phase 16 — Robotics, CV, AI & Production",
+ col:"#3ecf8e",bg:"#031008",txt:"#5ae8a8",tag:"Robotics",
+ milestone:{title:"Milestone: Autonomous Perception Pipeline",desc:"Run a complete sensor-to-decision perception stack.",items:["ROS2 node: LiDAR → cluster → track → classify","Kalman filter object tracking","Camera + LiDAR fusion","rviz2 real-time visualization","Bag file record + replay test"]},
+ items:[
+{n:85,title:"ROS2 Architecture & rclcpp",diff:"I",time:"5–6 h",prereqs:[44,54,62],
+ concepts:["DDS middleware","Nodes/Topics/Services/Actions","QoS profiles","Lifecycle nodes","Composable nodes","Intra-process zero-copy","Parameters","Custom messages"],
+ study:"ROS2 uses DDS (Data Distribution Service) for pub-sub communication. QoS profiles control reliability (RELIABLE vs BEST_EFFORT) and durability (TRANSIENT_LOCAL for late joiners). Lifecycle nodes support managed startup/shutdown. Composable nodes in one process use zero-copy intra-process communication.",
+ tasks:[
+  ["Build","Pub/sub node: custom .msg; QoS RELIABLE+TRANSIENT_LOCAL; intra-process vs network throughput comparison"],
+  ["Build","Service server/client: custom .srv; async + sync call; timeout handling; error propagation"],
+  ["Implement","Action server: Fibonacci with step feedback; handle cancel mid-execution; lifecycle awareness"],
+  ["Write","Lifecycle node: configure/activate/deactivate/cleanup; error handling per transition"],
+  ["Build","Composable container: two nodes in one process; zero-copy IPC; benchmark vs separate processes"]
+ ]},
+{n:86,title:"State Estimation & Sensor Fusion",diff:"E",time:"6–7 h",prereqs:[67,85],
+ concepts:["Linear Kalman Filter","EKF (Jacobian linearization)","UKF (sigma points)","IMU integration (quaternions)","Sensor fusion","Covariance propagation","Observability","Particle filter"],
+ study:"The Kalman filter is the BLUE (Best Linear Unbiased Estimator). For nonlinear systems: EKF linearizes via Jacobians (fast but inaccurate); UKF uses sigma points (more accurate). IMU integration propagates pose using quaternions — avoids gimbal lock. Observability analysis tells you which states you can actually estimate.",
+ tasks:[
+  ["Implement","Linear KF: 1D position tracking with noisy accelerometer + GPS; tune Q, R; plot error vs time"],
+  ["Build","EKF: fuse IMU (gyro+accel) + GPS; quaternion state propagation; GPS correction step"],
+  ["Implement","UKF: sigma points + unscented transform; compare NEES (normalized estimation error squared) vs EKF"],
+  ["Build","Particle filter: 2D robot localization on known map; 1000 particles; systematic resampling"],
+  ["Write","Observability: compute Gramian for your sensor configuration; identify unobservable states"]
+ ]},
+{n:87,title:"Computer Vision & LiDAR",diff:"E",time:"7–8 h",prereqs:[67,86],
+ concepts:["Camera calibration","Feature detection (ORB/FAST)","RANSAC","Optical flow","Stereo vision","LiDAR PCL pipeline","ICP registration","NDT scan matching"],
+ study:"The pinhole camera model projects 3D points to 2D pixels via intrinsic matrix K and extrinsic [R|t]. RANSAC robustly estimates geometric models (homography, essential matrix) despite outliers. LiDAR point clouds need filtering (voxel grid), segmentation (RANSAC ground removal), and clustering (Euclidean).",
+ tasks:[
+  ["Implement","Camera calibration: chessboard; OpenCV calibrateCamera; K matrix + distortion coefficients"],
+  ["Build","Feature pipeline: FAST → ORB → BFMatcher → ratio test → RANSAC homography; visualize matches"],
+  ["Implement","Visual odometry: Essential matrix from matched points; decompose R,t; PnP for scale; integrate pose"],
+  ["Build","LiDAR pipeline: PCD read → voxel filter → RANSAC ground → Euclidean cluster → bounding boxes"],
+  ["Implement","ICP from scratch: KD-tree nearest neighbors; SVD optimal R,t; iterate to convergence"]
+ ]},
+{n:88,title:"SLAM, CUDA & Deep Learning",diff:"E",time:"8–10 h",prereqs:[87,65,66],
+ concepts:["Pose graph optimization (g2o/GTSAM)","Loop closure detection","3D LiDAR odometry (LOAM)","CUDA grid/block/thread","Shared memory tiling","ONNX format","INT8 quantization","TensorRT","Operator fusion"],
+ study:"SLAM jointly estimates robot pose and map. Pose graph optimization corrects drift by finding loop closures. CUDA parallelism: thousands of threads in warps of 32. Shared memory is 1–3 cycle latency (vs 400+ for global) — use tiling for matmul. TensorRT optimizes ONNX models for inference: operator fusion, precision calibration.",
+ tasks:[
+  ["Build","Pose graph SLAM: odometry edges; loop closure detection via ICP verification; g2o optimization"],
+  ["Implement","3D LiDAR odometry: edge+planar feature extraction; scan-to-local-map matching; accumulate trajectory"],
+  ["Write","CUDA tiled matrix multiply: shared memory tiles; handle edge cases; measure occupancy and FLOP/s"],
+  ["Build","ONNX inference: load ResNet-50; run forward pass; INT8 calibration; TensorRT engine; benchmark"],
+  ["Build","Full Autoware perception pipeline in AWSIM: detect objects, track, plan, drive 500m without collision"]
+ ]},
+{n:89,title:"Real-Time Systems & ROS2 RT",diff:"E",time:"5–6 h",prereqs:[46,85],
+ concepts:["PREEMPT_RT kernel patch","SCHED_FIFO/SCHED_RR","Priority inversion","Priority inheritance (PTHREAD_PRIO_INHERIT)","mlockall","RT-safe patterns (no malloc)","cyclictest","DDS QoS deadlines"],
+ study:"PREEMPT_RT converts spinlocks to sleeping mutexes, making the entire kernel preemptible. SCHED_FIFO tasks run until they block or yield — critical tasks should use it. mlockall locks all pages into RAM — prevents latency spikes from page faults. A 1ms control loop needs < 500μs worst-case execution time.",
+ tasks:[
+  ["Write","RT task: SCHED_FIFO priority 80; mlockall; no malloc; measure latency histogram with cyclictest"],
+  ["Demonstrate","Priority inversion: 3-thread scenario; high-priority blocked by low-priority; show in timeline"],
+  ["Fix","Priority inheritance: PTHREAD_PRIO_INHERIT; measure latency improvement vs without PI"],
+  ["Build","RT-safe ring buffer: wait-free; compile-time checked no malloc; lock-free; use in 1kHz control loop"],
+  ["Configure","ROS2 with PREEMPT_RT; DDS QoS deadline/liveliness; measure end-to-end sensing-to-actuator latency"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p17",label:"Phase 17 — Design Patterns & Architecture",
+ col:"#c07820",bg:"#120a00",txt:"#e0a040",tag:"Patterns",
+ milestone:{title:"Milestone: Plugin-Based Application Framework",desc:"Design a complete application framework with pluggable everything.",items:["Abstract factory for platform backends","Decorator chain for logging/retry/cache","Observer event bus with typed events","Command + unlimited undo/redo","State machine for application lifecycle"]},
+ items:[
+{n:90,title:"Creational & Structural Patterns",diff:"I",time:"5–6 h",prereqs:[24,35,43],
+ concepts:["Factory Method","Abstract Factory","Builder (fluent API)","Prototype (clone)","Singleton anti-pattern","Adapter","Bridge","Composite","Decorator (stackable)","Facade","Flyweight","Proxy"],
+ study:"Patterns are solutions to recurring design problems. Factory decouples creation from use. Builder handles complex construction step-by-step. Decorator adds behavior without inheritance — stackable. Flyweight shares immutable state between many objects. Proxy controls access (lazy loading, caching, protection). Singleton is almost always a mistake: use dependency injection instead.",
+ tasks:[
+  ["Implement","Abstract Factory: UIFactory with Win32/X11/macOS backends; same render code, different backends"],
+  ["Build","Builder: SQL query builder with method chaining; build() validates and returns final query string"],
+  ["Implement","Stackable Decorators: LoggingDecorator + CachingDecorator + RetryDecorator — all on same interface"],
+  ["Build","Composite: filesystem tree — File and Directory both implement Component; recursive size/count/search"],
+  ["Implement","Flyweight: shared glyph data for text renderer; measure memory saving for 100k character objects"]
+ ]},
+{n:91,title:"Behavioral Patterns & C++ Idioms",diff:"I",time:"5–6 h",prereqs:[90],
+ concepts:["Observer (typed EventBus)","Strategy (swappable algorithms)","Command + Undo","State machine","Visitor (exhaustive dispatch)","PIMPL (ABI stability)","NVI (Non-Virtual Interface)","Type erasure (manual vtable)","Passkey idiom","ADL barrier / Niebloid"],
+ study:"PIMPL (Pointer to Implementation) hides implementation details: the header only shows a forward declaration and unique_ptr — changing implementation doesn't require recompiling users. NVI adds invariant checking around virtual calls. Type erasure stores heterogeneous callables without a common base class.",
+ tasks:[
+  ["Implement","Typed EventBus: subscribe<EventType>(handler); publish<EventType>(data); unsubscribe; thread-safe"],
+  ["Build","Command + unlimited undo: text editor with Insert/Delete/Replace; undo/redo stack; merge consecutive"],
+  ["Implement","State machine: TCP connection states; event-driven transitions; log every state change"],
+  ["Build","Visitor: AST (Literal/BinOp/IfExpr) nodes; PrintVisitor, EvalVisitor, TypeCheckVisitor — exhaustive"],
+  ["Implement","PIMPL: ABI-stable library; hide all types; compile-time improvement measurement"]
+ ]},
+{n:92,title:"Software Architecture at Scale",diff:"E",time:"5–6 h",prereqs:[91,53],
+ concepts:["Module boundaries","API design principles","ABI stability across versions","Semantic versioning","Architecture Decision Records (ADRs)","Dependency inversion","Hexagonal architecture","Domain-Driven Design preview","Monorepo vs multi-repo"],
+ study:"Good architecture minimizes coupling and maximizes cohesion. Dependency inversion: high-level modules should not depend on low-level modules — both should depend on abstractions. Hexagonal architecture separates core logic from I/O adapters. ADRs document why decisions were made — as important as the code itself.",
+ tasks:[
+  ["Build","ABI-stable library: v1 and v2 with backward compatibility; semantic versioning; binary client unchanged"],
+  ["Write","API design review: 10 anti-patterns; refactor each; write ADR for each decision"],
+  ["Implement","Hexagonal architecture: core domain logic with no I/O; adapters for HTTP, database, message queue"],
+  ["Build","Dependency injection container: resolve types at runtime; scoped/singleton lifetimes; test doubles"],
+  ["Write","Team engineering guide: architecture principles, style guide, review checklist, ADR template"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p18",label:"Phase 18 — Advanced Language Internals",
+ col:"#7c6af7",bg:"#0a0818",txt:"#a090f5",tag:"Advanced",
+ milestone:{title:"Milestone: UB-Free Library with Formal Verification",desc:"Write a critical library with formal correctness guarantees.",items:["30 UB categories: detected and fixed","Memory model proof for lock-free queue","CDSChecker verification passing","libFuzzer + UBSan: zero findings after 24h","Published as ABI-stable installable library"]},
+ items:[
+{n:93,title:"Memory Model & Formal Reasoning",diff:"R",time:"8–10 h",prereqs:[46,48],
+ concepts:["Sequential consistency (SC)","Happens-before","Synchronizes-with","DRF theorem","TSO (Total Store Order x86)","CDSChecker","Weak memory model litmus tests","Formal verification"],
+ study:"The DRF theorem: if your program is Data-Race-Free under SC, SC behavior is guaranteed. This justifies writing race-free code using mutexes and assuming SC semantics. TSO (x86's model) allows stores to be buffered — loads see old values until the store buffer drains. Formal tools like CDSChecker exhaustively explore interleavings.",
+ tasks:[
+  ["Write","Formal proof: Dekker's algorithm; failure without fences; add correct fences; prove with TSO model"],
+  ["Implement","Dekker's mutual exclusion in C++ with exact memory_orders; verify exhaustively with CDSChecker"],
+  ["Write","TSO litmus tests: demonstrate which store→load reorderings x86 allows; show with real execution"],
+  ["Build","Lock-free queue with proof: every memory_order annotated with happens-before justification"],
+  ["Read","C++11 memory model paper (Boehm & Adve 2008); implement all motivating examples; verify behavior"]
+ ]},
+{n:94,title:"Undefined Behavior — Complete Taxonomy",diff:"E",time:"6–7 h",prereqs:[46,72],
+ concepts:["Strict aliasing rule","Signed integer overflow","Null pointer dereference","Lifetime violations","Padding bit UB","Shift UB","Unsequenced modifications","UBSan taxonomy","Compiler UB exploitation"],
+ study:"Compilers actively exploit UB for optimization. Signed overflow never happens → loop counter never wraps → infinite loop optimization. Strict aliasing: the compiler assumes int* and float* never alias → wrong assumption breaks code. UBSan catches 30+ categories at runtime. Writing UB-free code requires knowing all categories.",
+ tasks:[
+  ["Write","30 distinct UB examples across all categories: compile with UBSan; show each fires; explain optimization"],
+  ["Demonstrate","Strict aliasing: float through int*; compiler assumes no alias; show broken optimization in assembly"],
+  ["Write","Lifetime UB: use-after-move, use-after-free, dangling ref — each caught by ASan; explain why it's UB"],
+  ["Implement","UB-free arithmetic library: every operation checked; correct rounding; fully documented guarantees"],
+  ["Build","libFuzzer + UBSan campaign: fuzz all Phase 1–5 parsers for 1 hour; find and fix every UB class found"]
+ ]},
+{n:95,title:"Advanced Templates & Overload Resolution",diff:"R",time:"7–8 h",prereqs:[39,43],
+ concepts:["Two-phase lookup","ADL (Argument-Dependent Lookup)","SFINAE","Partial template ordering","Overload resolution 12 tiebreakers","Concept subsumption","Expression SFINAE idioms","Niebloids"],
+ study:"Two-phase lookup: dependent names are looked up at instantiation time (phase 2), non-dependent at definition (phase 1). ADL finds operators in the namespace of their argument types — enables operator<< for std::cout. SFINAE removes invalid overloads instead of erroring. Concept subsumption: more constrained wins.",
+ tasks:[
+  ["Write","Two-phase lookup: 5 examples showing phase 1 vs phase 2 lookup; cause and fix errors in each"],
+  ["Demonstrate","Partial ordering: most specialized wins; 5 examples with step-by-step tiebreaker analysis"],
+  ["Write","12 overload resolution tiebreakers: test case for each; reference to [over.match.best] in standard"],
+  ["Build","Concept subsumption hierarchy: C3⊃C2⊃C1; verify most-constrained overload always wins"],
+  ["Write","Expression SFINAE: has_begin<T>, has_operator_plus<T>, has_value_type<T>, is_awaitable<T>"]
+ ]},
+{n:96,title:"Modules, Embedded C++ & Reflection",diff:"E",time:"7–8 h",prereqs:[39,54],
+ concepts:["C++20 Modules (named modules, partitions)","Header units","Module interop","Embedded constraints (no heap, no exceptions, no RTTI)","MISRA C++2023","Result<T,E> error handling","Stack analysis","C++26 static reflection preview"],
+ study:"Modules eliminate the textual inclusion model — no more header guard races, no more macro leakage across TU boundaries. For embedded C++: no heap allocation, no exceptions, no RTTI. Use Result<T,E> for error propagation. MISRA C++ rules prevent classes of bugs common in safety-critical code.",
+ tasks:[
+  ["Write","Named module with partitions: export subset; verify internal linkage; benchmark compile time vs headers"],
+  ["Build","No-heap embedded program: static arrays, placement new, pool allocator only; no new/malloc allowed"],
+  ["Implement","Result<T,E> + PROPAGATE macro: chain error returns without exceptions; 0 overhead in success path"],
+  ["Write","MISRA C++2023 compliant module: each enabled rule; annotate every deviation with justification"],
+  ["Build","Manual reflection: REFLECT(Struct, fields...) macro; for_each_field at runtime; JSON serializer"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p19",label:"Phase 19 — Capstone System Builds",
+ col:"#3ecf8e",bg:"#021008",txt:"#5ae8a8",tag:"Capstone",
+ milestone:{title:"The Final Test",desc:"You have mastered C++. Now prove it by building systems that integrate every phase.",items:["Pick 2+ capstone projects below","Each should take 2–4 weeks of focused work","Integrate learnings from all 19 previous phases","Open-source your work; write a technical blog post","Measure performance against industry benchmarks"]},
+ items:[
+{n:97,title:"Capstone: Systems Software",diff:"R",time:"40–80 h",prereqs:[],
+ concepts:["Full OS kernel","Memory allocator suite","Lock-free library","HTTP/2 server","Compiler front-end integration"],
+ study:"Systems software pushes every hardware and OS boundary. These projects require integrating hardware knowledge, OS interfaces, memory management, concurrency, and performance engineering simultaneously. Each is a significant standalone achievement.",
+ tasks:[
+  ["Build","x86-64 OS kernel: physical MM, virtual MM, SMP scheduler, VFS, ELF loader, working userspace shell"],
+  ["Build","Production malloc replacement: arena+pool+buddy; zero performance regression; all sanitizers clean"],
+  ["Build","Lock-free concurrent library: MPMC queue, stack, hash map, ring buffer — all TSan-clean, documented"],
+  ["Build","HTTP/2 server: multiplexing, HPACK header compression, flow control, TLS from raw sockets — RFC 7540"],
+  ["Build","Full compiler: extend Phase 11 front-end with x86-64 backend; compile small programs correctly"]
+ ]},
+{n:98,title:"Capstone: Distributed & Cloud Systems",diff:"R",time:"40–80 h",prereqs:[],
+ concepts:["Raft-based KV store","Distributed tracing","gRPC microservices","Chaos engineering","Production SLOs"],
+ study:"Distributed systems require understanding consensus, replication, and failure modes. Building a fault-tolerant KV store teaches more about distributed systems than reading 10 papers. Chaos engineering (deliberately killing nodes) validates your failure handling.",
+ tasks:[
+  ["Build","Raft KV store: leader election, log replication, snapshots, membership changes; chaos-tested"],
+  ["Build","gRPC microservices: 3 services communicating; distributed tracing; metrics; SLO dashboard"],
+  ["Build","Distributed rate limiter: token bucket across cluster; consistent without central bottleneck"],
+  ["Build","Log replication engine: like Apache Kafka; partitioned; ordered; durable; 500k msg/sec"],
+  ["Build","Service mesh: sidecar proxy; mTLS; circuit breaker; retry; load balancing — all in C++"]
+ ]},
+{n:99,title:"Capstone: Robotics & AI Systems",diff:"R",time:"40–80 h",prereqs:[],
+ concepts:["Full LiDAR SLAM pipeline","Autoware autonomous driving","CUDA inference engine","Real-time control","Visual-inertial odometry"],
+ study:"Robotics and AI systems require integrating real-time constraints, sensor fusion, and machine learning. These projects are at the frontier of C++ application — low-latency, safety-critical, and computationally intensive simultaneously.",
+ tasks:[
+  ["Build","Full LiDAR SLAM: ICP + NDT + pose graph + loop closure + ROS2 + rviz2 visualization"],
+  ["Build","Autoware AD stack: perception + tracking + prediction + planning + control; drive 1km in AWSIM"],
+  ["Build","CUDA inference engine: ONNX → INT8 quantize → TensorRT → < 1ms latency on RTX 3080"],
+  ["Build","Stereo-inertial VIO: stereo ORB-SLAM + IMU preintegration; real-time on Jetson Xavier"],
+  ["Build","MPC-based robot arm controller: 6-DOF; 1kHz control loop; collision avoidance; ROS2 action"]
+ ]},
+{n:100,title:"Capstone: Performance & Compilers",diff:"R",time:"40–80 h",prereqs:[],
+ concepts:["JIT compiler","LLVM integration","Database query engine","Zero-copy networking stack","SIMD library"],
+ study:"Compiler and performance engineering sits at the boundary of CS theory and hardware reality. Building a JIT compiler teaches you instruction encoding, register allocation, and code generation. A query engine teaches columnar execution and vectorization. A zero-copy network stack teaches kernel bypass and userspace networking.",
+ tasks:[
+  ["Build","JIT compiler: emit x86-64 machine code into mmap(PROT_EXEC) memory; compile expressions; execute"],
+  ["Build","LLVM-based optimizer: write a custom LLVM pass; optimize a specific pattern across all functions"],
+  ["Build","Columnar query engine: Arrow-format in-memory store; vectorized predicates; SIMD aggregations"],
+  ["Build","DPDK-based network stack: bypass kernel; zero-copy RX/TX; 10M packets/sec on single core"],
+  ["Build","SIMD algorithm library: vectorized sort (AVX2), string search, JSON parsing — all faster than libc"]
+ ]}
+]}
+
+]; // end PHASES
+
+// ─────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem('cpp_done_v2')||'[]')); } catch(e){}
+
+let activeFilter = 'all';
+
+function save() {
+  try { localStorage.setItem('cpp_done_v2', JSON.stringify([...doneSet])); } catch(e){}
+}
+
+function allItems() {
+  return PHASES.flatMap(p => p.items);
+}
+
+function updateStats() {
+  const total = allItems().length;
+  const done = doneSet.size;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('s-total').textContent = total;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-txt').textContent = done + ' / ' + total;
+}
+
+// ─────────────────────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────────────────────
+function render() {
+  const root = document.getElementById('root');
+  let html = '';
+
+  PHASES.forEach(phase => {
+    const c = phase.col;
+    html += `<div class="phase-hdr" data-phase="${phase.id}">
+      <div class="ph-dot" style="background:${c}"></div>
+      <span class="ph-label" style="color:${phase.txt}">${phase.label}</span>
+      <div class="ph-meta">
+        <span class="ph-count" style="color:${phase.txt}">${phase.items.length} checkpoints</span>
+      </div>
+    </div>`;
+
+    // Milestone project
+    if (phase.milestone) {
+      const ms = phase.milestone;
+      html += `<div class="milestone">
+        <div class="ms-label">🏁 Phase Project</div>
+        <div class="ms-title">${ms.title}</div>
+        <div style="font-size:11px;color:#8080b0;margin-bottom:4px">${ms.desc}</div>
+        <div class="ms-items">${ms.items.map(i=>`<span class="ms-chip">${i}</span>`).join('')}</div>
+      </div>`;
+    }
+
+    phase.items.forEach((item, idx) => {
+      const isLast = idx === phase.items.length - 1;
+      const done = doneSet.has(item.n);
+      const searchTxt = [item.title, item.concepts.join(' '), item.study, item.tasks.map(t=>t[1]).join(' '), item.diff, phase.tag].join(' ').toLowerCase();
+      const prereqStr = item.prereqs.join(',');
+
+      html += `<div class="cp-row" data-n="${item.n}" data-diff="${item.diff}" data-done="${done?1:0}" data-search="${searchTxt}" data-prereq="${prereqStr}">
+        <div class="spine">
+          <div class="cp-num" style="background:${phase.bg};color:${phase.txt};border:1.5px solid ${phase.col}50">${item.n}</div>
+          ${!isLast?`<div class="cp-line" style="background:${phase.col}18"></div>`:''}
+        </div>
+        <div class="card${done?' done':''}" id="card-${item.n}" style="--pcol:${phase.col}">
+          <style>#card-${item.n}::before{background:${phase.col}}</style>
+          <div class="card-top">
+            <span class="cp-title" onclick="toggle(${item.n})">${item.n}. ${item.title}</span>
+            <span class="cp-tag" style="background:${phase.bg};color:${phase.txt}">${phase.tag}</span>
+            <span class="diff diff-${item.diff}">${{B:'Beginner',I:'Intermediate',E:'Expert',R:'Research'}[item.diff]}</span>
+            <span class="time-badge">⏱ ${item.time}</span>
+            <div class="done-btn${done?' on':''}" id="db-${item.n}" onclick="toggleDone(${item.n})" title="Mark complete">✓</div>
+            <span class="chev" id="chev-${item.n}" onclick="toggle(${item.n})">▶</span>
+          </div>
+          <div class="cp-topics" onclick="toggle(${item.n})">${item.concepts.slice(0,7).join(' · ')}</div>
+          <div class="expand" id="exp-${item.n}">
+            ${item.prereqs.length ? `
+              <div class="sec-label">🔗 Prerequisites</div>
+              <div class="prereq-row">${item.prereqs.map(p=>{
+                const ref = allItems().find(x=>x.n===p);
+                return `<span class="prereq-chip" onclick="scrollTo(${p})" style="cursor:pointer" title="Go to checkpoint ${p}">
+                  #${p}${ref?' — '+ref.title:''}
+                </span>`;
+              }).join('')}</div>` : ''}
+            <div class="sec-label">📖 What to Study</div>
+            <div class="study-text">${item.study}</div>
+            <div class="sec-label">🧩 Key Concepts</div>
+            <div class="concept-row">${item.concepts.map(c=>`<span class="concept">${c}</span>`).join('')}</div>
+            <div class="sec-label">🔨 Tasks to Master This Checkpoint</div>
+            <div class="tasks-wrap">${item.tasks.map(([v,d])=>`
+              <div class="task">
+                <span class="verb" style="background:${phase.bg};color:${phase.txt}">${v}</span>
+                <span class="tdesc">${d}</span>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+
+  // Capstone summary box
+  html += `<div class="capstone-box">
+    <div class="cap-title">🏆 You've reached the end. Pick a capstone and build something great.</div>
+    <div class="cap-grid">
+      ${['x86-64 OS → bootloader → scheduler → VFS → userspace',
+         'Raft KV store → fault tolerant → chaos tested',
+         'HTTP/2 server → raw sockets → TLS → HPACK → multiplexing',
+         'Lock-free library → MPMC queue, stack, hashmap — TSan-clean',
+         'CUDA inference → ONNX → INT8 → TensorRT → <1ms latency',
+         'Full LiDAR SLAM → ROS2 → pose graph → loop closure',
+         'malloc replacement → arena+slab+buddy → zero regression',
+         'JIT compiler → mmap PROT_EXEC → emit x86-64 → run programs'
+       ].map(p=>`<div class="cap-item"><span>▸</span><span>${p}</span></div>`).join('')}
+    </div>
+  </div>`;
+
+  root.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────────────────────
+// INTERACTIONS
+// ─────────────────────────────────────────────────────────────
+function toggle(n) {
+  const exp = document.getElementById('exp-'+n);
+  const chev = document.getElementById('chev-'+n);
+  if (!exp) return;
+  const open = exp.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+
+function toggleDone(n) {
+  const db = document.getElementById('db-'+n);
+  const card = document.getElementById('card-'+n);
+  const row = card.closest('.cp-row');
+  if (doneSet.has(n)) {
+    doneSet.delete(n);
+    db.classList.remove('on');
+    card.classList.remove('done');
+    if (row) row.dataset.done = '0';
+  } else {
+    doneSet.add(n);
+    db.classList.add('on');
+    card.classList.add('done');
+    if (row) row.dataset.done = '1';
+  }
+  save();
+  updateStats();
+}
+
+function scrollTo(n) {
+  const row = document.querySelector(`.cp-row[data-n="${n}"]`);
+  if (row) { row.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+
+function applyFilters(searchQ) {
+  const rows = document.querySelectorAll('.cp-row');
+  const phaseHdrs = document.querySelectorAll('.phase-hdr');
+  const milestones = document.querySelectorAll('.milestone');
+  const q = (searchQ||'').toLowerCase().trim();
+
+  rows.forEach(row => {
+    let show = true;
+    const diff = row.dataset.diff;
+    const done = row.dataset.done === '1';
+    const search = row.dataset.search || '';
+
+    if (activeFilter === 'B' && diff !== 'B') show = false;
+    else if (activeFilter === 'I' && diff !== 'I') show = false;
+    else if (activeFilter === 'E' && diff !== 'E') show = false;
+    else if (activeFilter === 'R' && diff !== 'R') show = false;
+    else if (activeFilter === 'todo' && done) show = false;
+    else if (activeFilter === 'done' && !done) show = false;
+
+    if (show && q && !search.includes(q)) show = false;
+    row.style.display = show ? '' : 'none';
+  });
+
+  phaseHdrs.forEach(hdr => {
+    const id = hdr.dataset.phase;
+    let sib = hdr.nextElementSibling;
+    let hasVis = false;
+    while (sib && !sib.classList.contains('phase-hdr')) {
+      if (sib.classList.contains('cp-row') && sib.style.display !== 'none') { hasVis = true; break; }
+      sib = sib.nextElementSibling;
+    }
+    hdr.style.display = hasVis ? '' : 'none';
+  });
+
+  milestones.forEach(ms => {
+    const prev = ms.previousElementSibling;
+    ms.style.display = (prev && prev.style.display !== 'none') ? '' : 'none';
+  });
+
+  const visible = [...rows].filter(r => r.style.display !== 'none').length;
+  const mc = document.getElementById('match-cnt');
+  mc.textContent = q || activeFilter !== 'all' ? visible + ' shown' : '';
+}
+
+function doSearch(q) { applyFilters(q); }
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters(document.getElementById('srch').value);
+}
+
+function expandAll() {
+  document.querySelectorAll('.expand').forEach(e => e.classList.add('open'));
+  document.querySelectorAll('.chev').forEach(c => c.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.expand').forEach(e => e.classList.remove('open'));
+  document.querySelectorAll('.chev').forEach(c => c.classList.remove('open'));
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  doneSet.clear();
+  save();
+  document.querySelectorAll('.done-btn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('done'));
+  document.querySelectorAll('.cp-row').forEach(r => r.dataset.done = '0');
+  updateStats();
+}
+
+render();
+updateStats();
+</script>
+</body>
+</html>
