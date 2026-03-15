@@ -524,12 +524,12 @@ const PHASES = [
   ["Build","Sentinel-based range for null-terminated C-string: begin()=char*; end()=NullSentinel{}; operator!=(char*,NullSentinel); works with range-for and std::ranges"]
  ]},
 {n:26,title:"std::vector — Complete Mastery",diff:"I",time:"4–5 h",prereqs:[22,25],
- concepts:["Dynamic array internals","Capacity vs size","Amortized O(1) push_back","Iterator invalidation","emplace_back vs push_back","reserve/shrink_to_fit","SBO hint"],
- study:"std::vector internally holds three pointers: begin, end (size), capacity. When push_back exceeds capacity, it allocates 2x and MOVES all elements — invalidating ALL iterators, pointers, and references. This is the #1 cause of iterator-related bugs. emplace_back constructs in-place: one less move vs push_back. reserve() prevents reallocation if you know the final size. Amortized O(1) push_back: N insertions take O(N) total even though individual insertions may reallocate.",
+ concepts:["Dynamic array internals","Capacity vs size","Amortized O(1) push_back","Iterator invalidation","emplace_back vs push_back","reserve/shrink_to_fit","SBO hint","std::mdspan (C++23)"],
+ study:"std::vector internally holds three pointers: begin, end (size), capacity. When push_back exceeds capacity, it allocates 2x and MOVES all elements — invalidating ALL iterators, pointers, and references. This is the #1 cause of iterator-related bugs. std::mdspan (C++23) is a game-changer for AI: it provides a multi-dimensional view over contiguous memory (like a tensor), allowing you to slice/dice arrays exactly like NumPy/PyTorch without any memory copying.",
  tasks:[
   ["Implement","MyVector<T>: heap buffer; push_back with 2x growth; insert_at(i); erase_at(i); resize(n); reserve(n); deep copy; move ctor; operator[]; at() with bounds check"],
   ["Demonstrate","Iterator invalidation: save pointer to v[0]; push_back until reallocation; show pointer now points to freed memory; catch with ASan; fix by reserving first"],
-  ["Write","emplace_back vs push_back: instrument with ctor/move-ctor counter; push_back(T{...}) calls move ctor; emplace_back(...) does NOT; verify and explain"],
+  ["Build","Modern Tensor View: Use std::mdspan (or a custom slice-based view class) to wrap a flat vector as a 3D [C,H,W] tensor; implement subview/slice operations; verify zero-copy semantics"],
   ["Benchmark","push_back without reserve vs reserve(N)+push_back vs resize(N)+assign: 10M elements; measure time AND allocation count; show reserve eliminates all reallocations"],
   ["Build","SBO-style small vector: store N≤8 elements inline without heap allocation; benchmark vs std::vector for small sizes; verify correct behavior at crossover"]
  ]},
@@ -554,12 +554,13 @@ const PHASES = [
   ["Build","Sharded hash map: 64 shards each with own mutex; benchmark 8-thread throughput vs single-mutex; measure lock contention with perf; discuss sharding tradeoffs"]
  ]},
 {n:29,title:"std::string, string_view & Formatting",diff:"I",time:"3–4 h",prereqs:[15,26],
- concepts:["SSO (Small String Optimization)","string_view non-owning ref","String operations","starts_with/ends_with (C++20)","std::format (C++20)","Custom formatter<T>","String interning"],
- study:"SSO stores strings ≤15 chars inline — NO heap allocation. string_view is a (pointer, length) pair — passing it avoids ALL allocation and copying for read-only access. std::format (C++20) is type-safe, faster than stringstream, and gives compile-time format validation. Custom formatter<T> specialization makes your types format-able with std::format.",
+ concepts:["SSO (Small String Optimization)","string_view non-owning ref","String operations","starts_with/ends_with (C++20)","std::format (C++20)","Custom formatter<T>","std::expected (C++23)","Monadic operations"],
+ study:"SSO stores strings ≤15 chars inline — NO heap allocation. string_view is a (pointer, length) pair — passing it avoids ALL allocation and copying for read-only access. std::format (C++20) is type-safe and fast. std::expected (C++23) is the modern way to handle AI errors (like missing weight files or corrupt tensors) without exceptions: it uses monads like .and_then() and .transform() for clean, functional error flows.",
  tasks:[
   ["Demonstrate","SSO: show small strings have no heap allocation (custom allocator counts calls); large strings allocate; benchmark 10M constructions small vs large; show 5x difference"],
   ["Write","string_view: passing substrings to 5 functions without allocation; safe lifetime rules; demonstrate dangling sv from temporary; fix lifetime issues"],
   ["Implement","String utilities: split(sep), trim_left/right/both, join(vec,sep), replace_all(old,new), starts_with, ends_with, count_occurrences, to_upper/lower — all tested"],
+  ["Implement","Robust Error Flow: Build a weight loader using std::expected (C++23); use monadic chains (.and_then) to: parse file header -> validate checksum -> allocate memory -> load weights; handle failures without a single try/catch"],
   ["Write","std::format: ALL specifiers — width, alignment, fill char, precision, hex/oct/bin, scientific, char, string, bool; write custom formatter<Point2D> and test"],
   ["Build","Zero-allocation CSV tokenizer: parse line into vector<string_view> with NO heap; handle quoted fields with embedded commas; handle escaped quotes; benchmark vs string split"]
  ]},
@@ -831,16 +832,16 @@ const PHASES = [
   ["Build","Cross-compile toolchain file: target AArch64 from x86-64 with aarch64-linux-gnu-g++; run with qemu-aarch64-static; verify binary format with file command"],
   ["Write","CMakePresets.json: configure/build/test presets for debug, release, asan, tsan, ubsan, fuzz; CI workflow using presets; default preset for developers"]
  ]},
-{n:54,title:"Testing, Debugging & Static Analysis",diff:"I",time:"5–6 h",prereqs:[53],
- concepts:["Catch2/GTest","Property-based testing (rapidcheck)","libFuzzer","rr (record-replay)","GDB/LLDB scripting","Clang-Tidy","clang-format","CI pipeline","Mutation testing"],
- study:"Testing is how you KNOW your code works — not just hope. Property-based tests (rapidcheck) find edge cases you didn't think of by generating random inputs and checking invariants. libFuzzer finds real memory safety bugs in under 10 minutes in most parsers. rr (Mozilla's record-replay debugger) lets you replay a non-deterministic race condition DETERMINISTICALLY — invaluable. Mutation testing measures whether your tests are actually catching bugs.",
+{n:54,title:"Testing, Debugging & Python Interoperability",diff:"I",time:"5–6 h",prereqs:[53],
+ concepts:["Catch2/GTest","Property-based testing","libFuzzer","rr (record-replay)","pybind11 / nanobind","DLPack (Zero-copy)","Bazel build system","Clang-Tidy","CI pipeline"],
+ study:"Testing ensures your code works; Python interop ensures your AI code is USABLE. pybind11/nanobind lets you expose fast C++ kernels to Python. DLPack is the industry standard for Zero-Copy tensor sharing: pass a PyTorch tensor directly into your C++ kernel without a single byte copy. Bazel is the toolchain choice for massive AI projects (TensorFlow, JAX, PyTorch) — mastering its build rules is a high-level engineering requirement.",
  tasks:[
-  ["Write","Test suite for ALL Phase 1–5 data structures: >95% branch coverage; parametrized tests; fuzz-style edge cases; property tests for sort invariants and roundtrip serialize/deserialize"],
-  ["Write","libFuzzer harness for your CSV parser: structure-aware with dictionary and grammar; run 10 minutes; find and fix at least one real bug; add to CI with 60-second fuzz budget"],
+  ["Write","Test suite for Phase 1–5 data structures: >95% branch coverage; parametrized tests; fuzz-style edge cases; property tests for sort invariants"],
+  ["Build","C++/Python Bridge: Build a multi-threaded matrix math library in C++; expose to Python via pybind11; use DLPack to accept/return PyTorch tensors without copying memory; benchmark vs pure Python"],
+  ["Write","Bazel BUILD files: Configure a hybrid project with C++ core and Python bindings; handle external dependencies efficiently; run tests through bazel test"],
   ["Use","rr: record a deliberately racy multi-threaded program; replay deterministically; step backwards through the race; fix the race; verify TSan clean"],
-  ["Write","GDB Python pretty-printer: for linked list (print all nodes), binary tree (print as tree), Optional (print value or 'empty'), Variant (print active type and value)"],
-  ["Build","CI pipeline: checkout → format-check (clang-format) → static-analysis (clang-tidy) → build → unit-tests → ASan → UBSan → TSan → fuzz-60s → benchmark-regression-check"]
- ]}
+  ["Build","CI pipeline: checkout → format-check → static-analysis → build → unit-tests → ASan → UBSan → TSan → fuzz-60s → benchmark-regression-check"]
+ ]},
 ]},
 
 // ═══════════════════════════════════════════════════════════
@@ -980,7 +981,7 @@ const PHASES = [
   ["Build","SIMD byte search: _mm256_cmpeq_epi8 to find a target byte in 32 positions simultaneously; handle unaligned start/end; benchmark vs strchr and memchr; target: 10x speedup"],
   ["Implement","SIMD 4×4 matrix multiply: all 16 floats in YMM registers; fused multiply-add (FMA); measure achieved FLOP/s vs theoretical peak; analyze with Intel Advisor or llvm-mca"],
   ["Write","SIMD prefix scan: parallel prefix sum using log2(N) depth shuffle+add operations; verify for all N sizes; benchmark vs serial scan; useful for parallel partitioning"],
-  ["Build","SIMD JSON field scanner: scan for ':', ',', '{', '}', '"' simultaneously with _mm256_cmpeq_epi8 + OR; process 32 bytes/cycle; benchmark vs simdjson and naive byte-at-a-time"]
+  ["Build","SIMD JSON field scanner: scan for ':', ',', '{', '}', '\"' simultaneously with _mm256_cmpeq_epi8 + OR; process 32 bytes/cycle; benchmark vs simdjson and naive byte-at-a-time"]
  ]},
 {n:67,title:"Cache-Friendly Data Structures & NUMA-Aware Design",diff:"E",time:"6–7 h",prereqs:[8,65,66],
  concepts:["AoS vs SoA","Data-oriented design","Cache-oblivious algorithms","Hot/cold field splitting","Intrusive containers","Packed swap-remove","NUMA-aware allocation","First-touch policy"],
@@ -1356,10 +1357,11 @@ const PHASES = [
  milestone:{title:"Milestone: End-to-End ML Pipeline in C++",desc:"Train, quantize, and deploy a neural network entirely in C++.",items:["Neural net from scratch (conv/fc/bn/relu) — CUDA","INT8 quantization with calibration dataset","TensorRT engine: <1ms inference on GPU","ONNX export and cross-platform deployment","ROS2 node: camera → inference → detection → control"]},
  items:[
 {n:98,title:"Neural Networks from Scratch in C++/CUDA",diff:"E",time:"8–10 h",prereqs:[66,96],
- concepts:["Forward pass","Backpropagation","Automatic differentiation","Conv2D/BatchNorm/ReLU/MaxPool/FC","SGD/Adam optimizer","Loss functions (CE, MSE, BCE)","CUDA kernel for each layer"],
- study:"Building a neural network FROM SCRATCH in C++/CUDA is the ultimate test of your understanding. Automatic differentiation computes gradients via the chain rule through a computation graph. Each layer has a forward pass and a backward pass (gradient w.r.t. input and parameters). The CUDA implementation reveals exactly why GPU training is 100x faster than CPU — it's pure data parallelism.",
+ concepts:["Forward pass","Backpropagation","Tensor Cores (WMMA)","mma.sync","Conv2D/BatchNorm/ReLU/MaxPool/FC","SGD/Adam optimizer","CUDA kernel for each layer"],
+ study:"Building a neural net in CUDA reveals why GPUs dominate AI. Modern performance comes entirely from Tensor Cores (accessible via WMMA or mma.sync): these specialized hardware units performing 4x4 or 16x16 matrix multiplies in mixed precision. Writing kernels that utilize shared memory tiling AND Tensor Cores is the peak of AI performance engineering.",
  tasks:[
   ["Implement","Dense (FC) layer: forward (matmul + bias); backward (dW=x^T·dy, db=sum(dy), dx=W^T·dy); test: XOR problem converges in <1000 iterations with SGD; verify gradients with finite differences"],
+  ["Build","Tensor Core optimized matmul: Write a CUDA kernel using nvcuda::wmma to perform mixed-precision (FP16/FP32) matrix multiplication; benchmark vs naive global-memory matmul; show >4x speedup"],
   ["Implement","Conv2D layer CUDA: im2col + CUBLAS GEMM; stride, padding, groups; backward pass; test: random init forward pass matches PyTorch output to 1e-4; measure FLOP/s"],
   ["Implement","BatchNorm layer: forward (normalize + scale + shift); backward (gradient through batch statistics); test numerical stability with very small/large inputs; running mean for inference"],
   ["Build","Full CNN: Conv→BN→ReLU→MaxPool→FC; train on MNIST in C++; achieve >98% accuracy; save/load weights; compare training curve to PyTorch reference implementation"],
@@ -1375,16 +1377,18 @@ const PHASES = [
   ["Build","Transformer encoder block: MHA + LayerNorm + FFN (2-layer MLP, GELU activation) + residual connections; load pretrained weights from ONNX; run inference on text tokens"],
   ["Implement","KV cache for autoregressive inference: cache K,V for all previous tokens; generate next token by attending to cache + new token only; measure speedup for 100-token generation"]
  ]},
-{n:100,title:"Quantization, Deployment & Production Inference",diff:"R",time:"7–8 h",prereqs:[96,99],
- concepts:["INT8/FP16/BF16 quantization","Per-tensor vs per-channel quantization","Quantization-aware training (QAT)","TensorRT optimization passes","Operator fusion","KV cache optimization","Continuous batching","vLLM-style paged attention preview"],
- study:"INT8 quantization reduces memory bandwidth 4x vs FP32 — critical for inference latency. Per-channel quantization preserves accuracy better than per-tensor by allowing different scales per output channel. TensorRT applies: layer fusion (Conv+BN+ReLU → one kernel), precision reduction, kernel autotuning, and memory reuse — often achieving 5–10x speedup over raw ONNX. Continuous batching serves variable-length requests without padding waste.",
+{n:100,title:"Quantization, Deployment & LLM Internals",diff:"R",time:"7–8 h",prereqs:[96,99],
+ concepts:["INT8/Q4_0/Q8_0 quantization","GGML format","vLLM PagedAttention","TensorRT optimization passes","Operator fusion","KV cache optimization","Continuous batching"],
+ study:"Quantization (like the GGML Q4_0 format) reduces memory bandwidth 4–8x — critical for running LLMs on consumer hardware. PagedAttention (vLLM style) solves KV-cache fragmentation by managing memory in pages, similar to an OS kernel. Learning how to compress weights and manage large tensor pools is what defines a production AI engineer today.",
  tasks:[
+  ["Build","Quantized GEMM Engine: Implement a CPU-based matrix-vector multiplication engine that operates on 4-bit (Q4_0) quantized blocks; utilize AVX2/AVX-512 SIMD instructions; benchmark vs FP32 matmul"],
+  ["Build","Paged Memory Allocator: Build an AI-focused 'Arena' pages system for managing KV-cache; handle dynamic growth and page-sharing across requests; verify zero fragmentation"],
   ["Implement","INT8 per-channel quantization: calibration with 256 images; compute per-channel scale/zero-point; quantize weights; compare accuracy vs FP32 on CIFAR-10; target <1% accuracy loss"],
   ["Build","TensorRT optimization pipeline: load ONNX; apply FP16 where safe; INT8 where calibrated; verify output matches FP32 to within 1%; serialize .engine; load and benchmark"],
   ["Implement","Operator fusion: manually fuse Conv+BN+ReLU into one CUDA kernel; compare vs 3 separate kernels; measure memory bandwidth reduction; show latency improvement"],
   ["Build","Batched inference server: accept requests from queue; dynamic batching (max_batch=32, max_wait=5ms); GPU execution; return results; benchmark: throughput vs latency tradeoff"],
   ["Write","Complete deployment benchmark: ResNet-50 inference on 10,000 images; FP32 vs FP16 vs INT8; batch sizes 1/8/32/128; TensorRT vs ONNX Runtime vs raw CUDA; plot latency-throughput Pareto frontier"]
- ]}
+ ]},
 ]},
 
 // ═══════════════════════════════════════════════════════════
@@ -1413,9 +1417,10 @@ const PHASES = [
   ["Build","Service mesh: sidecar proxy with mTLS, circuit breaker, retry, load balancing, observability — all implemented in C++"]
  ]},
 {n:103,title:"Capstone: AI/ML Systems",diff:"R",time:"40–80 h",prereqs:[],
- concepts:["CUDA DNN from scratch","TensorRT deployment","Autoware AD stack","ROS2 perception","LiDAR SLAM"],
- study:"AI/ML systems in C++ combine real-time constraints, sensor fusion, machine learning, and production reliability. These projects sit at the frontier of the field — low-latency, safety-critical, and computationally intensive simultaneously. This is where C++ truly shines vs Python.",
+ concepts:["CUDA DNN from scratch","Llama-3 (GGUF) Inference Engine","TensorRT deployment","Autoware AD stack","ROS2 perception","LiDAR SLAM"],
+ study:"AI/ML systems in C++ combine real-time constraints, sensor fusion, and high-performance computing. Building an LLM inference engine from scratch (no PyTorch, no HuggingFace) is the ultimate capstone for a modern AI engineer. This requires GGUF parsing, MQA attention, KV caching, and vectorized compute kernels.",
  tasks:[
+  ["Build","Llama-3 Inference Engine: Build a zero-dependency C++ engine that loads GGUF models; implements Multi-Grouped Query Attention (MQA); generates text on CPU/GPU; mini-llama.cpp clone"],
   ["Build","CUDA DNN training: conv/fc/bn/relu layers; Adam optimizer; train ResNet-20 on CIFAR-10 to >91% accuracy; log training curve; compare to PyTorch reference"],
   ["Build","Full LiDAR SLAM: ICP+NDT+pose graph+loop closure+ROS2+rviz2; localize on 1km route; trajectory error < 1% of distance"],
   ["Build","Autoware AD stack: perception+tracking+prediction+planning+control; drive 1km autonomously in AWSIM; zero collisions; log all decisions"],
@@ -1443,6 +1448,493 @@ const PHASES = [
   ["Build","WebAssembly interpreter + JIT: parse WASM binary format; interpret module; JIT compile hot functions to x86-64; run spec test suite; achieve near-native performance"]
  ]}
 ]}
+
+
+,
+
+// ═══════════════════════════════════════════════════════════
+{id:"p21",label:"Phase 21 — Advanced Algorithms & Data Structures",
+ col:"#26c6da",bg:"#041418",txt:"#50d8e8",tag:"Algorithms",
+ milestone:{title:"Milestone: CP Library",desc:"Build a competitive-programming quality algorithm library.",items:["Segment tree with lazy propagation","Persistent segment tree","Suffix array + LCP (SA-IS O(n))","Dinic max-flow","NTT polynomial multiply"]},
+ items:[
+{n:106,title:"Advanced Trees — Red-Black, AVL, B-tree",diff:"E",time:"6–7 h",prereqs:[27],
+ concepts:["Red-black tree invariants","4 insert cases","6 delete cases","AVL rotations","B-tree splits/merges","Treap","Skip list"],
+ study:"Red-black trees maintain O(log n) height through color invariants and rotations — study all 4 insert cases and 6 delete cases. AVL trees are more strictly balanced (height diff ≤ 1) — better lookup but worse insertion. B-trees have high branching factor, designed for disk I/O. Treaps (BST + random heap priority) have probabilistic O(log n) with simple split/merge operations.",
+ tasks:[
+  ["Implement","Red-black tree: insert (all 4 rotation cases), delete (all 6 cases), search, min, max; write invariant validator (RB1: root black, RB2: red has black children, RB3: equal black height); run after EVERY op"],
+  ["Implement","AVL tree: insert with height tracking; 4 rotation types (LL, RR, LR, RL); delete with rebalance; verify height invariant after every op; benchmark vs std::set on 10M random inserts"],
+  ["Build","B-tree (order t=4): insert with preemptive split on the way down; search; delete with merge/redistribute; test 1M keys; verify all B-tree properties with validator"],
+  ["Implement","Treap: BST by key + heap by random priority; split(key)→{left,right}; merge(L,R)→treap; insert/delete via split+merge; test same 1M keys; compare to RB-tree speed"],
+  ["Build","Skip list: probabilistic multi-level linked list; O(log n) expected insert/search/delete; parameterized max level; test 1M ops; verify same results as std::set"]
+ ]},
+{n:107,title:"Segment Tree & Fenwick Tree",diff:"E",time:"5–6 h",prereqs:[106],
+ concepts:["Segment tree (point update, range query)","Lazy propagation","Persistent segment tree","Fenwick tree (BIT)","2D Fenwick tree","Merge sort tree","Offline vs online queries"],
+ study:"Segment trees answer range queries in O(log n) and support point/range updates. Lazy propagation defers updates to children — critical for range-assign or range-add queries. Persistent segment trees keep ALL historical versions by path copying — O(n log n) memory for n updates. Fenwick trees (Binary Indexed Trees) have simpler code for prefix sums in O(log n).",
+ tasks:[
+  ["Implement","Segment tree: range sum query + point update; range min query + range update (lazy propagation for range-add); test: 10^6 random ops; verify vs brute force"],
+  ["Implement","Lazy propagation for range-assign: assign value v to range [l,r]; query range sum/min/max; ensure lazy is pushed down lazily; test correctness with 100k ops"],
+  ["Build","Persistent segment tree: copy-on-path creates new version; query any historical version; test: k-th smallest in range using persistent seg tree on sorted order; verify vs brute force"],
+  ["Implement","Fenwick tree (BIT): prefix sum in O(log n); point update; range sum via prefix; 2D Fenwick for 2D prefix sum; test 10^6 ops; compare to segment tree speed"],
+  ["Build","Merge sort tree: segment tree where each node stores SORTED array of elements in that range; answer k-th smallest in range [l,r] in O(log^2 n); test 10^5 queries"]
+ ]},
+{n:108,title:"Graph Algorithms — Network Flow & Matching",diff:"E",time:"6–7 h",prereqs:[107],
+ concepts:["Dinic's max-flow O(V^2 E)","Min-cost max-flow","Bipartite matching (Hopcroft-Karp)","Hungarian algorithm O(n^3)","Tarjan SCC","Biconnected components","Bridges/articulation points"],
+ study:"Dinic's max-flow uses BFS to build a layered graph, then finds blocking flows via DFS — O(V²E) overall, much faster than Ford-Fulkerson in practice. Min-cost max-flow finds the cheapest way to route maximum flow. Hungarian algorithm solves the assignment problem in O(n³). Tarjan's SCC runs in O(V+E) using low-link values.",
+ tasks:[
+  ["Implement","Dinic's max-flow: BFS level graph; DFS blocking flow with dead-end pruning; test: max bipartite matching, project selection problem; verify optimal vs brute on small inputs"],
+  ["Implement","Min-cost max-flow (SPFA): find minimum cost augmenting path; augment along it; repeat; test: minimum cost assignment; compare to Hungarian for correctness"],
+  ["Build","Hopcroft-Karp bipartite matching: BFS to find augmenting paths; DFS to augment multiple simultaneously; O(E√V); benchmark vs naive augmenting path on 1000-node bipartite graph"],
+  ["Implement","Tarjan SCC: low-link + stack; find all SCCs in single DFS O(V+E); then Kosaraju (two DFS); verify same SCCs; benchmark both; test on random and adversarial graphs"],
+  ["Implement","Bridges and articulation points: low-link DFS; identify bridge (u,v) when low[v]>disc[u]; test: verify all bridges in a known graph; remove one bridge at a time to disconnect"]
+ ]},
+{n:109,title:"String Algorithms",diff:"E",time:"5–6 h",prereqs:[15,26],
+ concepts:["KMP (failure function)","Z-algorithm","Aho-Corasick","Suffix array (SA-IS)","LCP array (Kasai)","Suffix automaton","Rolling hash","Palindromic tree"],
+ study:"KMP finds all pattern occurrences in O(n+m) using the failure function. Aho-Corasick extends to multiple patterns simultaneously. Suffix arrays enable all suffix queries in O(n log n) construction time with SA-IS. The suffix automaton is the most space-efficient suffix structure — O(n) nodes, accepts all substrings, enables counting distinct substrings in O(n).",
+ tasks:[
+  ["Implement","KMP: failure function (partial match table); search for pattern in text; find ALL occurrences; test: 'aaa' in 'aaaaaaa' finds 5; empty pattern; pattern longer than text"],
+  ["Build","Aho-Corasick: build trie; compute failure links via BFS; multi-pattern search; count all occurrences of all patterns simultaneously; test: 100 patterns in 1MB text"],
+  ["Implement","Suffix array (SA-IS O(n)): induced sorting algorithm; build SA in O(n); build LCP array via Kasai O(n); verify sorted suffixes; test on 1MB file"],
+  ["Build","Suffix automaton: online O(n) construction; count distinct substrings; find longest repeated substring; find k-th lexicographically smallest substring; test vs brute force"],
+  ["Implement","Rolling hash (Rabin-Karp): polynomial hash with two moduli to minimize collision; find all occurrences of pattern; 2D rolling hash for 2D pattern matching in a grid"]
+ ]},
+{n:110,title:"Computational Geometry",diff:"E",time:"5–6 h",prereqs:[21,108],
+ concepts:["Convex hull (Andrew monotone chain)","Line segment intersection","Point in polygon","Rotating calipers","Voronoi preview","Minkowski sum","Closest pair"],
+ study:"Computational geometry handles floating-point precision carefully — use epsilon comparisons, not exact equality. Andrew's monotone chain finds the convex hull in O(n log n) with a clean two-pass algorithm. The closest pair algorithm achieves O(n log n) via divide and conquer. Rotating calipers compute diameter, width, and Minkowski sum of convex polygons efficiently.",
+ tasks:[
+  ["Implement","Convex hull: Andrew's monotone chain; upper + lower hull; handle collinear points; test: all same, all on hull, random cloud, points on circle; verify CCW orientation"],
+  ["Implement","Line segment intersection: sweep line with event queue + binary search status; find all k intersections in O((n+k) log n); test 50 random segments; verify vs O(n^2) brute force"],
+  ["Build","Closest pair: divide and conquer O(n log n); split by median x; solve left/right recursively; merge by scanning strip of width 2δ; verify vs O(n^2) on 10k points"],
+  ["Implement","Point in polygon: ray casting algorithm; handle edge cases (on boundary, vertices); test: convex polygon, concave polygon, star-shaped; verify correct for 1000 test points"],
+  ["Build","Rotating calipers: find diameter of convex polygon O(n); minimum bounding rectangle; antipodal pairs; test: verify diameter equals max pairwise distance"]
+ ]},
+{n:111,title:"Number Theory & Combinatorics",diff:"E",time:"4–5 h",prereqs:[2,110],
+ concepts:["Fast modular exponentiation","Miller-Rabin primality","Pollard rho factoring","Chinese Remainder Theorem","NTT (Number Theoretic Transform)","Berlekamp-Massey","Generating functions"],
+ study:"Miller-Rabin is a probabilistic primality test — deterministic for n < 3.3×10²⁴ with fixed bases. NTT (Number Theoretic Transform) computes polynomial multiplication mod a prime in O(n log n) — used in competitive programming and cryptography. Berlekamp-Massey finds the shortest linear recurrence generating a sequence in O(n²).",
+ tasks:[
+  ["Implement","Miller-Rabin: deterministic for n < 3.3e24 with bases {2,3,5,7,11,13,17,19,23,29,31,37}; benchmark vs trial division; test all primes up to 10^7 — zero false results"],
+  ["Implement","Pollard rho factorization: Floyd cycle detection; factor large numbers; test: factor 10 semiprimes up to 10^18; compare to trial division speed; verify correctness"],
+  ["Implement","NTT: Fast Number Theoretic Transform mod 998244353; polynomial multiply in O(n log n); test: multiply two degree-1000 polynomials; verify vs naive O(n^2)"],
+  ["Build","Chinese Remainder Theorem: solve system of congruences x≡a_i (mod m_i); handle coprime AND non-coprime moduli (CRT fails gracefully); test: reconstruct secret sharing shares"],
+  ["Implement","Berlekamp-Massey: find shortest LFSR for sequence; test: find recurrence for Fibonacci (x^2=x+1), Lucas, and 3 random linear recurrences of order 5,10,20"]
+ ]},
+{n:112,title:"Probabilistic & AI Search Algorithms",diff:"R",time:"5–6 h",prereqs:[111],
+ concepts:["Bloom filter","Count-Min sketch","HyperLogLog","HNSW (Vector Search)","IVF-PQ","SimHash + LSH","Reservoir sampling","Randomized algorithms"],
+ study:"Probabilistic data structures trade exactness for massive space savings. HNSW (Hierarchical Navigable Small World) is the gold standard for Vector Search in RAG (Retrieval-Augmented Generation) systems. IVF-PQ compresses high-dimensional embeddings. Mastering these is essential for building the 'brain' of modern AI applications.",
+ tasks:[
+  ["Build","HNSW Vector Index: Implement the Hierarchical Navigable Small World algorithm from scratch; support 128-dim embeddings; perform k-NN search in <1ms; benchmark accuracy vs brute-force"],
+  ["Implement","Bloom filter: k independent hash functions via double hashing; add/query; measure actual false positive rate vs theory for n=10^6, m=10^7, k=7; find optimal k"],
+  ["Build","Count-Min sketch: d×w counter array; d hash functions; increment all d; query = min of d; test: stream of 10^6 elements with known frequencies; measure error vs space"],
+  ["Implement","HyperLogLog: hash to binary; track max leading zeros per bucket; harmonic mean estimator; test on 10M distinct elements; measure error percent vs exact count"],
+  ["Build","Locality Sensitive Hashing: SimHash for Jaccard similarity; b bands of r rows; test: find all pairs with similarity > 0.8 in 10k documents; compare vs brute force"],
+  ["Implement","Reservoir sampling (Algorithm L): O(n) time, O(k) space; each item equally likely in sample; verify uniform distribution with chi-squared test; extend to weighted reservoir sampling"]
+ ]},
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p22",label:"Phase 22 — Language Design & Type Systems",
+ col:"#f06292",bg:"#180810",txt:"#f090b0",tag:"Lang. Theory",
+ milestone:{title:"Milestone: Mini Language with Type Inference",desc:"Build a small language with Hindley-Milner type inference.",items:["Lexer + Pratt parser","Hindley-Milner W algorithm","Lambda calculus evaluator","Let polymorphism","LLVM IR code generation (basic)"]},
+ items:[
+{n:113,title:"Lambda Calculus & Type Theory",diff:"R",time:"6–7 h",prereqs:[69,70],
+ concepts:["Untyped lambda calculus","Beta reduction","Church encoding","De Bruijn indices","Simply typed lambda calculus","Curry-Howard correspondence","System F preview"],
+ study:"Lambda calculus is the FOUNDATION of all functional programming. Every computation can be expressed as lambda application and abstraction. Church encoding represents data (numbers, booleans, pairs, lists) as functions. The Curry-Howard correspondence maps types to logical propositions and programs to proofs — a profound unification between computation and logic.",
+ tasks:[
+  ["Implement","Untyped lambda calculus interpreter: parse λ-terms (λx.body, app, var); beta-reduce in normal order; detect non-termination with step limit; test: (λx.x)(λy.y) → λy.y"],
+  ["Implement","Church encoding: true=λxy.x, false=λxy.y, 0=λfx.x, succ=λnfx.f(nfx); verify: add(2,3)=5 via reduction; iszero(0)=true; not(true)=false; fib(6)=8"],
+  ["Implement","De Bruijn indices: convert named λ-terms to nameless; variable = distance to binding λ; shifting + substitution without name capture; verify reductions give same result"],
+  ["Build","Simply typed lambda calculus: type inference via bidirectional checking; type error messages; test: (λ(x:int).x+1) 5 : int; (λ(x:int).x) true : TYPE ERROR"],
+  ["Implement","Y combinator in untyped lambda calculus; implement factorial using Y; count reduction steps; show that simple typing rejects Y (recursive types needed)"]
+ ]},
+{n:114,title:"Hindley-Milner Type Inference",diff:"R",time:"6–7 h",prereqs:[113],
+ concepts:["Type variables","Unification (Robinson)","Substitution composition","Generalization/instantiation","Let polymorphism","Occurs check","Algorithm W"],
+ study:"Hindley-Milner type inference is the algorithm behind Haskell, OCaml, and ML. Algorithm W propagates constraints and unifies. Let polymorphism generalizes free type variables — that is why 'let id = fun x -> x in (id 5, id true)' works in ML. The occurs check prevents infinite types (α = α → β). Understanding HM makes you a better C++ programmer because concepts are HM-style constraints.",
+ tasks:[
+  ["Implement","Robinson unification: most general unifier (MGU) for two type terms; occurs check; compose substitutions left-to-right; test: unify (a→b) with (int→string); fail on a=a→b"],
+  ["Build","Algorithm W: traverse expression; generate fresh type vars; unify constraints; generalize at let; instantiate at variable use; implement in C++ with full AST from your compiler"],
+  ["Write","Type error messages: when unification fails, report expected type, actual type, source location, context; generate 5 test programs with type errors and human-readable messages"],
+  ["Implement","Let polymorphism: generalize unbound type vars in let-binding; fresh instantiation at each use site; test: let id = λx.x; id 5; id true — BOTH must type-check"],
+  ["Build","Full HM type inference for mini-ML: int/bool/string primitives, arithmetic, comparisons, let, fun, if/then/else, recursive let (let rec); test 20 programs"]
+ ]},
+{n:115,title:"Parsing Theory & Parser Combinators",diff:"E",time:"5–6 h",prereqs:[69,114],
+ concepts:["LL(k) grammars","LR(k) grammars","LALR(1) (yacc/bison)","Earley parser (context-free)","Parser combinators","Packrat parsing (PEG)","Error recovery strategies","Incremental parsing"],
+ study:"LL parsers read left-to-right and derive leftmost; LR parsers shift tokens and reduce. LALR(1) is used by yacc/bison — handles most programming language grammars. Earley parsing handles ALL context-free grammars in O(n³) worst case, O(n) for unambiguous. Parser combinators compose small parsers into larger ones — elegant but can be slow without memoization. Packrat parsing with memoization makes PEG parsers O(n).",
+ tasks:[
+  ["Implement","LL(1) parser: compute FIRST/FOLLOW sets; build parse table; parse using table + stack; test: arithmetic expressions grammar; detect ambiguity via FIRST/FOLLOW conflicts"],
+  ["Implement","LR(0) parser: build item sets via closure/goto; construct ACTION/GOTO table; parse; handle shift-reduce conflicts; test: balanced parentheses, simple expression grammar"],
+  ["Build","Parser combinator library: seq(p,q), choice(p,q), many(p), optional(p), satisfy(f), literal(s); build expression parser from combinators; test: same grammar as recursive descent"],
+  ["Implement","Packrat / PEG parser with memoization: each rule memoized at each position; O(n) parsing; handle ordered choice (PEG) vs ambiguous choice (CFG); test: Python-like indentation"],
+  ["Write","Error recovery: on syntax error, skip to synchronization token (';', '}', keyword); collect multiple errors; continue parsing; test: program with 5 syntax errors, report all"]
+ ]},
+{n:116,title:"IR Design & Optimization Passes",diff:"E",time:"6–7 h",prereqs:[70,71,115],
+ concepts:["SSA form (Static Single Assignment)","Phi nodes","Dominance frontier","Dead code elimination","Constant propagation","Common subexpression elimination","Strength reduction","Loop invariant code motion"],
+ study:"SSA form is the FOUNDATION of modern compiler optimization. Every variable is assigned exactly once — use phi nodes at join points where multiple paths merge. Dominance frontiers determine exactly where phi nodes are needed. Most modern optimizations (GVN, LICM, CSE) are simpler and more powerful in SSA form. LLVM uses SSA internally for all its hundreds of optimization passes.",
+ tasks:[
+  ["Implement","SSA construction: convert CFG to SSA via Cytron's algorithm; compute dominator tree; compute dominance frontiers; insert phi nodes; rename variables; verify SSA property"],
+  ["Build","Constant folding + propagation: evaluate compile-time constants; propagate through SSA use-def chains; eliminate dead branches when condition is constant; test: 5 programs"],
+  ["Implement","Dead code elimination: mark live instructions from outputs backwards; delete all unmarked; DCE on SSA is trivial (each var defined once, zero uses → dead); test"],
+  ["Build","GVN (Global Value Numbering): assign value numbers; find redundant computations; replace with earlier equivalent; test: eliminate CSE across basic block boundaries"],
+  ["Implement","LICM (Loop Invariant Code Motion): identify loop-invariant instructions; hoist to loop preheader; verify correctness; measure: hoist from loop executed 10^6 times → 1x execution"]
+ ]},
+{n:117,title:"LLVM Integration",diff:"E",time:"6–7 h",prereqs:[116],
+ concepts:["LLVM IR (SSA-based, typed)","IRBuilder API","Module/Function/BasicBlock/Instruction","Pass Manager","LLVM analysis passes","JIT via LLJIT","MLIR preview"],
+ study:"LLVM IR is a typed, SSA-based intermediate representation. IRBuilder provides a C++ API for generating IR programmatically. The Pass Manager runs optimization passes in a scheduled order, managing IR analyses and transformations. LLJIT compiles LLVM IR to native code at runtime — enabling JIT compilation via the LLVM infrastructure. MLIR generalizes LLVM IR to multiple abstraction levels.",
+ tasks:[
+  ["Build","LLVM IR generator: take your Phase 11 AST; emit correct LLVM IR using IRBuilder; test: functions, arithmetic, conditionals, loops, global variables — assemble with llc"],
+  ["Write","LLVM function pass: traverse IR; collect all binary instructions; report opcode histogram; register with PassManager; run on real codebases; report interesting patterns"],
+  ["Build","LLVM optimization pass: detect and eliminate redundant loads (x = load; use x; y = load same addr → replace y with x); test on 5 programs; verify no semantic change"],
+  ["Implement","JIT via LLJIT: parse LLVM IR; JIT compile to native; get function pointer; call from C++; test: JIT compile fibonacci; call with argument 40; measure JIT startup time"],
+  ["Write","Custom LLVM IR dialect: extend IRBuilder to emit custom intrinsics; write a pass that lowers them to standard IR; test: custom matrix multiply intrinsic lowered to BLAS call"]
+ ]}
+]},
+
+// ═══════════════════════════════════════════════════════════
+{id:"p23",label:"Phase 23 — Final Synthesis & Expert Topics",
+ col:"#7c6af7",bg:"#0a0818",txt:"#a090f5",tag:"Expert",
+ milestone:{title:"Final Synthesis",desc:"Demonstrate complete mastery across all domains of C++.",items:["Complete one capstone from Phase 20","Contribute to an open-source C++ project","Write a technical blog post on a deep topic","Benchmark your code against industry tools","Present your code to peers for review"]},
+ items:[
+{n:118,title:"WebAssembly & Portable C++",diff:"E",time:"5–6 h",prereqs:[91],
+ concepts:["WASM binary format","WASM text format (WAT)","Emscripten compilation","WASI (system interface)","WASM threads + SIMD","wasm-bindgen","Portable C++ for WASM target","Browser + Node.js deployment"],
+ study:"WebAssembly is a binary instruction format designed as a compilation target for C/C++/Rust. Emscripten compiles C++ to WASM via LLVM. WASI provides a portable system interface — file I/O, networking — making WASM run outside the browser. WASM SIMD extends WASM with 128-bit SIMD operations. This enables C++ code to run in browsers at near-native speed.",
+ tasks:[
+  ["Compile","Your Phase 10 CSV parser to WASM via Emscripten (em++); run in Node.js; verify identical results to native; measure WASM vs native performance"],
+  ["Write","WASM text format (WAT) manually: implement factorial, fibonacci, simple string operations; assemble with wat2wasm; run in browser console"],
+  ["Build","Emscripten-compiled library: export C++ class to JavaScript via EMBIND; test from browser; handle memory management correctly (no leaks in JS-C++ boundary)"],
+  ["Implement","WASM interpreter in C++: parse binary WASM module; execute instructions; handle call stack; support i32/i64/f32/f64 types; pass WASM spec tests subset"],
+  ["Write","WASI application: C++ program using WASI file I/O; compile with WASI SDK; run with wasmtime; verify file read/write works identically to native"]
+ ]},
+{n:119,title:"GPU Computing Beyond CUDA — OpenCL & Vulkan Compute",diff:"E",time:"6–7 h",prereqs:[96],
+ concepts:["OpenCL platform model","Kernel language","Work items/groups","Global/local/private memory","Vulkan compute shaders","SPIR-V","Descriptor sets","Push constants","Async compute queues"],
+ study:"OpenCL provides vendor-agnostic GPU computing — runs on AMD, Intel, ARM Mali. Vulkan compute shaders via SPIR-V are the modern replacement — lower driver overhead, explicit synchronization. Vulkan's async compute queues allow compute and graphics to run simultaneously. SPIR-V is a binary IR — you can write compute kernels in GLSL/HLSL and compile to SPIR-V.",
+ tasks:[
+  ["Write","OpenCL vector addition: platform query; device selection; context/queue/program/kernel; NDRange dispatch; read result; verify; benchmark vs CUDA and CPU SIMD"],
+  ["Build","OpenCL matrix multiply with local memory tiling: local work group shares tile; coalesce global memory access; optimize for AMD GPU; compare performance to cuBLAS"],
+  ["Write","Vulkan compute shader: GLSL compute shader (local_size_x=256); compile to SPIR-V with glslc; dispatch via Vulkan API; read results; verify vs CPU reference"],
+  ["Build","Vulkan async compute: compute queue + graphics queue simultaneously; pipeline barrier for sync; measure throughput improvement vs serial execution"],
+  ["Implement","SPIR-V assembler: parse SPIR-V binary format; disassemble instructions; re-assemble; verify round-trip; modify a shader at binary level (change a constant)"]
+ ]},
+{n:120,title:"Formal Methods & Program Verification",diff:"R",time:"6–7 h",prereqs:[88,89],
+ concepts:["Hoare triples {P}C{Q}","Weakest precondition","Invariant inference","Model checking (SPIN/NuSMV)","SAT/SMT solvers (Z3)","Separation logic","Ownership types","Rust borrow checker insights"],
+ study:"Formal verification proves programs correct — not just tests them. Hoare triples {P}C{Q}: if precondition P holds before executing C, postcondition Q holds after. Model checking exhaustively explores all states — infeasible for large systems but perfect for protocols. SMT solvers (Z3) can prove properties of C++ programs automatically via bounded model checking.",
+ tasks:[
+  ["Write","Hoare logic proofs: annotate 5 C++ functions with preconditions, postconditions, and loop invariants; verify each invariant is maintained by the loop body; verify postcondition follows"],
+  ["Build","Z3 interface from C++: formulate 3 program safety properties as SMT queries; call Z3 API; verify properties or get counterexample; test: buffer bounds, arithmetic overflow freedom"],
+  ["Implement","Bounded model checker: enumerate all paths up to depth 10; check assertion at each step; encode program state as SAT formula; use minisat to find violation; test on simple loops"],
+  ["Write","Separation logic specifications: write specs for linked list insert/delete/search; heap ownership predicates; verify no aliasing via separation; compare to Rust ownership model"],
+  ["Read","'Software Foundations' Vol 1 Ch 1-6 (Pierce et al.); implement the Imp language from the book in C++; verify 3 example programs with Hoare logic; connect to your Phase 11 compiler"]
+ ]},
+{n:121,title:"Low-Level Networking — DPDK & Kernel Bypass",diff:"R",time:"6–7 h",prereqs:[61,62,96],
+ concepts:["DPDK poll-mode drivers","Hugepages for DPDK","DPDK mbuf (message buffer)","RSS (Receive Side Scaling)","DPDK EAL (Environment Abstraction Layer)","XDP (eXpress Data Path)","AF_XDP","eBPF programs","Kernel bypass patterns"],
+ study:"DPDK bypasses the Linux kernel entirely for packet processing — poll-mode drivers in userspace, hugepage-backed mbufs, zero-copy. This enables 10–100M packets/second per core. XDP/eBPF allows running custom packet processing programs INSIDE the kernel at the point packets arrive — without the overhead of socket calls. AF_XDP bridges XDP and userspace.",
+ tasks:[
+  ["Setup","DPDK environment: hugepages (2MB), bind NIC to igb_uio or vfio-pci; run l2fwd sample; verify packet forwarding; measure packets/second with pktgen"],
+  ["Build","DPDK packet counter: poll RX ring; count packets by protocol; forward or drop; measure: achieve >10M packets/second on a 10GbE NIC with one core"],
+  ["Write","eBPF XDP program: parse Ethernet+IP+TCP headers at XDP hook; count packets by source IP; drop packets from blacklisted IPs; load with libbpf; verify with bpftool"],
+  ["Build","AF_XDP socket: attach XDP program; pass packets to AF_XDP socket in userspace; zero-copy receive via UMEM; process packets in userspace; forward back with TX queue"],
+  ["Implement","DPDK-based UDP echo server: receive UDP packets; swap src/dst IP+port; send back; measure round-trip latency (target: <5μs); compare to kernel UDP socket latency"]
+ ]},
+{n:122,title:"Embedded Systems — ARM Cortex-M",diff:"E",time:"6–7 h",prereqs:[55,60,75],
+ concepts:["ARM Cortex-M architecture","Thumb-2 instruction set","CMSIS (hardware abstraction)","Startup code (.s file)","Linker script for embedded","Interrupt vector table","HAL vs bare metal","JTAG/SWD debugging"],
+ study:"ARM Cortex-M is THE dominant embedded processor family (billions of chips). Cortex-M runs Thumb-2 16/32-bit instructions. There is NO OS — your startup code runs first, sets up the stack, calls constructors, then main(). The vector table maps interrupt numbers to handler addresses. CMSIS provides a vendor-neutral abstraction. Understanding embedded C++ requires knowing EVERY byte of your binary.",
+ tasks:[
+  ["Write","Bare-metal startup for STM32F4: .s startup file that sets stack pointer, copies .data, zeros .bss, calls __libc_init_array, jumps to main; verify with GDB in QEMU STM32"],
+  ["Write","Linker script: MEMORY regions (FLASH, RAM, CCMRAM); SECTIONS (.text→FLASH, .data/.bss→RAM); PROVIDE(__stack_end, RAM end); verify with objdump -h that sections are correct"],
+  ["Implement","Interrupt vector table in C++: __attribute__((section('.isr_vector'))) constexpr function pointer array; handler for SysTick, USART1_IRQ, TIM2_IRQ; test with QEMU"],
+  ["Build","Bare-metal GPIO driver: STM32F4 GPIO registers (MODER, BSRR, IDR); blink LED at 1Hz using SysTick; read button; no HAL library; verify with QEMU or hardware"],
+  ["Write","RTOS-less task scheduler for Cortex-M: SysTick handler saves context to TCB; loads next TCB; simple round-robin; test: 3 tasks print different LED patterns via GPIO"]
+ ]},
+{n:123,title:"Database Internals",diff:"R",time:"7–8 h",prereqs:[55,56,67],
+ concepts:["Buffer pool manager","B+ tree for storage","WAL (Write-Ahead Log)","MVCC (Multi-Version Concurrency Control)","LSM tree (Log-Structured Merge)","Query execution (volcano model)","Columnar storage","OLAP vs OLTP"],
+ study:"A database storage engine's core components: buffer pool (cache of disk pages), B+ tree index, WAL for durability, and MVCC for concurrent transactions. LSM trees trade write amplification for better write throughput — used in LevelDB, RocksDB. Understanding internals makes you far better at using databases and explains why query plans matter.",
+ tasks:[
+  ["Implement","Buffer pool manager: fixed-size page cache; LRU eviction; dirty page tracking; pin/unpin pages; test: 1000 page requests with working set larger than cache; measure hit rate"],
+  ["Build","B+ tree for storage engine: leaf nodes hold data; internal nodes hold separator keys; insert splits, delete merges/redistributes; range scan via leaf chaining; test 1M inserts"],
+  ["Implement","WAL (Write-Ahead Log): log every modification before applying it; crash recovery replays WAL from last checkpoint; test: simulate crash mid-transaction; verify recovery restores consistency"],
+  ["Build","LSM tree: MemTable (sorted in-memory); flush to SSTable (sorted immutable file); compaction merging SSTables; bloom filter per SSTable; range scan across levels; test 10M writes"],
+  ["Implement","Volcano model query executor: TableScan, Filter, Project, HashJoin, Sort, GroupBy operators; compose via iterator interface; execute: SELECT sum(salary) FROM emp WHERE dept='eng' GROUP BY year"]
+ ]},
+{n:124,title:"Cryptography in C++",diff:"E",time:"5–6 h",prereqs:[74,111],
+ concepts:["AES (block cipher)","ChaCha20 (stream cipher)","SHA-256/SHA-3 (hash)","HMAC","RSA key generation","Elliptic curve (Curve25519)","TLS 1.3 handshake","Constant-time implementation","Side-channel attacks"],
+ study:"Implementing cryptography correctly requires: constant-time operations (no secret-dependent branches/memory access), proper key derivation, authenticated encryption (AEAD — confidentiality + integrity together). AES-GCM combines AES encryption with GHASH authentication. ChaCha20-Poly1305 is the modern alternative — simpler, faster on CPUs without AES-NI. Never implement cryptography for production — use libsodium. But UNDERSTANDING it is essential.",
+ tasks:[
+  ["Implement","AES-128 encryption: key expansion (10 rounds); SubBytes (S-box); ShiftRows; MixColumns; AddRoundKey; test against NIST test vectors; verify identical to OpenSSL AES"],
+  ["Implement","ChaCha20 stream cipher: 20-round quarter-round function; counter mode; test against RFC 8439 test vectors; benchmark vs AES-CTR on CPU without AES-NI"],
+  ["Implement","SHA-256: message schedule; 64 rounds; compression function; padding; test against NIST vectors for empty string, 'abc', 448-bit, 512-bit messages"],
+  ["Build","HMAC-SHA256: inner and outer padding (ipad/opad); test against RFC 4231 test vectors; implement HKDF (HMAC-based key derivation function) for deriving session keys"],
+  ["Write","Constant-time comparison: compare 32-byte MACs with no early exit; verify constant-time with timing measurements; compare to naive memcmp; explain timing oracle attack"]
+ ]},
+{n:125,title:"Memory Safety & Sanitizers Deep Dive",diff:"E",time:"5–6 h",prereqs:[89,74],
+ concepts:["ASan shadow memory algorithm","TSan shadow memory for happens-before","UBSan instrumentation","MSan (MemorySanitizer)","LibFuzzer internals","Coverage-guided fuzzing","Mutation strategies","Corpus distillation"],
+ study:"AddressSanitizer uses shadow memory: every 8 bytes of application memory maps to 1 byte of shadow memory encoding which bytes are valid. On every memory access, ASan checks the shadow byte. TSan uses a similar shadow to track happens-before relationships between threads. Understanding sanitizer internals helps you write faster sanitizer-compatible code and understand their limitations.",
+ tasks:[
+  ["Build","Mini AddressSanitizer: shadow memory mapping (application addr → shadow addr via shift+offset); intercept malloc/free; poison freed memory; check on every access via compiler instrumentation"],
+  ["Implement","TSan vector clock logic: each memory location stores a vector clock; each thread has a vector clock; on access, check if clocks are ordered; if not, data race; test on 10 racy programs"],
+  ["Write","Coverage-guided fuzzer from scratch: instrument code to track basic block coverage; mutate corpus; keep inputs that increase coverage; find bugs; compare to libFuzzer on same target"],
+  ["Build","Structured fuzzer: grammar-based input generation for JSON parser; custom mutators that produce syntactically valid JSON with semantic variations; compare coverage vs dumb fuzzer"],
+  ["Write","Sanitizer benchmarks: measure runtime overhead of ASan, TSan, UBSan, MSan on 5 real programs; compare coverage achieved by fuzzing with vs without each sanitizer; find tradeoffs"]
+ ]},
+{n:126,title:"High-Performance Networking — TCP/IP Internals",diff:"R",time:"6–7 h",prereqs:[62,63,121],
+ concepts:["TCP slow start + congestion avoidance (AIMD)","CUBIC + BBR congestion control","TCP Fast Open","QUIC (HTTP/3)","RDMA (Remote Direct Memory Access)","io_uring for networking","Kernel NIC driver internals","RSS + RPS"],
+ study:"TCP congestion control evolved from AIMD to CUBIC to BBR (Bottleneck Bandwidth and RTT). BBR estimates available bandwidth and RTT directly — achieving higher throughput at the same loss rate as CUBIC. QUIC reimplements transport in userspace (over UDP) with 0-RTT connection establishment and head-of-line blocking elimination. RDMA bypasses the CPU entirely for data movement between nodes.",
+ tasks:[
+  ["Implement","TCP congestion control simulation: AIMD (slow start, congestion avoidance, fast retransmit, fast recovery); simulate 100ms RTT, 1% loss; plot cwnd over time; compare to ns3"],
+  ["Build","CUBIC congestion control: cubic window growth function; beta for multiplicative decrease; W_max tracking; implement and plot cwnd vs time; compare to AIMD on same simulated network"],
+  ["Implement","QUIC packet format parsing: parse Initial packets (CRYPTO frames for TLS 1.3 handshake); stream frames; ACK frames; test with captured QUIC traffic from curl --http3"],
+  ["Build","Zero-copy TCP sendmsg: writev() with MSG_ZEROCOPY flag; register memory with kernel; verify zero copies with perf trace; measure throughput vs regular send()"],
+  ["Write","RDMA simulation: implement verbs API semantics (post_send, poll_cq, reg_mr) over shared memory; test producer-consumer at memory bandwidth; discuss how real InfiniBand works"]
+ ]},
+{n:127,title:"Game Engine Architecture",diff:"E",time:"6–7 h",prereqs:[67,45,87],
+ concepts:["Entity Component System (ECS)","SoA layout for cache friendliness","Fixed-timestep game loop","Spatial partitioning (BVH, octree)","Job system for parallelism","Render graph","Asset pipeline","Hot reload"],
+ study:"ECS (Entity Component System) separates identity (entity = integer ID) from data (components = SoA arrays) from logic (systems = functions over component arrays). This SoA layout enables SIMD-vectorized processing of thousands of entities. A fixed-timestep game loop decouples physics updates from rendering — prevents simulation errors from variable frame rate. The job system distributes ECS system processing across CPU cores.",
+ tasks:[
+  ["Build","ECS core: entity = uint32_t (index + generation); component arrays in SoA layout; archetype-based storage (entities with same component set share arrays); benchmark: 10M entity position update"],
+  ["Implement","Fixed-timestep game loop: accumulator pattern; physics at 60Hz fixed; render at variable rate; interpolate render position between physics steps; verify no spiral of death"],
+  ["Build","BVH (Bounding Volume Hierarchy): build top-down with SAH (Surface Area Heuristic); ray-AABB intersection; traverse to find hit; rebuild vs refit tradeoff; test: 10k AABBs, 1M rays"],
+  ["Implement","ECS job system: topological sort of system dependencies; run independent systems in parallel; handle read/write component access correctly; test: 16 systems, 8 threads, 1M entities"],
+  ["Build","Asset pipeline: binary asset format with versioning; hot reload via inotify; asset reference counting; async loading with job system; test: reload shader/texture while game runs"]
+ ]},
+{n:128,title:"Advanced Concurrency — Work Stealing & Parallelism",diff:"R",time:"6–7 h",prereqs:[47,48,67],
+ concepts:["Work-stealing deque (Chase-Lev)","Parallel scan and reduce","Parallel sort (parallel merge sort, sample sort)","Task graphs with dependencies","Transactional memory (preview)","NUMA-aware scheduling","Hardware thread topology"],
+ study:"Work-stealing deques allow threads to pop from their own queue (bottom) and steal from others (top) — Chase-Lev deque achieves this with just a bottom counter and a top atomic. Parallel scan (prefix sum) is the foundation of parallel algorithms — implemented in O(n/p + log p) work and O(log p) depth. Sample sort generalizes merge sort to p processors with O(n log n / p) work.",
+ tasks:[
+  ["Implement","Chase-Lev work-stealing deque: push/pop at bottom; steal at top via CAS; ABA prevention; test with 8 threads each doing push-pop and stealing; verify TSan clean"],
+  ["Build","Work-stealing thread pool: each thread has a local deque; tasks can spawn child tasks into local deque; idle threads steal; test: parallel Fibonacci with task spawning; measure work distribution"],
+  ["Implement","Parallel prefix sum (scan): up-sweep (reduce) + down-sweep; O(n) work, O(log n) depth; test on 10^8 elements; verify identical to serial scan; benchmark vs OpenMP parallel scan"],
+  ["Build","Sample sort: pick p² random samples; sort samples; pick p-1 splitters; partition data; parallel sort each partition; merge; test 100M elements on 8 threads; verify sorted"],
+  ["Implement","Task graph executor: tasks with data dependencies (edges); topological order; ready queue; execute with N workers; test: matrix chain multiplication as task graph; dependency violation detection"]
+ ]},
+{n:129,title:"Production Engineering & SRE Practices",diff:"I",time:"5–6 h",prereqs:[82,87],
+ concepts:["Error budgets","SLO/SLI/SLA","Chaos engineering","Graceful degradation","Circuit breakers","Bulkheads","Rate limiting","Blue-green deployment","Canary releases","Post-mortems"],
+ study:"Site Reliability Engineering (SRE) applies software engineering to operations. Error budgets: if your SLO is 99.9% availability, you have 8.7 hours/year of error budget — spend it on risky releases. Circuit breakers prevent cascade failures. Bulkheads isolate failures to one component. Chaos engineering (Netflix Chaos Monkey) validates your resilience by breaking things intentionally.",
+ tasks:[
+  ["Implement","Circuit breaker: CLOSED (normal) → OPEN (failing) → HALF-OPEN (testing); count failures; open after 5 failures in 60s; half-open after 30s; close after 1 success; test state transitions"],
+  ["Build","Token bucket rate limiter: N tokens/second; burst of B; distributed via shared atomic counter; test: 10 threads hitting endpoint; verify rate limit enforced within 1% of target"],
+  ["Write","Structured error handling: error type hierarchy; error codes; stack traces; error context propagation; map to HTTP status codes; log structured JSON; test 10 error scenarios"],
+  ["Implement","Graceful degradation: primary path (full feature); fallback path (degraded feature); circuit breaker connects them; test: primary fails; verify fallback activates in <100ms"],
+  ["Build","Health check server: liveness probe (process alive), readiness probe (can serve traffic), startup probe (initialized); expose as HTTP /health/live /health/ready; test with Kubernetes-style polling"]
+ ]},
+{n:130,title:"Advanced Template Patterns & C++23/26 Preview",diff:"R",time:"6–7 h",prereqs:[90,91],
+ concepts:["std::expected<T,E> (C++23)","Deducing this (C++23)","std::flat_map/flat_set (C++23)","std::mdspan (multidimensional span)","std::generator<T> (C++23)","Static reflection (C++26 preview)","Pattern matching (C++26 preview)","Contracts (C++26 preview)"],
+ study:"C++23 adds std::expected<T,E> — a monadic error type cleaner than exception or error_code. Deducing this enables CRTP patterns without the CRTP pattern — recursive lambdas and method chaining from a single template. std::mdspan is a non-owning view over multidimensional arrays — the foundation of scientific computing in C++. C++26's static reflection will transform how we write serialization, ORM, and logging code.",
+ tasks:[
+  ["Implement","std::expected<T,E> from scratch: holds T or E; and_then/or_else/transform monadic operations; test: parse_int returning expected<int,ParseError>; chain 3 operations; handle errors"],
+  ["Write","Deducing this (C++23): CRTP without CRTP — method returns derived type via template<typename Self> auto& method(this Self& self); recursive lambda (Y combinator as lambda); test both"],
+  ["Build","std::mdspan N-dimensional array view: non-owning; strided layout; extents<dynamic_extent, dynamic_extent> vs extents<3,4> static; submdspan; test: 3D array access via mdspan"],
+  ["Write","std::generator<T> coroutine: co_yield lazy sequence; range-for compatible; infinite generator (primes, Fibonacci, Collatz); compose with ranges::take; compare to Phase 47 Generator<T>"],
+  ["Prototype","C++26 static reflection (P2996): reflect on struct fields at compile time; iterate fields; generate JSON serializer; compare to REFLECT macro from Phase 91; estimate code reduction"]
+ ]}
+]}
+
+
+
+,
+
+// ═══════════════════════════════════════════════════════════
+{id:"p24",label:"Phase 24 — Mastery Checkpoints 131–150",
+ col:"#a78bfa",bg:"#100820",txt:"#c4a8ff",tag:"Mastery",
+ milestone:{title:"Mastery Validation",desc:"Each checkpoint validates integration across multiple prior phases.",items:["Cross-domain integration tasks","Benchmark against real-world tools","Code review by the community","Open-source contribution","Performance profiling under production conditions"]},
+ items:[
+{n:131,title:"Integration: Build a Redis-Compatible Server",diff:"R",time:"10–12 h",prereqs:[44,45,61,62],
+ concepts:["RESP3 protocol parsing","Hash table internals (Redis uses custom HT)","Expiry with lazy+active eviction","Persistence (RDB snapshots, AOF logging)","Pub/Sub","Cluster mode preview","Lua scripting preview"],
+ study:"Redis is the most studied high-performance server in history. Its design choices: single-threaded event loop (avoids lock overhead), custom hash table with incremental rehashing (no stop-the-world resize), jemalloc memory allocator. Building a Redis-compatible server integrates: protocol parsing, event loop, data structures, persistence, and expiry — all from this roadmap.",
+ tasks:[
+  ["Implement","RESP3 protocol parser: inline commands, bulk strings, arrays, inline errors; write a state machine parser; handle partial reads; test against redis-cli"],
+  ["Build","Event loop with epoll: accept connections; parse RESP3 commands; dispatch to handler; send response; handle 10,000 concurrent clients; benchmark with redis-benchmark"],
+  ["Implement","Core commands: SET/GET/DEL/EXISTS/EXPIRE/TTL/KEYS; hash table with incremental rehashing (never stops event loop); lazy expiry (check on access); active expiry (background scan)"],
+  ["Add","List/Hash/Set/ZSet commands: LPUSH/LPOP/LRANGE; HSET/HGET/HGETALL; SADD/SMEMBERS/SINTER; ZADD/ZRANGE/ZRANGEBYSCORE; use appropriate internal structures"],
+  ["Build","RDB snapshot: fork child; child serializes all data to binary file; parent continues serving; atomic rename on complete; test: save, kill server, restore from RDB"]
+ ]},
+{n:132,title:"Integration: Build a Mini Kubernetes-Style Scheduler",diff:"R",time:"10–12 h",prereqs:[44,79,80,81],
+ concepts:["Resource model (CPU/memory requests+limits)","Node scoring algorithms","Preemption","Affinity/anti-affinity rules","Watch API (long-polling)","etcd-style consistent KV","Reconciliation loops"],
+ study:"Kubernetes scheduling is a fascinating optimization problem: pack N workloads into M nodes maximizing utilization, honoring constraints, and tolerating failures. The scheduler watches for unscheduled pods, runs predicates (node must have enough CPU), runs priorities (score nodes by available resources), and assigns. Reconciliation loops continuously drive actual state toward desired state.",
+ tasks:[
+  ["Build","Resource model: Node(cpu_cores, memory_gb, available_cpu, available_memory); Pod(cpu_request, memory_request, node_affinity); assign pod to node; verify resource constraints"],
+  ["Implement","Scheduler predicates: NodeHasResources(pod,node), NodeMatchesAffinity(pod,node), TaintToleration(pod,node); filter candidate nodes; return list of feasible nodes"],
+  ["Implement","Priority scoring: LeastAllocated (prefer nodes with most free resources), BalancedAllocation (balance CPU+memory), ImageLocality; combine scores; pick highest scored node"],
+  ["Build","Reconciliation controller: watch desired pod list; compare to running pods; schedule missing pods; evict extra pods; retry failed scheduling with exponential backoff"],
+  ["Write","Preemption: when no node fits, find lowest-priority pods to evict; verify eviction frees enough resources; schedule high-priority pod; test with 100 pods and 10 nodes"]
+ ]},
+{n:133,title:"Integration: Build a High-Performance JSON Parser",diff:"E",time:"6–8 h",prereqs:[4,66,29],
+ concepts:["SIMD JSON parsing (simdjson approach)","Two-phase parsing","Structural character detection","Tape-based output","DOM vs SAX vs tape","Error recovery","Zero-copy string handling"],
+ study:"simdjson achieves 3+ GB/s JSON parsing by using SIMD to find structural characters ('{','}','[',']',':',',','\"') in 32-byte batches, then a stage-2 parser that walks the tape structure. This is orders of magnitude faster than character-at-a-time parsing. Understanding simdjson teaches you how SIMD transforms algorithm design.",
+ tasks:[
+  ["Implement","Stage 1 structural indexing: use _mm256_cmpeq_epi8 to find all structural characters in 32 bytes at once; build index of positions; handle escaped quotes inside strings"],
+  ["Build","Stage 2 tape-based parser: walk structural index; emit typed tape tokens (start_object, key, string, number, end_object); no heap allocation; test on 100MB JSON file"],
+  ["Implement","Number parsing: fast integer path (no floating point for integers); JSON number to double via Ryu algorithm; test all JSON number edge cases including 1e308"],
+  ["Build","DOM API over tape: JsonValue with type(), as_string(), as_int64(), operator[](key), operator[](index), begin()/end() for iteration; zero-copy string_view for strings"],
+  ["Benchmark","Your parser vs simdjson vs rapidjson vs nlohmann_json: parse 1GB of real-world JSON; measure throughput (MB/s); find what limits your speed; optimize to within 2x of simdjson"]
+ ]},
+{n:134,title:"Integration: Build a Thread-Safe Memory Pool",diff:"E",time:"5–6 h",prereqs:[55,56,46,67],
+ concepts:["Thread-local caches","Lock-free free list","Central heap with sharded locks","Size classes","Batch allocation/deallocation","Fragmentation tracking","mimalloc-style design"],
+ study:"mimalloc (Microsoft's allocator) achieves best-in-class performance via: thread-local heaps with no synchronization in common case, bump pointer allocation in small segments, free list sharding to avoid contention, deferred freeing of remote frees. Understanding its design synthesizes everything from this roadmap: atomics, cache friendliness, NUMA awareness, pool allocation.",
+ tasks:[
+  ["Build","Thread-local heap: each thread allocates from its own segment (2MB); bump pointer within segment; no locks in common path; profile: verify zero atomic operations during allocation"],
+  ["Implement","Free list management: freed objects go to thread-local free list; batched transfer to central heap when TL list is full; central heap uses lock-free CAS for returns"],
+  ["Add","Size classes: 8,16,32,64,128,256,512,1024,2048,4096 bytes + large; separate pool per size class per thread; verify: right size class chosen for every allocation size"],
+  ["Implement","Remote free: when thread A frees memory allocated by thread B, put on B's deferred-free list; B processes deferred list on next allocation; test: 4 producer threads + 1 consumer"],
+  ["Benchmark","Your allocator vs mimalloc vs jemalloc vs tcmalloc vs ptmalloc2: cache-thrash benchmark, larson multi-threaded benchmark, xmalloc-test; plot all; analyze where yours underperforms"]
+ ]},
+{n:135,title:"Integration: Build a Time-Series Database",diff:"R",time:"8–10 h",prereqs:[55,58,64,67],
+ concepts:["Delta-of-delta compression","XOR float compression (Gorilla)","Time-series specific indexing","Chunk-based storage","Retention policies","Downsampling","PromQL-like query language preview"],
+ study:"Time-series databases like Prometheus and InfluxDB use specialized compression: delta-of-delta encoding for timestamps (the change-in-change is usually near 0), XOR compression for float values (Gorilla algorithm from Facebook). These achieve 12:1 compression on typical metrics. Understanding this synthesizes: bit manipulation, compression theory, cache-friendly storage, and query execution.",
+ tasks:[
+  ["Implement","Gorilla XOR float compression: store first value as-is; subsequent values as XOR with previous; encode XOR using leading zeros + meaningful bits; test: 10k random float64s; measure ratio"],
+  ["Implement","Delta-of-delta timestamp compression: first timestamp as-is; deltas usually same (1s interval); delta-of-delta usually 0; variable-length encode; test: 1 sample/second for 1 hour; measure bits/sample"],
+  ["Build","Chunk storage: time-series data in 2-hour chunks; each chunk: header (series ID, start time, count) + compressed data; mmap-based storage; chunk cache with LRU eviction"],
+  ["Implement","Series index: label-set to series ID mapping; inverted index label→[series IDs]; AND/OR query of label matchers; test: find all series with {job='api', env='prod'}"],
+  ["Build","Query executor: select metric in time range; decompress chunks; filter by time range; aggregate (sum, avg, rate, histogram_quantile) over matching series; output as time,value pairs"]
+ ]},
+{n:136,title:"Integration: Implement a Garbage Collector",diff:"R",time:"8–10 h",prereqs:[18,57,46],
+ concepts:["Mark-and-sweep","Tri-color marking (write barrier)","Stop-the-world vs concurrent GC","Generational collection","Conservative vs precise GC","Compacting GC","Boehm GC design","Reference counting tradeoffs"],
+ study:"Implementing a GC teaches you everything about memory management that manual C++ doesn't. Mark-and-sweep: mark all reachable objects from roots; sweep all unreachable. Tri-color marking enables concurrent GC — white (not seen), grey (seen, children not done), black (done). Write barriers maintain the tri-color invariant concurrently with mutator. Generational GC exploits the observation that most objects die young.",
+ tasks:[
+  ["Implement","Mark-and-sweep GC: allocate objects with GC header; maintain root set (stack roots, globals); DFS mark phase; sweep phase reclaims unmarked; test: linked list, tree, graph with cycles"],
+  ["Build","Tri-color marking for concurrent GC: white/grey/black state per object; DFS marks grey→black; write barrier makes cross-color pointers grey; test: GC running concurrently with allocation"],
+  ["Implement","Generational GC: young generation (eden + survivor); promote long-lived objects to old gen; minor GC collects young only; major GC collects all; verify promotion works correctly"],
+  ["Build","Compacting GC: mark live objects; compute forwarding addresses; update all pointers; move objects; free old locations; test: heap compaction reduces fragmentation by 2x"],
+  ["Benchmark","Your GC vs reference counting (shared_ptr) vs manual new/delete: allocation throughput; collection pause time; peak memory; test workloads: long-lived tree, short-lived objects, cyclic graphs"]
+ ]},
+{n:137,title:"Integration: GPU-Accelerated Image Processing Pipeline",diff:"E",time:"6–8 h",prereqs:[66,94,96],
+ concepts:["Image convolution on GPU","Separable filters","Gaussian blur","Sobel edge detection","Morphological operations","CUDA texture memory","GPU-CPU pipeline overlap","OpenCV + CUDA integration"],
+ study:"Image processing is naturally parallel — each pixel computation is independent. GPU acceleration gives 100x speedup on convolutions. Separable filters (Gaussian is separable) reduce 2D convolution from O(k²) to O(2k) operations per pixel. CUDA texture memory gives hardware bilinear interpolation and optimized 2D cache behavior for image access patterns.",
+ tasks:[
+  ["Implement","2D convolution CUDA kernel: tiled shared memory; handle border (clamp/wrap/mirror); test: apply 5x5 sharpen kernel to 4K image; verify matches CPU reference within 1e-4"],
+  ["Build","Separable Gaussian blur: horizontal pass then vertical pass; reuse shared memory between passes; test: compare to 2D Gaussian; verify identical within floating-point precision"],
+  ["Implement","Sobel edge detection: Gx and Gy kernels; magnitude = sqrt(Gx²+Gy²); apply to grayscale image; test on camera input; compare to cv::Sobel timing"],
+  ["Build","GPU image processing pipeline: CUDA streams for overlap; async CPU→GPU transfer while GPU processes previous frame; GPU processes while CPU does async GPU→CPU; measure end-to-end FPS"],
+  ["Integrate","OpenCV + CUDA: cv::cuda::GpuMat; upload image; run CUDA custom kernel on GpuMat data; download; display; build complete pipeline: capture → denoise → edge → classify → display at 30 FPS"]
+ ]},
+{n:138,title:"Integration: Implement a Language Server Protocol (LSP) Server",diff:"R",time:"8–10 h",prereqs:[68,69,70,81],
+ concepts:["LSP protocol (JSON-RPC over stdio/TCP)","Document synchronization","Go-to-definition","Find references","Hover documentation","Semantic highlighting","Diagnostics","Incremental parsing"],
+ study:"LSP (Language Server Protocol) decouples language intelligence from editors — one C++ language server works with VS Code, Vim, Emacs. Building an LSP server requires: JSON-RPC protocol handling, incremental document synchronization, parsing code as you type, maintaining a symbol table across edits, and providing completions/hover/diagnostics. This integrates your entire compiler pipeline.",
+ tasks:[
+  ["Implement","JSON-RPC protocol handler: read Content-Length framed messages from stdin; parse JSON; dispatch to method handlers; send JSON responses; handle notifications vs requests"],
+  ["Build","Document synchronization: textDocument/didOpen, didChange (incremental deltas), didClose; maintain in-memory source text; apply incremental edits without re-parsing everything"],
+  ["Implement","Go-to-definition: parse document; build symbol table; on textDocument/definition request; find symbol under cursor; return location {uri, range}; test in VS Code"],
+  ["Build","Diagnostics: on document change, re-parse; collect syntax errors and type errors; send textDocument/publishDiagnostics with range and message; test: incorrect C++ shows red squiggle"],
+  ["Implement","Hover documentation: on textDocument/hover; find symbol under cursor; look up type and documentation comment; return formatted markdown; test: hover over variable shows type"]
+ ]},
+{n:139,title:"Integration: Build a P2P Distributed Hash Table (Chord)",diff:"R",time:"8–10 h",prereqs:[62,79,80],
+ concepts:["Chord DHT protocol","Consistent hashing","Finger table","Successor/predecessor pointers","Join/leave/stabilize","Lookup in O(log N) hops","Replication","Failure handling"],
+ study:"Chord is the canonical DHT algorithm — keys are hashed to a ring [0, 2^m); each node is responsible for keys between its predecessor and itself. Finger tables enable O(log N) lookup: finger[i] = node responsible for (n + 2^i) mod 2^m. This integrates networking, consistent hashing, distributed protocols, and failure handling — all from this roadmap.",
+ tasks:[
+  ["Implement","Consistent hashing ring: SHA-1 hash to 160-bit ring; node placement; key → responsible node lookup; test: 10 nodes, 1000 keys; verify uniform distribution"],
+  ["Build","Chord node: TCP listener; successor/predecessor pointers; finger table (160 entries); join(known_node): find position, initialize fingers; stabilize() and fix_fingers() background tasks"],
+  ["Implement","Lookup(key): route to responsible node in O(log N) hops; use finger table to jump; test: lookup 1000 keys in 20-node ring; verify correct node found every time"],
+  ["Build","Replication: store key on k=3 consecutive nodes; consistent read with quorum (2 of 3 agree); test: kill 2 of 3 replicas; verify key still readable from 1 survivor"],
+  ["Test","Churn test: 20 nodes; join 5 new nodes; leave 5 nodes simultaneously; verify all keys still findable after stabilization; measure how long until ring is stable"]
+ ]},
+{n:140,title:"Integration: Build a Custom Protocol with C++ DSL",diff:"R",time:"6–8 h",prereqs:[36,37,38,81],
+ concepts:["Domain-specific language in C++","Protocol schema as C++ types","Zero-copy serialization","Reflection-based codec","Wire format design","Backward compatibility","Schema evolution"],
+ study:"Building a protocol DSL in C++ (like Cap'n Proto or FlatBuffers but simpler) synthesizes: templates, concepts, reflection, and serialization. The goal: define a schema as C++ types, and get zero-copy serialization/deserialization for free. This is how Google's Protocol Buffers and Cap'n Proto work internally — though they generate code, yours will use C++ reflection instead.",
+ tasks:[
+  ["Design","Protocol schema: PROTOCOL_FIELD(name, type, id) macro; PROTOCOL_MESSAGE(name, fields...) aggregates fields; generate serialization methods via X-macro; test 5 message types"],
+  ["Implement","Binary wire format: fixed-size fields packed; variable-length fields (string, bytes) with 4-byte length prefix; nested messages; repeated fields; ensure alignment safe on all platforms"],
+  ["Build","Zero-copy deserialization: place MessageView<T> over raw buffer without copying; fields accessed via offset calculation; strings returned as string_view into buffer; test against generated struct"],
+  ["Implement","Schema evolution: add optional field with default; old reader ignores unknown fields; new reader uses default for missing fields; test: old writer → new reader, new writer → old reader"],
+  ["Write","Code generator alternative: Python script reads .proto-like schema; generates C++ header with structs + serialization; compare to template-based approach; benchmark both; measure code clarity"]
+ ]},
+{n:141,title:"Mastery: C++ Idiomatic Code Review",diff:"I",time:"4–5 h",prereqs:[],
+ concepts:["Code smell detection","RAII violations","Ownership clarity","Const correctness","Interface design","Naming conventions","Error handling patterns","Documentation standards"],
+ study:"Expert C++ programmers can read code and immediately spot: RAII violations (resource acquired without destructor), unclear ownership (raw pointer that might own), const incorrectness (should be const but isn't), leaking implementation details in headers. This checkpoint builds your critical eye — the ability to review code and know exactly what to fix and why.",
+ tasks:[
+  ["Review","5 deliberately flawed C++ code samples (provided below via task descriptions); identify ALL issues: missing virtual destructor, slicing, raw owning pointer, missing noexcept on move, signed/unsigned comparison"],
+  ["Rewrite","A C-style C++ program (raw malloc, no RAII, global state, no const): modernize to idiomatic C++23; document every change and why it's an improvement"],
+  ["Write","Code review checklist: 30 items covering: memory management, concurrency, error handling, API design, performance, const correctness, exception safety — each with example"],
+  ["Build","Automated style checker: clang-tidy custom check that detects raw new/delete in application code (not in RAII wrappers); suggest fix; test on 3 real codebases"],
+  ["Present","Pick one of your Phase 0-20 projects; write a detailed self-review identifying 10 things you'd do differently now; implement 5 of the improvements; document before/after"]
+ ]},
+{n:142,title:"Mastery: Performance Case Study — Hash Table to 1 Billion ops/sec",diff:"R",time:"8–10 h",prereqs:[28,64,65,66,67],
+ concepts:["Open addressing variants","Robin Hood hashing","SIMD probing","Tombstone alternatives","Fingerprint-based early rejection","Batch lookup","Prefetch-aware iteration","Throughput vs latency tradeoffs"],
+ study:"The fastest hash tables in the world (abseil's flat_hash_map, Meta's F14, Jed Davis's hashmap) achieve near-memory-bandwidth performance via SIMD group probing, Robin Hood displacement, and fingerprint bytes for SIMD comparison. Reaching 1 billion operations/second on a single core requires integrating: SIMD, cache optimization, memory layout, and algorithmic insights all at once.",
+ tasks:[
+  ["Implement","Robin Hood hashing: on insert, if new element has longer probe distance than current occupant, swap and continue; on lookup, stop if current element has shorter probe distance than expected"],
+  ["Build","SIMD group lookup: store 16 keys in a group; store 1 fingerprint byte per slot; use _mm_cmpeq_epi8 to check 16 fingerprints at once; only compare full key on fingerprint match"],
+  ["Implement","Batch lookup: accept 16 keys at once; SIMD compute all hashes; prefetch all groups; SIMD compare all fingerprints; return 16 results; benchmark vs 16 sequential lookups"],
+  ["Measure","Throughput vs load factor: measure ops/sec at 10%/30%/50%/70%/90% load; find optimal load factor for your workload; explain why performance drops near 100%"],
+  ["Benchmark","Your optimized hash table vs std::unordered_map vs absl::flat_hash_map vs robin-hood-hashing: 100M random lookups; plot throughput; identify remaining gap and what closes it"]
+ ]},
+{n:143,title:"Mastery: End-to-End Robotics Pipeline",diff:"R",time:"10–12 h",prereqs:[92,93,94,95,97],
+ concepts:["Complete perception-planning-control loop","Real-time guarantees","Failure mode analysis","Hardware-in-the-loop testing","ROS2 bags for regression","Latency breakdown analysis","Safety monitor"],
+ study:"A complete robotics pipeline integrates: sensor drivers (real-time, DMA), perception (low latency, not 100% accurate), state estimation (Kalman, EKF), planning (safe trajectory), control (actuates hardware), and safety monitor (overrides if anything is wrong). Each stage has latency, uncertainty, and failure modes. The safety monitor must handle all failure combinations.",
+ tasks:[
+  ["Build","Complete ROS2 pipeline: LiDAR driver node → point cloud filter node → object detection node → EKF tracker node → planner node → controller node; measure end-to-end latency"],
+  ["Instrument","Latency breakdown: add ROS2 timing to each message; log time spent in each node; identify bottleneck; optimize it; re-measure; document before/after"],
+  ["Implement","Failure mode analysis: enumerate 10 failure modes (sensor dropout, computation overrun, actuator fault, etc.); implement detection for each; safe fallback for each; test each failure"],
+  ["Build","Hardware-in-the-loop test: record real sensor data to bag file; replay through pipeline; verify consistent output; set up as CI regression test; alert on >5% output deviation"],
+  ["Write","Safety monitor: independent ROS2 node that monitors all other nodes; detects: missed deadlines, out-of-range sensor values, impossible state transitions; overrides control with safe stop"]
+ ]},
+{n:144,title:"Mastery: Compiler Optimization — Your Own Passes",diff:"R",time:"8–10 h",prereqs:[65,116,117],
+ concepts:["LLVM pass writing","Alias analysis","Loop optimizations (unroll, vectorize, fuse)","Interprocedural analysis","Whole-program optimization","Profile-guided specialization","Superoptimization preview"],
+ study:"Writing custom LLVM passes lets you optimize patterns specific to your domain. Alias analysis determines when two pointers might point to the same memory — the foundation of vectorization. Loop unrolling reduces branch overhead. Loop fusion combines adjacent loops over the same range, improving cache behavior. Profile-guided specialization inlines the most common path.",
+ tasks:[
+  ["Write","LLVM function pass: detect all loops; print loop depth, trip count estimate, induction variables; test on 10 functions; verify results match what you'd expect from reading the source"],
+  ["Build","Custom loop unroller: unroll by factor 4 when trip count is known and divisible; update phi nodes and branch conditions; verify unrolled loop produces identical output; measure speedup"],
+  ["Implement","Loop fusion: detect adjacent loops over same range with no dependencies between them; merge into single loop; test: two passes over array → one pass; verify cache improvement with perf"],
+  ["Write","Strength reduction pass: replace integer multiply-by-constant with shift+add; replace divide-by-power-of-2 with shift; verify correctness on all integers; measure: show no multiply instructions"],
+  ["Build","Profile-guided inlining: collect call site frequencies via instrumentation; inline functions called >90% of the time from one site; verify PGO binary is faster than regular -O2"]
+ ]},
+{n:145,title:"Mastery: Write a Spec-Compliant HTTP/1.1 + HTTP/2 Server",diff:"R",time:"10–12 h",prereqs:[62,84,46,67],
+ concepts:["HTTP/1.1 (RFC 7230-7235)","Chunked transfer encoding","HTTP/2 (RFC 7540) multiplexing","HPACK header compression","HTTP/2 flow control","Server push","ALPN negotiation","HTTP/2 priority"],
+ study:"HTTP/2 multiplexes multiple streams over one TCP connection — solving head-of-line blocking at the HTTP layer (though not TCP). HPACK uses a static table of common headers plus a dynamic table — headers seen previously are sent as 1-2 byte indices. HTTP/2 flow control operates at both stream level and connection level. Implementing this validates deep understanding of protocols, framing, compression, and concurrency.",
+ tasks:[
+  ["Implement","HTTP/1.1 parser: request line (method, URI, version), headers (field-name: field-value), body; chunked transfer encoding; content-length body; pipelining; test with RFC 7230 examples"],
+  ["Build","HTTP/2 framing: parse HEADERS, DATA, SETTINGS, WINDOW_UPDATE, PING, RST_STREAM, GOAWAY frames; validate frame flags and stream IDs per RFC 7540 spec"],
+  ["Implement","HPACK header compression: static table (61 entries); dynamic table with eviction; literal with/without indexing; huffman encoding/decoding; test RFC 7541 Appendix C examples"],
+  ["Build","HTTP/2 stream multiplexing: multiple streams over one connection; each stream has flow control window; credit-based flow control; stream state machine (idle→open→half-closed→closed)"],
+  ["Test","RFC compliance: run h2spec conformance test suite against your server; fix all failures; achieve 100% pass rate on mandatory tests; benchmark: 1000 concurrent HTTP/2 streams, measure throughput"]
+ ]},
+{n:146,title:"Mastery: Build a Generational GC with Precise Stack Scanning",diff:"R",time:"10–12 h",prereqs:[136,46,58],
+ concepts:["Precise vs conservative stack scanning","LLVM stack maps for precise GC","Write barrier for generational invariant","Card tables","Remembered sets","Incremental marking","Safepoints","GC pause time SLAs"],
+ study:"Precise GC requires knowing EXACTLY which stack slots contain pointers — requiring compiler cooperation. LLVM's statepoint/gc-relocate intrinsics generate stack maps. Card tables divide the heap into 512-byte cards — if a card is dirty (write happened), scan it for old-to-young pointers. This synthesizes: compiler integration, memory layout, concurrency, and systems programming.",
+ tasks:[
+  ["Implement","Conservative stack scanner: treat every word on stack as potential pointer; scan heap for object at that address; mark as live; measure false retention vs precise scanning"],
+  ["Build","Card table write barrier: divide heap into 512-byte cards; on every pointer write, dirty the card; minor GC scans only dirty cards for old-to-young references; measure barrier overhead"],
+  ["Implement","Remembered set: track all old-to-young pointers explicitly; on write, add to remembered set; minor GC uses remembered set as additional roots; verify no young object collected if old points to it"],
+  ["Build","Incremental marking: spread marking work across multiple GC slices; each slice marks for 1ms; yield to mutator; tri-color with write barrier to handle mutator changes during marking"],
+  ["Benchmark","Your GC vs Boehm GC vs reference counting vs manual: throughput (allocations/sec), pause time histogram (min/p50/p99/max), peak memory; test: tree allocation, cyclic graphs, large arrays"]
+ ]},
+{n:147,title:"Mastery: Build a Relational Query Optimizer",diff:"R",time:"8–10 h",prereqs:[70,123,67],
+ concepts:["Relational algebra","Predicate pushdown","Join reordering (DP + heuristic)","Cost model (cardinality estimation)","Index selection","Vectorized execution","Columnar evaluation","SIMD predicates"],
+ study:"Query optimization is NP-hard in general (optimal join ordering with n tables). Heuristics: push predicates as early as possible (reduce intermediate sizes), use dynamic programming for join ordering up to ~10 tables, then greedy for more. Columnar execution processes one column at a time — enabling SIMD and excellent cache behavior. This integrates: algorithms, SIMD, database theory, and systems.",
+ tasks:[
+  ["Implement","Relational algebra: Scan(table, predicate), Filter(expr), Project(columns), HashJoin(left,right,condition), Sort(key), GroupBy(key,aggregates); compose into query plan"],
+  ["Build","Predicate pushdown: traverse query tree; for each Filter, try to move it below a Join; only valid if filter references only one join side; test: verify smaller intermediate results"],
+  ["Implement","Join ordering DP: for n tables, enumerate all 2^n subsets; for each subset, find best ordering via DP; cost model: rows × (log rows for sort-join or 1.5× for hash-join); test n=8"],
+  ["Build","Cardinality estimator: use histogram statistics (100 buckets per column); estimate selectivity of predicates; propagate through joins using independence assumption; test accuracy vs ground truth"],
+  ["Implement","Vectorized SIMD execution: columnar layout; process 8 int32s at once with AVX2; SIMD comparison predicates; SIMD arithmetic; measure vs scalar; test: 100M row scan with predicate"]
+ ]},
+{n:148,title:"Mastery: Implement a Complete TCP/IP Stack",diff:"R",time:"10–12 h",prereqs:[61,62,121],
+ concepts:["Ethernet framing","ARP protocol","IP fragmentation and reassembly","ICMP","TCP state machine (11 states)","TCP retransmission","TCP connection management","Socket API over custom stack"],
+ study:"Implementing a complete TCP/IP stack from scratch is one of the hardest C++ projects — requiring precise understanding of every protocol detail. Start from raw Ethernet frames (via DPDK or TUN/TAP), implement ARP, IP, ICMP, TCP. The TCP state machine has 11 states and dozens of edge cases. This integrates: bit manipulation, networking, systems programming, concurrency, and protocol design.",
+ tasks:[
+  ["Implement","Ethernet + ARP: parse Ethernet frames; ARP request/reply; ARP cache; send Ethernet frame to MAC address; test: ping responds after ARP resolution; verify with Wireshark"],
+  ["Implement","IP layer: parse IP header; checksum verification; reassemble fragmented packets; routing table (longest-prefix match); ICMP echo request/reply; test: ping from external host"],
+  ["Build","TCP: 11-state state machine (CLOSED, LISTEN, SYN_SENT, SYN_RCVD, ESTABLISHED, FIN_WAIT_1/2, CLOSE_WAIT, CLOSING, LAST_ACK, TIME_WAIT); handle all transitions per RFC 793"],
+  ["Implement","TCP reliability: segment numbering; sliding window; retransmission timer (exponential backoff); duplicate ACK detection; fast retransmit; Nagle's algorithm toggle"],
+  ["Build","Socket API: socket(), bind(), listen(), accept(), connect(), send(), recv(), close(); implement over your TCP stack; test: HTTP client using your stack to fetch a real URL"]
+ ]},
+{n:149,title:"Mastery: Write a Vectorized Query Engine (Arrow-Compatible)",diff:"R",time:"8–10 h",prereqs:[66,123,147],
+ concepts:["Apache Arrow columnar format","Record batch processing","Dictionary encoding","Run-length encoding","SIMD predicates + projections","Hash aggregation","Merge join","Parallel query execution","DuckDB architecture preview"],
+ study:"DuckDB achieves 10x+ speedup over PostgreSQL on analytical queries by processing columns in batches of 1024 (vectorized execution) with SIMD predicates and dictionary encoding. Apache Arrow provides a standardized columnar format with zero-copy sharing between processes. This project integrates everything: SIMD, columnar storage, memory management, algorithms, and parallel execution.",
+ tasks:[
+  ["Implement","Arrow record batch: arrays of int32/int64/float64/string columns; null bitmaps; dictionary encoding for low-cardinality strings; validity checks; test: roundtrip serialize/deserialize"],
+  ["Build","Vectorized scan: read record batches; apply SIMD predicates (AVX2 compare 8 int32s at once); produce selection vector; apply selection to columns; benchmark: 1B rows/sec on 1 core"],
+  ["Implement","Hash aggregation: GROUP BY single key column; hash map from group key to aggregate state; finalize aggregates (sum, count, avg, min, max); test: 100M rows, 1000 groups"],
+  ["Build","Parallel hash join: partition both tables by hash; assign partitions to threads; local hash join per partition; merge results; test: join 100M rows × 1M rows; verify vs nested-loop"],
+  ["Write","Query plan executor: parse SQL-like text; build Arrow-compatible query plan (scan→filter→join→aggregate→project); execute with N threads; benchmark vs DuckDB on TPC-H Q1"]
+ ]},
+{n:150,title:"Mastery: The 150th Checkpoint — Your Magnum Opus",diff:"R",time:"Unlimited",prereqs:[],
+ concepts:["Everything from all 149 checkpoints","Your unique contribution to C++","Open source","Teaching others","Pushing boundaries"],
+ study:"You have completed 149 checkpoints. You understand hardware from the transistor level to NUMA topology. You can write OS kernels, distributed systems, neural network inference engines, compilers, and real-time robotics controllers. You know the C++ standard deeply — from UB taxonomy to memory model proofs. You are not just a C++ programmer — you are a systems architect who builds the infrastructure others build on. The 150th checkpoint has no fixed task. It is YOUR project: the thing only you would build, the combination of skills only you have, the contribution only you can make.",
+ tasks:[
+  ["Build","Your most ambitious project yet: something that integrates at least 5 different phases of this roadmap; no constraints on domain; aim to be the best in the world at this specific thing"],
+  ["Open-source","Your project with production-quality documentation, CI/CD, benchmarks, and a technical blog post explaining every design decision; aim for 100+ GitHub stars"],
+  ["Benchmark","Your project against the best existing tools in its category; write a detailed performance analysis; identify what makes yours faster or slower; fix at least one significant gap"],
+  ["Teach","Write a guide for others: what you wish you had known at checkpoint 1; create 3 new programming exercises based on hard bugs you encountered; contribute them to the community"],
+  ["Reflect","Write a technical essay: 'What C++ taught me about thinking'; cover: how hardware awareness changes algorithm design, how type systems shape API design, how ownership models affect architecture — minimum 3000 words"]
+ ]}
+]}
+
 
 ]; // end PHASES
 
